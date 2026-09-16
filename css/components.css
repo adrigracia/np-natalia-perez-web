@@ -1,0 +1,247 @@
+/* ==========================================================================
+   Componentes compartidos — navbar, botones, tarjetas, footer, fotos "arco"
+   ========================================================================== */
+
+/* ---- Navbar fija --------------------------------------------------------- */
+.site-nav-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xs);
+  width: 100%;
+  max-width: var(--content-max);
+  padding: 6px 6px 6px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+}
+
+.site-nav__logo {
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+}
+
+.site-nav__logo img {
+  width: 22px;
+  height: 25px;
+  transform: rotate(90deg);
+}
+
+.site-nav__menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2xs);
+  flex-wrap: wrap;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  list-style: none;
+  padding: 5px 6px;
+  margin: 0;
+}
+
+.site-nav__links a {
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-medium);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.site-nav__links a:hover {
+  color: var(--color-sage);
+}
+
+/* ---- Botones --------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-button);
+  text-align: center;
+  white-space: nowrap;
+  transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.btn-sage {
+  background: var(--color-sage);
+  color: #fff;
+  padding: 6px 12px;
+}
+
+.btn-sage:hover {
+  background: #445044;
+}
+
+.btn-sage:active {
+  transform: scale(0.97);
+}
+
+.btn-terracotta {
+  background: var(--color-terracotta);
+  color: #fff;
+  padding: 12px 25px;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.25));
+}
+
+.btn-terracotta:hover {
+  background: #b65f5c;
+}
+
+.btn-terracotta:active {
+  transform: scale(0.97);
+}
+
+.btn-ghost-sage {
+  background: var(--color-sage);
+  color: #fff;
+  padding: 10px 20px;
+}
+
+.btn-ghost-sage:hover {
+  background: #445044;
+}
+
+/* ---- CTA fijo "Reserva tu cita" -------------------------------------------- */
+.floating-cta {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  z-index: 90;
+}
+
+.floating-cta .btn {
+  font-size: var(--fs-button);
+  padding: 12px 25px;
+}
+
+/* ---- Tarjetas de tarifas ---------------------------------------------------- */
+.price-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  color: var(--color-ink);
+}
+
+.price-card__title {
+  font-size: var(--fs-subhead);
+  font-weight: var(--fw-regular);
+  margin: 0;
+}
+
+.price-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  font-size: var(--fs-body);
+}
+
+.price-card__meta strong {
+  font-weight: var(--fw-bold);
+}
+
+.price-card__body p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.price-card__body p:last-child {
+  margin-bottom: 0;
+}
+
+.price-card__note {
+  color: var(--color-muted);
+  font-size: var(--fs-note);
+  font-style: italic;
+}
+
+/* ---- Fotos con forma ------------------------------------------------------- */
+.photo-arch {
+  border-radius: var(--radius-arch) var(--radius-arch) var(--radius-soft) var(--radius-soft);
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-comma {
+  border-radius: var(--radius-arch) var(--radius-soft) var(--radius-soft) var(--radius-soft);
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-comma img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- Footer ------------------------------------------------------------------ */
+.site-footer {
+  border-top: 1px solid var(--color-muted);
+  padding: 32px 16px 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  color: var(--color-sage);
+  font-size: var(--fs-body);
+}
+
+.site-footer a {
+  color: var(--color-sage);
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+.site-footer__policy {
+  font-weight: var(--fw-bold);
+}
+
+.site-footer__copyright {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.site-footer__copyright strong {
+  font-weight: var(--fw-bold);
+}
+
+/* ---- Contenedor de contenido compartido --------------------------------------- */
+.content-col {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}

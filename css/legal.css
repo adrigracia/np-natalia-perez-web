@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Legal — aviso legal, privacidad y cookies
+   ========================================================================== */
+
+.page-body {
+  padding-top: var(--nav-height);
+}
+
+.legal {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 20px 96px;
+}
+
+.legal__intro {
+  margin-bottom: 56px;
+}
+
+.legal__intro h1 {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  margin-bottom: 12px;
+}
+
+.legal__intro p {
+  color: var(--color-muted);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.legal__doc {
+  padding-top: 48px;
+  border-top: 1px solid #e6e6e6;
+}
+
+.legal__doc:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.legal__doc + .legal__doc {
+  margin-top: 56px;
+}
+
+.legal__doc h2 {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  margin-bottom: 28px;
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+
+.legal__doc h3 {
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-semibold);
+  margin: 32px 0 12px;
+}
+
+.legal__doc p {
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+
+.legal__doc strong {
+  font-weight: var(--fw-bold);
+}
+
+.legal__doc a {
+  text-decoration: underline;
+  word-break: break-word;
+  transition: color var(--duration-fast) ease;
+}
+
+.legal__doc a:hover {
+  color: var(--color-sage);
+}
+
+.legal__back {
+  transition: color var(--duration-fast) ease;
+}
+
+.legal__back:hover {
+  color: var(--color-sage);
+}
+
+.legal__doc ul {
+  margin: 0 0 16px;
+  padding-left: 1.3em;
+  list-style: disc;
+}
+
+.legal__doc li {
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.legal__table-wrap {
+  overflow-x: auto;
+  margin: 0 0 16px;
+}
+
+.legal__doc table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 480px;
+  font-size: var(--fs-body);
+}
+
+.legal__doc caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: var(--fw-semibold);
+  margin-bottom: 8px;
+}
+
+.legal__doc th,
+.legal__doc td {
+  border: 1px solid #e0e0e0;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+.legal__doc th {
+  font-weight: var(--fw-semibold);
+  background: #faf9f7;
+}
+
+.legal__updated {
+  color: var(--color-muted);
+  font-style: italic;
+  font-size: var(--fs-note);
+}
+
+.legal__back {
+  display: inline-block;
+  margin-top: 8px;
+}

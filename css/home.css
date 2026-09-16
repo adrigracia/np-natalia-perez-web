@@ -1,0 +1,460 @@
+/* ==========================================================================
+   Home — estilos específicos de la página de inicio
+   ========================================================================== */
+
+.page-body {
+  padding-top: var(--nav-height);
+  overflow-x: hidden;
+}
+
+/* ---- Hero ------------------------------------------------------------------ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 0 88px;
+}
+
+.hero__brush {
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  width: 185%;
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.hero__name {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-semibold);
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+.hero__lead {
+  max-width: 340px;
+  font-size: var(--fs-lead);
+  line-height: 1.35;
+  color: var(--color-ink);
+  font-weight: var(--fw-regular);
+}
+
+.hero__lead strong {
+  font-weight: var(--fw-bold);
+}
+
+.hero__discipline {
+  align-self: flex-end;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  color: var(--color-ink);
+  text-align: right;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding: 92px 0 120px;
+  }
+
+  .hero__brush {
+    width: 110%;
+  }
+
+  .hero__inner {
+    padding: 0 64px;
+    gap: 48px;
+  }
+
+  .hero__lead {
+    align-self: center;
+    max-width: 380px;
+  }
+}
+
+/* ---- Secciones genéricas ----------------------------------------------------- */
+.section {
+  padding: 64px 16px;
+}
+
+.section--tight {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.section__title {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  color: var(--color-ink);
+  margin: 0 0 24px;
+}
+
+.section__title--center {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding: 96px 64px;
+  }
+}
+
+/* ---- Informativa -------------------------------------------------------------- */
+.informativa {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.informativa__media {
+  position: relative;
+  height: 235px;
+  overflow: hidden;
+}
+
+.informativa__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.informativa__media::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -6px;
+  height: 15px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.25), transparent 70%);
+  mix-blend-mode: multiply;
+}
+
+.informativa__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.informativa__title {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.informativa__text {
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  max-width: 34em;
+}
+
+.informativa__text strong {
+  font-weight: var(--fw-bold);
+}
+
+.informativa__cta {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.informativa__cta-title {
+  font-size: var(--fs-subhead);
+  font-weight: var(--fw-light);
+  line-height: 1.2;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .informativa {
+    flex-direction: row;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .informativa__media {
+    flex: 1 0 0;
+    height: 265px;
+  }
+
+  .informativa__body {
+    flex: 1 0 0;
+    padding-left: 32px;
+  }
+}
+
+/* ---- Validación ---------------------------------------------------------------- */
+.valoracion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.valoracion__title {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  align-self: flex-start;
+}
+
+.valoracion__subtitle {
+  font-size: var(--fs-subhead);
+  font-weight: var(--fw-light);
+  align-self: flex-start;
+}
+
+.valoracion__subtitle .underline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.valoracion__subtitle strong {
+  font-weight: var(--fw-semibold);
+}
+
+.valoracion__body {
+  max-width: 46em;
+}
+
+.valoracion__body p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.valoracion__body strong {
+  font-weight: var(--fw-bold);
+}
+
+.valoracion__list {
+  list-style: disc;
+  margin: 0 0 12px;
+  padding-left: 1.4em;
+}
+
+.valoracion__list li {
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .valoracion {
+    max-width: var(--content-max);
+    margin: 0 auto;
+  }
+
+  .valoracion__body {
+    padding-left: 32px;
+  }
+}
+
+/* ---- Tarifas ------------------------------------------------------------------- */
+.tarifas__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.tarifas__note {
+  margin-top: 24px;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+
+.tarifas__note p {
+  margin: 0 0 12px;
+}
+
+.tarifas__note strong {
+  font-weight: var(--fw-bold);
+}
+
+.tarifas__note a {
+  text-decoration: underline;
+  transition: color var(--duration-fast) ease;
+}
+
+.tarifas__note a:hover {
+  color: var(--color-sage);
+}
+
+@media (min-width: 768px) {
+  .tarifas__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: var(--content-max);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .tarifas__note {
+    max-width: var(--content-max);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ---- Diferencial ----------------------------------------------------------------- */
+.diferencial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  text-align: left;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.diferencial__text {
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-light);
+  line-height: 1.3;
+  max-width: 337px;
+  color: var(--color-ink-strong);
+}
+
+.diferencial__text strong {
+  font-weight: var(--fw-bold);
+}
+
+.diferencial__text--end {
+  align-self: flex-end;
+  text-align: right;
+}
+
+.diferencial__media {
+  width: 200px;
+  height: 404px;
+  margin: -12px 0;
+}
+
+@media (min-width: 768px) {
+  .diferencial {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+  }
+
+  .diferencial__text {
+    margin: 0 -36px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .diferencial__text--start {
+    align-self: flex-start;
+  }
+
+  .diferencial__text--end {
+    align-self: flex-end;
+  }
+
+  .diferencial__media {
+    width: 258px;
+    height: 521px;
+    margin: 0 -8px;
+    flex-shrink: 0;
+  }
+}
+
+/* ---- Talleres ---------------------------------------------------------------------- */
+.talleres {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.talleres__title {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  align-self: flex-start;
+}
+
+.talleres__subtitle {
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-regular);
+  color: var(--color-ink-strong);
+  align-self: flex-start;
+}
+
+.talleres__body {
+  padding-left: 32px;
+  color: var(--color-ink-strong);
+}
+
+.talleres__body p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.talleres__body strong {
+  font-weight: var(--fw-bold);
+}
+
+/* ---- Oferta --------------------------------------------------------------------------- */
+.oferta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  min-height: 420px;
+}
+
+.oferta__bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 0;
+}
+
+.oferta__bg img {
+  width: min(607px, 130%);
+  height: auto;
+}
+
+.oferta__text {
+  position: relative;
+  z-index: 1;
+  max-width: 340px;
+  color: var(--color-ink-strong);
+  font-weight: var(--fw-light);
+}
+
+.oferta__text p {
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+.oferta__text strong {
+  font-weight: var(--fw-bold);
+}
+
+@media (min-width: 768px) {
+  .oferta {
+    min-height: 560px;
+  }
+}

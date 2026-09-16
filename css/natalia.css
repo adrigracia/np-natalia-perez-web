@@ -1,0 +1,232 @@
+/* ==========================================================================
+   Natalia — página "Sobre mí"
+   ========================================================================== */
+
+.page-body {
+  padding-top: var(--nav-height);
+}
+
+.natalia-body {
+  width: 100%;
+  padding: 32px 16px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+}
+
+.natalia-intro,
+.formacion {
+  width: 100%;
+  max-width: var(--content-max);
+}
+
+@media (min-width: 1200px) {
+  .formacion {
+    max-width: var(--content-wide);
+  }
+}
+
+/* ---- Bloque presentación: retrato + cita + biografía ------------------------- */
+.natalia-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.natalia-intro__media {
+  position: relative;
+  padding-top: 68px;
+}
+
+.natalia-intro__portrait {
+  width: 100%;
+  aspect-ratio: 544 / 881;
+}
+
+.natalia-intro__portrait img {
+  filter: grayscale(1);
+}
+
+.natalia-intro__quote {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 78%;
+  max-width: 302px;
+  min-height: 150px;
+  background: var(--color-sage);
+  color: #fff;
+  border-radius: var(--radius-tight) var(--radius-pill) var(--radius-tight) var(--radius-pill);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.natalia-intro__quote p {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  font-weight: var(--fw-light);
+}
+
+.natalia-intro__quote strong {
+  font-weight: var(--fw-semibold);
+}
+
+.natalia-intro__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-light);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.natalia-intro__bio strong {
+  font-weight: var(--fw-semibold);
+}
+
+@media (min-width: 768px) {
+  .natalia-body {
+    padding: 64px 0 0;
+  }
+
+  .natalia-intro__row {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .natalia-intro__bio {
+    flex: 1 0 0;
+  }
+
+  .natalia-intro__media {
+    flex: 1 0 0;
+    padding-top: 0;
+  }
+
+  .natalia-intro__quote {
+    top: -24px;
+    left: 33%;
+    width: 46%;
+    min-width: 300px;
+  }
+}
+
+/* ---- Formación y experiencia ----------------------------------------------------- */
+.formacion__title {
+  text-align: center;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+  margin: 0 0 46px;
+}
+
+.formacion__layout {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.formacion__media {
+  width: 100%;
+  height: 242px;
+}
+
+.formacion__content {
+  display: flex;
+  flex-direction: column;
+}
+
+.formacion__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 32px;
+}
+
+.formacion__list li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+}
+
+.formacion__list img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.formacion__list strong {
+  font-weight: var(--fw-medium);
+}
+
+.formacion__list span {
+  font-weight: var(--fw-light);
+}
+
+.formacion__closing {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  font-weight: var(--fw-light);
+}
+
+.formacion__closing strong {
+  font-weight: var(--fw-semibold);
+}
+
+@media (min-width: 768px) {
+  .formacion__layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .formacion__media {
+    flex: 1 0 0;
+    height: auto;
+    align-self: stretch;
+  }
+
+  .formacion__content {
+    width: 305px;
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 1200px) {
+  .formacion__layout {
+    justify-content: space-between;
+  }
+
+  .formacion__media {
+    flex: none;
+    width: 537px;
+    height: 348px;
+  }
+
+  .formacion__content {
+    width: 481px;
+  }
+
+  .formacion__closing {
+    max-width: 345px;
+  }
+}
+
+.natalia-body .site-footer {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-top: 8px;
+}
