@@ -116,7 +116,7 @@
 .btn-ghost-sage {
   background: var(--color-sage);
   color: #fff;
-  padding: 20px 10px;
+  padding: 10px 20px;
 }
 
 .btn-ghost-sage:hover {
