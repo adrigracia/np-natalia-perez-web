@@ -24,7 +24,7 @@
   --fw-bold: 700;
 
   /* Escala tipográfica (px de Figma → rem, base 16px) */
-  --fs-nav: 0.625rem;   /* 10px — enlaces de navbar */
+  --fs-nav: 0.75rem;    /* 12px mobile — enlaces de navbar y botón "Natalia" */
   --fs-button: 0.875rem;/* 14px — botones */
   --fs-note: 0.875rem;  /* 14px — notas / italics */
   --fs-body: 1rem;      /* 16px — cuerpo de texto */
@@ -61,4 +61,10 @@
   --ease-reveal: cubic-bezier(0.22, 0.68, 0.32, 1);
   --duration-fast: 0.2s;
   --duration-base: 0.4s;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --fs-nav: 0.875rem; /* 14px tablet/desktop — enlaces de navbar y botón "Natalia" */
+  }
 }

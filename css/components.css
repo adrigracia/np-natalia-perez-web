@@ -87,6 +87,7 @@
   background: var(--color-sage);
   color: #fff;
   padding: 6px 12px;
+  font-size: var(--fs-nav);
 }
 
 .btn-sage:hover {
