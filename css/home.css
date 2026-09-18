@@ -133,17 +133,6 @@
   object-fit: cover;
 }
 
-.informativa__media::after {
-  content: "";
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  bottom: -6px;
-  height: 15px;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.25), transparent 70%);
-  mix-blend-mode: multiply;
-}
-
 .informativa__body {
   display: flex;
   flex-direction: column;
