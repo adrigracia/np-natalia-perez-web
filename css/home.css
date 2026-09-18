@@ -10,13 +10,14 @@
 /* ---- Hero ------------------------------------------------------------------ */
 .hero {
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: visible;
   padding: 56px 0 88px;
 }
 
 .hero__brush {
   position: absolute;
-  top: -46px;
+  top: 0;
   left: 50%;
   width: 185%;
   max-width: none;
