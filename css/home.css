@@ -4,7 +4,6 @@
 
 .page-body {
   padding-top: var(--nav-height);
-  overflow-x: hidden;
 }
 
 /* ---- Hero ------------------------------------------------------------------ */
