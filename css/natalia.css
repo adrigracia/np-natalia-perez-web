@@ -93,6 +93,7 @@
 @media (min-width: 768px) {
   .natalia-body {
     padding: 64px 0 0;
+    gap: 96px;
   }
 
   .natalia-intro__row {
@@ -226,5 +227,5 @@
 }
 
 .natalia-body .site-footer {
-  margin-top: 8px;
+  padding-top: 0;
 }
