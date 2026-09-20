@@ -193,8 +193,6 @@
 }
 
 .photo-comma {
-  border-radius: var(--radius-arch) var(--radius-soft) var(--radius-soft) var(--radius-soft);
-  overflow: hidden;
   position: relative;
 }
 
