@@ -36,7 +36,7 @@
 
 .natalia-intro__media {
   position: relative;
-  padding-top: 168px;
+  padding-top: 40px;
 }
 
 .natalia-intro__portrait {
@@ -50,7 +50,7 @@
 
 .natalia-intro__quote {
   position: absolute;
-  top: -16px;
+  top: -40px;
   left: 0;
   width: 78%;
   max-width: 302px;
