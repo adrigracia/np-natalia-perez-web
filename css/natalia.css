@@ -57,7 +57,7 @@
   min-height: 150px;
   background: var(--color-sage);
   color: #fff;
-  border-radius: var(--radius-tight) var(--radius-pill) var(--radius-tight) var(--radius-pill);
+  border-radius: var(--radius-tight) 60px var(--radius-tight) 60px;
   padding: 28px 32px;
   display: flex;
   align-items: center;
