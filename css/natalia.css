@@ -104,11 +104,13 @@
 
   .natalia-intro__bio {
     flex: 1 0 0;
+    order: 1;
   }
 
   .natalia-intro__media {
     flex: 1 0 0;
     padding-top: 0;
+    order: 2;
   }
 
   .natalia-intro__quote {
