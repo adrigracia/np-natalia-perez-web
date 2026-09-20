@@ -36,7 +36,7 @@
 
 .natalia-intro__media {
   position: relative;
-  padding-top: 138px;
+  padding-top: 168px;
 }
 
 .natalia-intro__portrait {
@@ -50,7 +50,7 @@
 
 .natalia-intro__quote {
   position: absolute;
-  top: 0;
+  top: -16px;
   left: 0;
   width: 78%;
   max-width: 302px;
@@ -137,7 +137,7 @@
 
 .formacion__media {
   width: 100%;
-  height: 242px;
+  height: auto;
 }
 
 .formacion__content {
@@ -198,8 +198,6 @@
 
   .formacion__media {
     flex: 1 0 0;
-    height: auto;
-    align-self: stretch;
   }
 
   .formacion__content {
@@ -216,7 +214,6 @@
   .formacion__media {
     flex: none;
     width: 537px;
-    height: 348px;
   }
 
   .formacion__content {
