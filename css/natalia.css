@@ -115,7 +115,7 @@
 
   .natalia-intro__quote {
     top: -100px;
-    left: 0;
+    /* left: 33%; */
     width: 46%;
     min-width: 300px;
   }
