@@ -220,6 +220,7 @@
 
 .valoracion__body {
   max-width: 46em;
+  padding-left: 32px;
 }
 
 .valoracion__body p {
@@ -323,9 +324,14 @@
   font-weight: var(--fw-bold);
 }
 
+.diferencial__text--start {
+  margin-bottom: 65px;
+}
+
 .diferencial__text--end {
   align-self: flex-end;
   text-align: right;
+  margin-top: 65px;
 }
 
 .diferencial__media {

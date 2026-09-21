@@ -21,7 +21,7 @@
   gap: var(--space-2xs);
   width: 100%;
   max-width: var(--content-max);
-  padding: 6px 6px 6px 8px;
+  padding: 2px 10px 2px 10px;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(5px);
