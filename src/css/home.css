@@ -51,6 +51,7 @@
   line-height: 1.35;
   color: var(--color-ink);
   font-weight: var(--fw-regular);
+  padding: 22px 32px;
 }
 
 .hero__lead strong {
