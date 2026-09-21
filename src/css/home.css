@@ -83,6 +83,7 @@
   .hero__lead {
     align-self: center;
     max-width: 380px;
+    margin: -22px -126px;
   }
 }
 
