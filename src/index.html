@@ -1,3 +1,7 @@
+---
+permalink: index.html
+isHome: true
+---
 <!doctype html>
 <html lang="es">
 <head>
@@ -18,21 +22,7 @@
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <div class="site-nav-wrap">
-    <nav class="site-nav" aria-label="Navegación principal">
-      <a href="index.html" class="site-nav__logo" aria-label="Natalia Pérez — inicio">
-        <img src="public/logos/img-simbolo-np.svg" alt="Natalia Pérez" width="38.64" height="33.46" />
-      </a>
-      <div class="site-nav__menu">
-        <ul class="site-nav__links">
-          <li><a href="#valoracion">Valoración</a></li>
-          <li><a href="#tarifas">Tarifas</a></li>
-          <li><a href="#oferta">Oferta</a></li>
-        </ul>
-        <a href="natalia.html" class="btn btn-sage">Natalia</a>
-      </div>
-    </nav>
-  </div>
+  {% include "nav.html" %}
 
   <main id="contenido" class="page-body">
 
@@ -192,17 +182,9 @@
     </section>
 
     <!-- Footer -->
-    <footer class="site-footer">
-      <p class="site-footer__policy"><a href="politicas-centro.html">Buenas prácticas</a></p>
-      <p><a href="legal.html#aviso-legal">Términos y condiciones</a></p>
-      <p><a href="legal.html#privacidad">Aviso de privacidad</a></p>
-      <p><a href="legal.html#cookies">Cookies</a></p>
-      <p class="site-footer__copyright">©Copyright 2026 <strong>Adriana Gracia</strong></p>
-    </footer>
+    {% include "footer.html" %}
   </main>
 
-  <a class="floating-cta" href="https://archivex.io/" target="_blank" rel="noopener">
-    <span class="btn btn-terracotta">Reserva tu cita</span>
-  </a>
+  {% include "floating-cta.html" %}
 </body>
 </html>

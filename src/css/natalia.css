@@ -84,6 +84,7 @@
   font-weight: var(--fw-light);
   line-height: 1.5;
   color: var(--color-ink);
+  padding-top: 32px;
 }
 
 .natalia-intro__bio strong {
@@ -105,6 +106,7 @@
   .natalia-intro__bio {
     flex: 1 0 0;
     order: 1;
+    padding-top: 0;
   }
 
   .natalia-intro__media {
