@@ -294,6 +294,7 @@
 }
 
 .tarifas__note {
+  padding: 16px;
   font-size: var(--fs-body);
   line-height: 1.5;
 }
@@ -360,7 +361,7 @@
 
 .diferencial__text--start {
   align-self: flex-start;
-  margin-bottom: -65px;
+  margin-bottom: -50px;
 }
 
 .diferencial__text--end {
@@ -465,12 +466,15 @@
 .oferta__bg img {
   width: min(607px, 130%);
   height: auto;
+  transform: rotate(180deg);
 }
 
 .oferta__text {
   position: relative;
   z-index: 1;
   max-width: 340px;
+  padding: 16px;
+  margin-top: 120px;
   color: var(--color-ink-strong);
   font-weight: var(--fw-light);
 }
@@ -487,5 +491,10 @@
 @media (min-width: 768px) {
   .oferta {
     min-height: 560px;
+  }
+
+  .oferta__text {
+    padding: 0;
+    margin-top: 0;
   }
 }
