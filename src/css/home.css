@@ -125,15 +125,14 @@
 
 .informativa__media {
   position: relative;
-  height: 235px;
-  overflow: hidden;
+  aspect-ratio: 763 / 531;
   order: 2;
 }
 
 .informativa__media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .informativa__body {
@@ -183,7 +182,6 @@
 
   .informativa__media {
     flex: 1 0 0;
-    height: 265px;
     order: 0;
   }
 
