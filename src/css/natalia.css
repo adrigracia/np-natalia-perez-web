@@ -42,6 +42,7 @@
 .natalia-intro__portrait {
   width: 100%;
   aspect-ratio: 544 / 881;
+  margin-top: 60px;
 }
 
 .natalia-intro__portrait img {
@@ -113,6 +114,10 @@
     flex: 1 0 0;
     padding-top: 0;
     order: 2;
+  }
+
+  .natalia-intro__portrait {
+    margin-top: 0;
   }
 
   .natalia-intro__quote {
