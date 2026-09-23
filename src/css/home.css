@@ -178,7 +178,7 @@
   .informativa {
     flex-direction: row;
     align-items: center;
-    gap: 32px;
+    gap: 0;
   }
 
   .informativa__media {
@@ -192,7 +192,7 @@
     flex-direction: column;
     gap: 18px;
     flex: 1 0 0;
-    padding-left: 32px;
+    margin-left: -76px;
   }
 
   .informativa__text,
