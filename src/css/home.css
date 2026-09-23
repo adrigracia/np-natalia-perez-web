@@ -127,6 +127,7 @@
   position: relative;
   height: 235px;
   overflow: hidden;
+  order: 2;
 }
 
 .informativa__media img {
@@ -136,9 +137,7 @@
 }
 
 .informativa__body {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  display: contents;
 }
 
 .informativa__title {
@@ -152,6 +151,7 @@
   font-size: var(--fs-body);
   line-height: 1.5;
   max-width: 34em;
+  padding: 32px;
 }
 
 .informativa__text strong {
@@ -163,6 +163,8 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 18px;
+  padding: 32px;
+  order: 3;
 }
 
 .informativa__cta-title {
@@ -182,9 +184,13 @@
   .informativa__media {
     flex: 1 0 0;
     height: 265px;
+    order: 0;
   }
 
   .informativa__body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
     flex: 1 0 0;
     padding-left: 32px;
   }
