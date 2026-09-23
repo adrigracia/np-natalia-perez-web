@@ -306,8 +306,7 @@
 /* ---- Diferencial ----------------------------------------------------------------- */
 .diferencial {
   display: flex;
-  flex-direction: row;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
   gap: 0;
   text-align: left;
@@ -319,9 +318,8 @@
   font-size: var(--fs-lead);
   font-weight: var(--fw-light);
   line-height: 1.3;
-  max-width: 337px;
+  width: 100%;
   color: var(--color-ink-strong);
-  margin: 0 -36px;
   position: relative;
   z-index: 1;
 }
@@ -332,20 +330,48 @@
 
 .diferencial__text--start {
   align-self: flex-start;
-  margin-bottom: 65px;
+  margin-bottom: -65px;
 }
 
 .diferencial__text--end {
   align-self: flex-end;
   text-align: right;
-  margin-top: 65px;
+  margin-top: -65px;
 }
 
 .diferencial__media {
-  width: 258px;
-  height: 521px;
-  margin: 0 -8px;
-  flex-shrink: 0;
+  width: 200px;
+  height: 404px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .diferencial {
+    flex-direction: row;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .diferencial__text {
+    max-width: 337px;
+    width: auto;
+    margin: 0 -36px;
+  }
+
+  .diferencial__text--start {
+    margin-bottom: 65px;
+  }
+
+  .diferencial__text--end {
+    margin-top: 65px;
+  }
+
+  .diferencial__media {
+    width: 258px;
+    height: 521px;
+    margin: 0 -8px;
+    flex-shrink: 0;
+  }
 }
 
 /* ---- Talleres ---------------------------------------------------------------------- */
