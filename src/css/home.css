@@ -194,6 +194,11 @@
     flex: 1 0 0;
     padding-left: 32px;
   }
+
+  .informativa__text,
+  .informativa__cta {
+    padding-left: 64px;
+  }
 }
 
 /* ---- Validación ---------------------------------------------------------------- */
