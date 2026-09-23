@@ -43,7 +43,7 @@ isHome: true
 
     <!-- Informativa -->
     <section class="section section--tight" aria-label="El problema que resolvemos">
-      <div class="informativa">
+      <div class="informativa" data-reveal>
         <div class="informativa__media">
           <img src="public/fotos/img-mujer-asana.png" alt="Mujer practicando una postura de yoga sobre una esterilla verde." />
         </div>
@@ -65,7 +65,7 @@ isHome: true
 
     <!-- Validación -->
     <section id="valoracion" class="section" aria-label="Empezamos por entenderte">
-      <div class="valoracion">
+      <div class="valoracion" data-reveal>
         <h2 class="valoracion__title">Empezamos por entenderte</h2>
         <p class="valoracion__subtitle"><span class="underline">Valoración inicial</span> · <strong>75 min</strong></p>
         <div class="valoracion__body">
@@ -91,7 +91,7 @@ isHome: true
 
       <div class="tarifas__grid">
         <div class="tarifas__col">
-          <article class="price-card">
+          <article class="price-card" data-reveal>
             <h3 class="price-card__title">Check &amp; Go</h3>
             <p class="price-card__meta">Fisioterapia 30min <strong>30€</strong></p>
             <div class="price-card__body">
@@ -101,7 +101,7 @@ isHome: true
             </div>
           </article>
 
-          <article class="price-card">
+          <article class="price-card" data-reveal>
             <h3 class="price-card__title">Fisioterapia integrativa</h3>
             <p class="price-card__meta">Fisioterapia 50min <strong>55€*</strong></p>
             <div class="price-card__body">
@@ -111,7 +111,7 @@ isHome: true
             <p class="price-card__note">*Bonos disponibles: sesiones a 50€.</p>
           </article>
 
-          <div class="tarifas__note">
+          <div class="tarifas__note" data-reveal>
             <p><strong>¡Importante!</strong> Las consultas canceladas con menos de 24h de antelación se considerarán consumidas en los bonos, o deberán abonarse en la siguiente cita si se pagan consultas individuales.</p>
             <p>El bono caduca a los 3 meses a contar desde la fecha de pago.</p>
             <p>Ver más información en <a href="politicas-centro.html">políticas del centro</a>&gt;</p>
@@ -119,7 +119,7 @@ isHome: true
         </div>
 
         <div class="tarifas__col">
-          <article class="price-card">
+          <article class="price-card" data-reveal>
             <h3 class="price-card__title">Doble Check &amp; Go</h3>
             <p class="price-card__meta">2 días/sem 30min <strong>30€/sesión</strong> Duración 4–6 semanas</p>
             <div class="price-card__body">
@@ -129,7 +129,7 @@ isHome: true
             </div>
           </article>
 
-          <article class="price-card">
+          <article class="price-card" data-reveal>
             <h3 class="price-card__title">Rehabilitación con Pilates de máquinas</h3>
             <p class="price-card__meta">sesiones 50min <strong>_€*</strong></p>
             <div class="price-card__body">
@@ -147,13 +147,13 @@ isHome: true
     <!-- Diferencial -->
     <section class="section" aria-label="Nuestro objetivo">
       <div class="diferencial">
-        <p class="diferencial__text diferencial__text--start">
+        <p class="diferencial__text diferencial__text--start" data-reveal>
           No queremos que <strong>dependas eternamente de la camilla.</strong> La fisioterapia no termina cuando desaparece el dolor.
         </p>
-        <div class="diferencial__media photo-arch">
+        <div class="diferencial__media photo-arch" data-reveal>
           <img src="public/fotos/imagen-mujer-asana2.png" alt="Mujer en una postura de movimiento consciente, en blanco y negro." />
         </div>
-        <p class="diferencial__text diferencial__text--end">
+        <p class="diferencial__text diferencial__text--end" data-reveal>
           <strong>El objetivo</strong> es que entiendas tu cuerpo, recuperes confianza en el movimiento y tengas herramientas para seguir avanzando.
         </p>
       </div>
@@ -161,7 +161,7 @@ isHome: true
 
     <!-- Talleres -->
     <section class="section" aria-label="Talleres y comunidad">
-      <div class="talleres">
+      <div class="talleres" data-reveal>
         <h2 class="talleres__title">Talleres y comunidad</h2>
         <p class="talleres__subtitle">Aprender también forma parte del tratamiento</p>
         <div class="talleres__body">
@@ -181,7 +181,7 @@ isHome: true
           <img src="public/elementos ilustrados/background-circulo-rojo.png" alt="" />
         </picture>
       </div>
-      <div class="oferta__text">
+      <div class="oferta__text" data-reveal>
         <p><strong>Abrimos nuestras puertas</strong> el próximo mes de <strong>octubre</strong> y nos encantaría comenzar esta nueva etapa contigo.</p>
         <p>Por eso, lanzamos una <strong>oferta especial</strong> de apertura válida <strong>durante los meses de septiembre y octubre.</strong></p>
         <p>Todas las personas que hayan reservado podrán disfrutar de <strong>sesiones de 1 hora</strong> por un precio especial de <strong>50 € por sesión.</strong></p>
@@ -197,5 +197,6 @@ isHome: true
 
   {% include "floating-cta.html" %}
   {% include "consent.html" %}
+  <script src="js/reveal.js" defer></script>
 </body>
 </html>
