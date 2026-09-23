@@ -253,6 +253,97 @@
   font-weight: var(--fw-bold);
 }
 
+/* ---- Aviso de cookies ------------------------------------------------------------ */
+.consent {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 200;
+  width: calc(100% - 28px);
+  max-width: 620px;
+  transform: translateX(-50%) translateY(14px);
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-radius: 22px;
+  background: var(--color-bg);
+  border: 1px solid rgba(34, 34, 34, 0.1);
+  box-shadow: 0 26px 60px -28px rgba(34, 34, 34, 0.34);
+  transition: opacity var(--duration-base) var(--ease-reveal), transform var(--duration-base) var(--ease-reveal);
+}
+
+.consent--in {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: auto;
+}
+
+.consent__text {
+  flex: 1 1 280px;
+  margin: 0;
+  font-size: var(--fs-note);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.consent__text a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.consent__actions {
+  display: flex;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.consent__btn {
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  background: var(--color-sage);
+  color: #fff;
+  font-family: inherit;
+  font-size: var(--fs-button);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+  transition: opacity var(--duration-fast) ease, background var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.consent__btn:hover {
+  opacity: 0.88;
+}
+
+.consent__btn--ghost {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: rgba(34, 34, 34, 0.15);
+}
+
+.consent__btn--ghost:hover {
+  border-color: var(--color-ink);
+  opacity: 1;
+}
+
+@media (max-width: 560px) {
+  .consent {
+    gap: 12px;
+  }
+
+  .consent__actions {
+    width: 100%;
+  }
+
+  .consent__btn {
+    flex: 1 1 0;
+  }
+}
+
 /* ---- Contenedor de contenido compartido --------------------------------------- */
 .content-col {
   width: 100%;

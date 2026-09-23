@@ -1,0 +1,25 @@
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Preferencias de privacidad">
+  <p class="consent__text">Usamos cookies y tecnologías similares para ver cómo se usa este sitio web y mejorar tu experiencia. <a href="legal.html#cookies">Política de cookies</a></p>
+  <div class="consent__actions">
+    <button class="consent__btn consent__btn--ghost" type="button" data-consent="denied">Rechazar</button>
+    <button class="consent__btn" type="button" data-consent="granted">Aceptar</button>
+  </div>
+</div>
+<script>
+  (function () {
+    var KEY = "np-cookie-consent";
+    var el = document.getElementById("consent");
+    if (!el) return;
+    var stored;
+    try { stored = localStorage.getItem(KEY); } catch (e) { stored = null; }
+    if (stored) return;
+    setTimeout(function () { el.classList.add("consent--in"); }, 400);
+    var buttons = el.querySelectorAll("[data-consent]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener("click", function (event) {
+        try { localStorage.setItem(KEY, event.currentTarget.dataset.consent); } catch (e) {}
+        el.classList.remove("consent--in");
+      });
+    }
+  })();
+</script>
