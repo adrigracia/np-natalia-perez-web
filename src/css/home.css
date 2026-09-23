@@ -151,7 +151,7 @@
   font-size: var(--fs-body);
   line-height: 1.5;
   max-width: 34em;
-  padding: 32px;
+  padding-left: 32px;
 }
 
 .informativa__text strong {
@@ -163,7 +163,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 18px;
-  padding: 32px;
+  padding-left: 32px;
   order: 3;
 }
 
