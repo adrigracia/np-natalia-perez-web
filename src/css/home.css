@@ -258,14 +258,42 @@
 
 /* ---- Tarifas ------------------------------------------------------------------- */
 .tarifas__grid {
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 16px;
   margin-top: 24px;
 }
 
+.tarifas__col {
+  display: contents;
+}
+
+/* En mobile (columnas aplanadas por "display: contents") esto restaura el
+   orden de lectura original: Check&Go, Doble Check&Go, Fisioterapia
+   integrativa, Rehabilitación, Nota. En tablet/desktop cada columna es su
+   propio contenedor flex, así que estos valores solo ordenan dentro de
+   cada una (sin efecto cruzado) y se conserva el layout asimétrico. */
+.tarifas__col:first-child .price-card:first-child {
+  order: 1;
+}
+
+.tarifas__col:last-child .price-card:first-child {
+  order: 2;
+}
+
+.tarifas__col:first-child .price-card:nth-child(2) {
+  order: 3;
+}
+
+.tarifas__col:last-child .price-card:nth-child(2) {
+  order: 4;
+}
+
+.tarifas__col:first-child .tarifas__note {
+  order: 5;
+}
+
 .tarifas__note {
-  margin-top: 24px;
   font-size: var(--fs-body);
   line-height: 1.5;
 }
@@ -289,17 +317,19 @@
 
 @media (min-width: 768px) {
   .tarifas__grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
     max-width: var(--content-max);
     margin-left: auto;
     margin-right: auto;
   }
 
-  .tarifas__note {
-    max-width: var(--content-max);
-    margin-left: auto;
-    margin-right: auto;
+  .tarifas__col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1 1 0;
   }
 }
 
