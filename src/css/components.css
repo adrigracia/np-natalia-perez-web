@@ -160,17 +160,6 @@
   margin: 0;
 }
 
-.price-card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 10px;
-  font-size: var(--fs-body);
-}
-
-.price-card__meta strong {
-  font-weight: var(--fw-bold);
-}
-
 .price-card__body p {
   margin: 0 0 12px;
   line-height: 1.5;
@@ -184,6 +173,79 @@
   color: var(--color-muted);
   font-size: var(--fs-note);
   font-style: italic;
+}
+
+.price-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  margin-top: var(--space-2xs);
+  padding-top: var(--space-sm);
+  border-top: 1px solid rgba(34, 34, 34, 0.12);
+}
+
+.price-list__group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.price-list__heading {
+  font-weight: var(--fw-semibold);
+  margin-bottom: 2px;
+}
+
+.price-list__footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-muted);
+  font-size: var(--fs-note);
+  margin-top: 2px;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.price-row__label {
+  white-space: nowrap;
+}
+
+.price-row__leader {
+  flex: 1 1 auto;
+  min-width: 12px;
+  border-bottom: 1px dotted var(--color-muted);
+  margin-bottom: 4px;
+}
+
+.price-row__value {
+  white-space: nowrap;
+  font-weight: var(--fw-bold);
+}
+
+.price-row__was {
+  margin-right: 4px;
+  font-size: var(--fs-note);
+  font-weight: var(--fw-regular);
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.price-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--color-terracotta);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
 }
 
 /* ---- Fotos con forma ------------------------------------------------------- */
