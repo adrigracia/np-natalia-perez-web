@@ -1,4 +1,13 @@
 (function () {
+  document.querySelectorAll("[data-expires]").forEach(function (el) {
+    var expires = new Date(el.dataset.expires + "T00:00:00");
+    if (!isNaN(expires) && new Date() >= expires) {
+      el.remove();
+    }
+  });
+})();
+
+(function () {
   var els = document.querySelectorAll("[data-reveal]");
   if (!els.length) return;
 
