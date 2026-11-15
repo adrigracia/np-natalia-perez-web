@@ -601,7 +601,10 @@ html.js body.home .floating-cta {
   opacity: 0;
   clip-path: circle(calc(var(--cta-h, 46px) / 2) at calc(var(--cta-h, 46px) / 2) 50%);
   transform: translateX(var(--cta-slide, 0px));
-  transition: opacity 380ms var(--ease-reveal), transform 380ms var(--ease-reveal);
+  /* Sin transition aquí: si se declarase en este estado base, fijar
+     --cta-slide por JS (antes de empezar la secuencia) se interpretaría
+     como un cambio a animar y el botón se deslizaría solo. Se arma en
+     .intro-cta, igual que el resto de pasos. */
 }
 
 /* El texto se oculta aparte: como empieza a 25px del borde y el círculo
@@ -646,21 +649,15 @@ html.js body.home.intro-lead .hero__lead {
   transform: translateY(0);
 }
 
-/* 5 · "sello": el símbolo NP aparece en el centro con un pequeño rebote,
-   a la vez que el círculo del botón de reserva entra deslizándose desde
-   la derecha hasta su posición real. */
+/* 5 · "sello": el símbolo NP aparece en el centro de la navbar, sin
+   fondo, con un pequeño rebote. */
 html.js body.home.intro-stamp .site-nav {
   animation: nav-stamp 320ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
-html.js body.home.intro-stamp .floating-cta {
-  opacity: 1;
-  transform: translateX(0);
-}
-
 /* 6 · la píldora de la navbar se abre hacia los dos lados mientras el
-   símbolo se desliza a su sitio; el círculo del botón se ensancha hacia
-   la derecha. El contenido de ambos queda a la vista según se abren. */
+   símbolo se desliza a su sitio real; el menú (enlaces + botón Natalia)
+   queda a la vista según se abre. */
 html.js body.home.intro-chrome .site-nav {
   clip-path: inset(0 0 0 0 round 999px);
   transition: clip-path 650ms var(--ease-reveal);
@@ -676,12 +673,21 @@ html.js body.home.intro-chrome .site-nav__menu {
   transition: opacity 500ms var(--ease-reveal) 150ms;
 }
 
-html.js body.home.intro-chrome .floating-cta {
+/* 7 · solo cuando el menú ya está a la vista entra el botón de reserva:
+   la bola llega deslizándose desde la derecha y rebota un poco al
+   detenerse en su sitio real. */
+html.js body.home.intro-cta .floating-cta {
+  animation: cta-stamp 420ms var(--ease-reveal) forwards;
+}
+
+/* 8 · el círculo se ensancha hacia la derecha hasta formar la píldora
+   completa, revelando el texto. */
+html.js body.home.intro-cta-open .floating-cta {
   clip-path: circle(999px at calc(var(--cta-h, 46px) / 2) 50%);
   transition: clip-path 600ms var(--ease-reveal);
 }
 
-html.js body.home.intro-chrome .floating-cta__label {
+html.js body.home.intro-cta-open .floating-cta__label {
   opacity: 1;
   transition: opacity 220ms var(--ease-reveal) 180ms;
 }
@@ -724,6 +730,7 @@ html.js body.home.intro-done .floating-cta {
   opacity: 1;
   clip-path: none;
   transform: none;
+  animation: none;
 }
 
 html.js body.home.intro-done .floating-cta__label {
@@ -757,6 +764,24 @@ html.js body.home.intro-done .floating-cta__label {
   100% {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+/* El círculo del botón de reserva entra deslizándose desde la derecha
+   (--cta-slide, medido en JS) y se pasa un poco de su sitio real antes
+   de volver, en vez de frenar en seco. */
+@keyframes cta-stamp {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--cta-slide, 0px));
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(calc(var(--cta-slide, 0px) * -0.06));
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
