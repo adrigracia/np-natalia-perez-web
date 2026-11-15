@@ -10,8 +10,8 @@
 .hero {
   position: relative;
   overflow-x: hidden;
-  overflow-y: visible;
-  padding: 56px 0 88px;
+  overflow-y: visible; /* red de seguridad: el contenido nunca se recorta */
+  padding: clamp(16px, 8svh, 56px) 0 clamp(20px, 12svh, 88px);
 }
 
 .hero__brush {
@@ -35,7 +35,7 @@
   padding: 0 16px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: clamp(14px, 4svh, 28px);
 }
 
 .hero__name {
@@ -68,7 +68,7 @@
 
 @media (min-width: 768px) {
   .hero {
-    padding: 92px 0 120px;
+    padding: clamp(32px, 10svh, 92px) 0 clamp(40px, 13svh, 120px);
   }
 
   .hero__brush {
@@ -77,7 +77,7 @@
 
   .hero__inner {
     padding: 0 64px;
-    gap: 48px;
+    gap: clamp(20px, 5svh, 48px);
   }
 
   .hero__lead {
@@ -509,5 +509,147 @@
   .oferta__text {
     padding: 0;
     margin-top: 0;
+  }
+}
+
+/* ==========================================================================
+   Hero — secuencia de entrada (solo Home, requiere JS)
+   La progresión la gobierna src/js/hero-intro.js, que va añadiendo estas
+   clases de forma acumulativa sobre <body class="home">. Sin JavaScript
+   (o si <html> no tiene la clase "js") nada de este bloque se aplica y la
+   sección se ve siempre completa, exactamente como si no existiera.
+   Con prefers-reduced-motion: reduce, el script salta directo a
+   "intro-done" y el bloque de abajo fuerza además el estado final.
+   ========================================================================== */
+
+html.js body.home .hero__brush {
+  clip-path: inset(0 0 0 100%);
+}
+
+html.js body.home .hero__name .type,
+html.js body.home .hero__discipline .type {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: top;
+  width: 0;
+  border-right: 2px solid transparent;
+}
+
+html.js body.home .hero__lead {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 550ms var(--ease-reveal), transform 550ms var(--ease-reveal);
+}
+
+html.js body.home .site-nav-wrap {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 500ms var(--ease-reveal), transform 500ms var(--ease-reveal), visibility 0s linear 500ms;
+}
+
+html.js body.home .floating-cta {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 500ms var(--ease-reveal), transform 500ms var(--ease-reveal), visibility 0s linear 500ms;
+}
+
+/* 1 · el brochazo se pinta solo, de derecha a izquierda */
+html.js body.home.intro-brush .hero__brush {
+  animation: hero-brush 900ms var(--ease-reveal) forwards;
+}
+
+/* 2 · "Natalia Pérez" se escribe a máquina */
+html.js body.home.intro-name .hero__name .type {
+  border-right-color: currentColor;
+  animation: hero-type 650ms steps(13, end) forwards, hero-caret 350ms steps(1, end) infinite;
+}
+
+/* 3 · justo después, "Fisioterapia" */
+html.js body.home.intro-disc .hero__name .type {
+  animation: none;
+  width: var(--w, 100%);
+  border-right-color: transparent;
+}
+
+html.js body.home.intro-disc .hero__discipline .type {
+  border-right-color: currentColor;
+  animation: hero-type 600ms steps(12, end) forwards, hero-caret 350ms steps(1, end) infinite;
+}
+
+/* 4 · el párrafo de apoyo aparece */
+html.js body.home.intro-lead .hero__discipline .type {
+  animation: none;
+  width: var(--w, 100%);
+  border-right-color: transparent;
+}
+
+html.js body.home.intro-lead .hero__lead {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 5 · navbar y botón de reserva aparecen juntos, al final */
+html.js body.home.intro-chrome .site-nav-wrap,
+html.js body.home.intro-chrome .floating-cta {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Estado final / red de seguridad: si algo falla a mitad de la secuencia,
+   intro-done fuerza igualmente el resultado completo. */
+html.js body.home.intro-done .hero__brush {
+  clip-path: inset(0 0 0 0);
+  animation: none;
+}
+
+html.js body.home.intro-done .hero__name .type,
+html.js body.home.intro-done .hero__discipline .type {
+  width: var(--w, 100%);
+  animation: none;
+  border-right-color: transparent;
+}
+
+html.js body.home.intro-done .hero__lead {
+  opacity: 1;
+  transform: none;
+}
+
+html.js body.home.intro-done .site-nav-wrap,
+html.js body.home.intro-done .floating-cta {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+@keyframes hero-brush {
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes hero-type {
+  to { width: var(--w, 100%); }
+}
+
+@keyframes hero-caret {
+  50% { border-right-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js body.home .hero__brush,
+  html.js body.home .hero__name .type,
+  html.js body.home .hero__discipline .type,
+  html.js body.home .hero__lead,
+  html.js body.home .site-nav-wrap,
+  html.js body.home .floating-cta {
+    clip-path: none;
+    width: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    border-right-color: transparent;
+    transition: none;
   }
 }
