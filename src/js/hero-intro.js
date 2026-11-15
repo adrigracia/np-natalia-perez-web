@@ -1,7 +1,8 @@
 /*
  * Secuencia de entrada del hero de portada (solo Home).
  * Orden: brochazo -> "Natalia Pérez" a máquina -> "Fisioterapia" a máquina
- * -> párrafo de apoyo -> navbar y botón "Reserva tu cita" juntos.
+ * -> párrafo de apoyo -> "sello" (símbolo NP + círculo del botón) ->
+ * navbar y botón se abren del todo, juntos.
  * Las clases se añaden de forma acumulativa sobre <body class="home">;
  * el CSS correspondiente vive en css/home.css.
  */
@@ -20,6 +21,30 @@
       if (el) el.style.setProperty("--w", el.scrollWidth + 2 + "px");
     });
 
+    // El "sello" de la navbar necesita saber cuánto desplazar el símbolo
+    // NP hasta el centro de la píldora, y qué ancho darle a la franja
+    // estrecha que lo recorta mientras está "sellado".
+    var logo = document.querySelector(".site-nav__logo");
+    var nav = document.querySelector(".site-nav");
+    if (logo && nav) {
+      var logoRect = logo.getBoundingClientRect();
+      var navRect = nav.getBoundingClientRect();
+      var logoOffset =
+        navRect.left + navRect.width / 2 - (logoRect.left + logoRect.width / 2);
+      nav.style.setProperty("--stamp-half", logoRect.width / 2 + 12 + "px");
+      logo.style.setProperty("--logo-offset", logoOffset + "px");
+    }
+
+    // El círculo del botón de reserva necesita su alto real (para ser un
+    // círculo perfecto) y cuánto desplazarlo para que, al entrar desde la
+    // derecha, se detenga justo en el borde izquierdo real del botón.
+    var cta = document.querySelector(".floating-cta");
+    if (cta) {
+      var ctaRect = cta.getBoundingClientRect();
+      cta.style.setProperty("--cta-h", ctaRect.height + "px");
+      cta.style.setProperty("--cta-slide", ctaRect.width - ctaRect.height + "px");
+    }
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       body.classList.add("intro-done");
       return;
@@ -31,8 +56,9 @@
       ["intro-name", 750],
       ["intro-disc", 650],
       ["intro-lead", 800],
-      ["intro-chrome", 700],
-      ["intro-done", 500]
+      ["intro-stamp", 700],
+      ["intro-chrome", 380],
+      ["intro-done", 700]
     ];
 
     STEPS.reduce(function (delay, step) {

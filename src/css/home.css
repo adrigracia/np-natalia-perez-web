@@ -575,18 +575,33 @@ html.js body.home .hero__lead {
   transition: opacity 550ms var(--ease-reveal), transform 550ms var(--ease-reveal);
 }
 
-html.js body.home .site-nav-wrap {
+/* Navbar: antes de "sellarse", el símbolo NP se desplaza (vía --logo-offset,
+   medido en JS) al centro de la píldora, que está recortada a una franja
+   estrecha centrada (--stamp-half, también medida en JS) y oculta. */
+html.js body.home .site-nav {
   opacity: 0;
-  visibility: hidden;
-  transform: translateY(-10px);
-  transition: opacity 500ms var(--ease-reveal), transform 500ms var(--ease-reveal), visibility 0s linear 500ms;
+  clip-path: inset(0 calc(50% - var(--stamp-half, 24px)) 0 calc(50% - var(--stamp-half, 24px)) round 999px);
 }
 
+html.js body.home .site-nav__logo {
+  transform: translateX(var(--logo-offset, 0px));
+}
+
+/* El menú (enlaces + botón "Natalia") se oculta aparte, no solo por el
+   recorte: en pantallas estrechas el centro de la píldora puede caer
+   encima de su propio texto, y sin esto se colaría por la ventana
+   estrecha del "sello". */
+html.js body.home .site-nav__menu {
+  opacity: 0;
+}
+
+/* Botón de reserva: círculo oculto (su propio alto, --cta-h) desplazado a
+   la derecha (--cta-slide = ancho final menos alto, ambos medidos en JS). */
 html.js body.home .floating-cta {
   opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  transition: opacity 500ms var(--ease-reveal), transform 500ms var(--ease-reveal), visibility 0s linear 500ms;
+  clip-path: circle(calc(var(--cta-h, 46px) / 2) at calc(var(--cta-h, 46px) / 2) 50%);
+  transform: translateX(var(--cta-slide, 0px));
+  transition: opacity 380ms var(--ease-reveal), transform 380ms var(--ease-reveal);
 }
 
 /* 1 · el brochazo se pinta solo, de derecha a izquierda */
@@ -624,12 +639,39 @@ html.js body.home.intro-lead .hero__lead {
   transform: translateY(0);
 }
 
-/* 5 · navbar y botón de reserva aparecen juntos, al final */
-html.js body.home.intro-chrome .site-nav-wrap,
-html.js body.home.intro-chrome .floating-cta {
+/* 5 · "sello": el símbolo NP aparece en el centro con un pequeño rebote,
+   a la vez que el círculo del botón de reserva entra deslizándose desde
+   la derecha hasta su posición real. */
+html.js body.home.intro-stamp .site-nav {
+  animation: nav-stamp 320ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+html.js body.home.intro-stamp .floating-cta {
   opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+  transform: translateX(0);
+}
+
+/* 6 · la píldora de la navbar se abre hacia los dos lados mientras el
+   símbolo se desliza a su sitio; el círculo del botón se ensancha hacia
+   la derecha. El contenido de ambos queda a la vista según se abren. */
+html.js body.home.intro-chrome .site-nav {
+  clip-path: inset(0 0 0 0 round 999px);
+  transition: clip-path 650ms var(--ease-reveal);
+}
+
+html.js body.home.intro-chrome .site-nav__logo {
+  transform: translateX(0);
+  transition: transform 650ms var(--ease-reveal);
+}
+
+html.js body.home.intro-chrome .site-nav__menu {
+  opacity: 1;
+  transition: opacity 500ms var(--ease-reveal) 150ms;
+}
+
+html.js body.home.intro-chrome .floating-cta {
+  clip-path: circle(999px at calc(var(--cta-h, 46px) / 2) 50%);
+  transition: clip-path 600ms var(--ease-reveal);
 }
 
 /* Estado final / red de seguridad: si algo falla a mitad de la secuencia,
@@ -652,10 +694,23 @@ html.js body.home.intro-done .hero__lead {
   transform: none;
 }
 
-html.js body.home.intro-done .site-nav-wrap,
+html.js body.home.intro-done .site-nav {
+  opacity: 1;
+  clip-path: none;
+  animation: none;
+}
+
+html.js body.home.intro-done .site-nav__logo {
+  transform: none;
+}
+
+html.js body.home.intro-done .site-nav__menu {
+  opacity: 1;
+}
+
 html.js body.home.intro-done .floating-cta {
   opacity: 1;
-  visibility: visible;
+  clip-path: none;
   transform: none;
 }
 
@@ -674,20 +729,39 @@ html.js body.home.intro-done .floating-cta {
   50% { border-right-color: transparent; }
 }
 
+@keyframes nav-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html.js body.home .hero__brush,
   html.js body.home .hero__name .type,
   html.js body.home .hero__discipline .type,
   html.js body.home .hero__lead,
-  html.js body.home .site-nav-wrap,
+  html.js body.home .site-nav,
+  html.js body.home .site-nav__logo,
+  html.js body.home .site-nav__menu,
   html.js body.home .floating-cta {
     -webkit-mask-image: none;
     mask-image: none;
+    clip-path: none;
     width: auto;
     opacity: 1;
     visibility: visible;
     transform: none;
     border-right-color: transparent;
     transition: none;
+    animation: none;
   }
 }
