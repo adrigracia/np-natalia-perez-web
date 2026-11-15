@@ -604,6 +604,13 @@ html.js body.home .floating-cta {
   transition: opacity 380ms var(--ease-reveal), transform 380ms var(--ease-reveal);
 }
 
+/* El texto se oculta aparte: como empieza a 25px del borde y el círculo
+   mide ~22-25px de radio, el recorte por sí solo ya dejaría ver las
+   primeras letras mientras el botón es todavía una "bola". */
+html.js body.home .floating-cta__label {
+  opacity: 0;
+}
+
 /* 1 · el brochazo se pinta solo, de derecha a izquierda */
 html.js body.home.intro-brush .hero__brush {
   animation: hero-brush 900ms var(--ease-reveal) forwards;
@@ -674,6 +681,11 @@ html.js body.home.intro-chrome .floating-cta {
   transition: clip-path 600ms var(--ease-reveal);
 }
 
+html.js body.home.intro-chrome .floating-cta__label {
+  opacity: 1;
+  transition: opacity 220ms var(--ease-reveal) 180ms;
+}
+
 /* Estado final / red de seguridad: si algo falla a mitad de la secuencia,
    intro-done fuerza igualmente el resultado completo. */
 html.js body.home.intro-done .hero__brush {
@@ -714,6 +726,10 @@ html.js body.home.intro-done .floating-cta {
   transform: none;
 }
 
+html.js body.home.intro-done .floating-cta__label {
+  opacity: 1;
+}
+
 @keyframes hero-brush {
   to {
     -webkit-mask-position: 100% 0;
@@ -752,7 +768,8 @@ html.js body.home.intro-done .floating-cta {
   html.js body.home .site-nav,
   html.js body.home .site-nav__logo,
   html.js body.home .site-nav__menu,
-  html.js body.home .floating-cta {
+  html.js body.home .floating-cta,
+  html.js body.home .floating-cta__label {
     -webkit-mask-image: none;
     mask-image: none;
     clip-path: none;
