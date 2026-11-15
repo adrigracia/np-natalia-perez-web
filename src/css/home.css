@@ -523,7 +523,17 @@
    ========================================================================== */
 
 html.js body.home .hero__brush {
-  clip-path: inset(0 0 0 100%);
+  /* Máscara el doble de ancha que la imagen, con un filo difuminado
+     de 64px en su centro. Al desplazar mask-position ese filo barre
+     la imagen de derecha a izquierda, como un trazo real. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, transparent 50%, black calc(50% + 64px), black 100%);
+  mask-image: linear-gradient(to right, transparent 0, transparent 50%, black calc(50% + 64px), black 100%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0% 0;
+  mask-position: 0% 0;
 }
 
 html.js body.home .hero__name .type,
@@ -602,7 +612,8 @@ html.js body.home.intro-chrome .floating-cta {
 /* Estado final / red de seguridad: si algo falla a mitad de la secuencia,
    intro-done fuerza igualmente el resultado completo. */
 html.js body.home.intro-done .hero__brush {
-  clip-path: inset(0 0 0 0);
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
   animation: none;
 }
 
@@ -626,7 +637,10 @@ html.js body.home.intro-done .floating-cta {
 }
 
 @keyframes hero-brush {
-  to { clip-path: inset(0 0 0 0); }
+  to {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
 }
 
 @keyframes hero-type {
@@ -644,7 +658,8 @@ html.js body.home.intro-done .floating-cta {
   html.js body.home .hero__lead,
   html.js body.home .site-nav-wrap,
   html.js body.home .floating-cta {
-    clip-path: none;
+    -webkit-mask-image: none;
+    mask-image: none;
     width: auto;
     opacity: 1;
     visibility: visible;
