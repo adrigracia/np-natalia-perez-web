@@ -11,6 +11,16 @@
   position: relative;
   overflow-x: hidden;
   overflow-y: visible; /* red de seguridad: el contenido nunca se recorta */
+  /* Ocupa como mínimo toda la pantalla, en cualquier alto, para que la
+     siguiente sección nunca asome junto al hero. Se resta el alto de la
+     navbar fija porque .page-body ya reserva ese espacio arriba (si no,
+     el hero se pasaría de la pantalla justo esa misma cantidad). svh con
+     dvh como mejora progresiva (se ajusta si la barra del navegador
+     cambia de alto). */
+  min-height: calc(100svh - var(--nav-height));
+  min-height: calc(100dvh - var(--nav-height));
+  display: flex;
+  flex-direction: column;
   padding: clamp(16px, 8svh, 56px) 0 clamp(20px, 12svh, 88px);
 }
 
@@ -33,6 +43,7 @@
   max-width: var(--content-max);
   margin: 0 auto;
   padding: 0 16px;
+  flex: 1; /* llena el alto que deje el padding de .hero, sea cual sea */
   display: flex;
   flex-direction: column;
   gap: clamp(14px, 4svh, 28px);
@@ -45,8 +56,19 @@
   color: var(--color-ink);
 }
 
+/* El hueco entre el nombre y "Fisioterapia" se reparte aquí: el párrafo
+   queda centrado en vertical dentro de ese hueco y "Fisioterapia" se
+   queda siempre pegada abajo, cerca del botón, sea cual sea el alto de
+   la pantalla. */
+.hero__lead-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .hero__lead {
-  align-self: center;
   max-width: 340px;
   font-size: var(--fs-lead);
   line-height: 1.35;
