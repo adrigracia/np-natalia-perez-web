@@ -2,8 +2,9 @@
  * Secuencia de entrada del hero de portada (solo Home).
  * Orden: brochazo -> "Natalia Pérez" a máquina -> "Fisioterapia" a máquina
  * -> párrafo de apoyo -> "sello" del símbolo NP -> la navbar se abre y
- * revela el menú -> solo entonces entra el botón de reserva (bola que
- * se desliza suave, sin rebote) y se ensancha revelando el texto.
+ * revela el menú -> solo entonces aparece el botón de reserva como un
+ * círculo con un icono de calendario (sin rebote) que se abre hacia la
+ * izquierda revelando el texto.
  * Las clases se añaden de forma acumulativa sobre <body class="home">;
  * el CSS correspondiente vive en css/home.css.
  */
@@ -37,13 +38,12 @@
     }
 
     // El círculo del botón de reserva necesita su alto real (para ser un
-    // círculo perfecto) y cuánto desplazarlo para que, al entrar desde la
-    // derecha, se detenga justo en el borde izquierdo real del botón.
+    // círculo perfecto): aparece como círculo en su esquina y se abre hacia
+    // la izquierda.
     var cta = document.querySelector(".floating-cta");
     if (cta) {
       var ctaRect = cta.getBoundingClientRect();
       cta.style.setProperty("--cta-h", ctaRect.height + "px");
-      cta.style.setProperty("--cta-slide", ctaRect.width - ctaRect.height + "px");
     }
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

@@ -143,6 +143,20 @@
   padding: 12px 25px;
 }
 
+/* Icono de calendario: solo se ve en la entrada de la portada, mientras el
+   botón es todavía un círculo (ver home.css). En el resto, oculto. */
+.floating-cta__icon {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--cta-h, 46px) / 2 - 11px);
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* iPad y otras tablets táctiles: el botón se separa más del borde derecho
    y del inferior (a 16/24px quedaba pegado a la esquina; ahora 60px en ambos lados). Con puntero
    fino (ratón) y en móvil no cambia. */

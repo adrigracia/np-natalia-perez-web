@@ -43,16 +43,23 @@ Se reproduce emulando `prefers-reduced-motion: reduce` en Chrome.
    eligió 60px en ambos lados tras probar con 40px).
    Con ratón y en móvil no cambia. Lo comparten todas las páginas.
 
-4. Entrada del botón de reserva más suave (`home.css`, `hero-intro.js`,
-   `?v=17`): la usuaria la veía dura. `cta-stamp` pasa de 420ms con
-   recorrido completo y rebote a 900ms con fundido, un deslizamiento corto
-   (40% de `--cta-slide`) y curva `cubic-bezier(0.22, 1, 0.36, 1)`, sin
-   pasarse de su sitio. La apertura a píldora pasa de 600 a 800ms y el
-   texto aparece más despacio. Pasos del script: `intro-cta-open` +800ms
-   (antes 580) e `intro-done` +1000ms (antes 700). La navbar no se ha
-   tocado: la usuaria señaló solo el botón como brusco. No se pudo abrir
-   svgator (bloquea el acceso automático), así que no hay referencia de
-   plantilla; se eligió el estilo "suave y sin rebote".
+4. Entrada del botón de reserva rehecha (`home.css`, `components.css`,
+   `floating-cta.html`, `hero-intro.js`; `home.css?v=18`,
+   `components.css?v=3`). La usuaria la veía dura y pidió que fuese como
+   la plantilla "Discord handle reveal" de svgator (un círculo con icono
+   que aparece y se abre). No se pudo ver la plantilla (el sitio bloquea
+   el acceso automático), así que se siguió su descripción:
+   - El botón ya no se desliza desde la derecha: aparece **en su sitio**,
+     como círculo pegado a su esquina derecha, con fundido y un leve
+     crecimiento (`cta-pop`, 650ms, sin rebote).
+   - El círculo lleva un **icono de calendario** (SVG en
+     `floating-cta.html`, oculto por defecto en `components.css`).
+   - Se abre **hacia la izquierda** (`clip-path` anclado a la derecha,
+     800ms) mientras el icono se desvanece y entra el texto.
+   - Ya no se mide `--cta-slide` en JS. Pasos: `intro-cta-open` +800ms,
+     `intro-done` +1000ms. La navbar no se ha tocado.
+   - El icono es provisional: si se quiere otro (o quitarlo), solo hay
+     que cambiar el `<svg>` de `floating-cta.html`.
 
 ## Decisiones
 
