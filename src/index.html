@@ -6,7 +6,16 @@ isHome: true
 <html lang="es">
 <head>
   {% include "gtm-head.html" %}
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    /* "js" siempre; "js-intro" solo si aún no se ha visto la secuencia de
+       entrada en esta sesión: al volver a la portada todo aparece ya. */
+    document.documentElement.classList.add("js");
+    try {
+      if (sessionStorage.getItem("np-intro") !== "1") document.documentElement.classList.add("js-intro");
+    } catch (e) {
+      document.documentElement.classList.add("js-intro");
+    }
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Natalia Pérez · Fisioterapia</title>
@@ -20,7 +29,7 @@ isHome: true
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components.css?v=6" />
-  <link rel="stylesheet" href="css/home.css?v=20" />
+  <link rel="stylesheet" href="css/home.css?v=21" />
 </head>
 <body class="home">
   {% include "gtm-body.html" %}
@@ -34,13 +43,13 @@ isHome: true
     <section class="hero" aria-label="Presentación">
       <img class="hero__brush" src="public/elementos ilustrados/backgroung-img-brush.svg" alt="" aria-hidden="true" />
       <div class="hero__inner">
-        <h1 class="hero__name"><span class="type">Natalia Pérez</span></h1>
+        <h1 class="hero__name">Natalia Pérez</h1>
         <div class="hero__lead-wrap">
           <p class="hero__lead">
             <strong>Fisioterapia para entender tu cuerpo</strong>, no solo tratar tus síntomas. Valoramos cómo te mueves, cómo entrenas y cómo influyen el descanso, el estrés, el dolor y otros factores en tu salud para encontrar la mejor estrategia para ti.
           </p>
         </div>
-        <p class="hero__discipline"><span class="type">Fisioterapia</span></p>
+        <p class="hero__discipline">Fisioterapia</p>
       </div>
     </section>
 

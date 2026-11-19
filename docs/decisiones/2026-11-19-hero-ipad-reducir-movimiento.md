@@ -79,6 +79,26 @@ Se reproduce emulando `prefers-reduced-motion: reduce` en Chrome.
    ancestro de la navbar rompería su `backdrop-filter`, por eso ahí no se
    usa.
 
+7. **Secuencia más corta y solo la primera vez por sesión**
+   (`home.css?v=21`, `hero-intro.js`, `index.html`). La usuaria preguntó si
+   eran demasiadas animaciones (duraba ~5,8 s) y aprobó tres cambios:
+   - **Navbar y botón entran a la vez** (`intro-stamp` + `intro-cta`, luego
+     `intro-chrome` + `intro-cta-open`).
+   - **Fuera la máquina de escribir**: "Natalia Pérez", el párrafo y
+     "Fisioterapia" entran con fundido + subida de 14px (450ms),
+     escalonados (orden: nombre, párrafo, "Fisioterapia"). Se quitan los
+     `<span class="type">`, `--w`, `hero-type` y `hero-caret`.
+   - **Solo la primera vez en cada sesión** (buena práctica de UX): un
+     script en el `<head>` de `index.html` pone `js-intro` en `<html>` solo
+     si `sessionStorage["np-intro"]` no es "1"; el script de la secuencia
+     lo marca al empezar. Todo el CSS de la secuencia pasó de `html.js` a
+     `html.js-intro`, así que al volver a la portada (o recargar) todo se ve
+     ya, sin parpadeo. Si `sessionStorage` falla, se reproduce siempre.
+   - Total medido: ~2,3 s (brochazo 0, nombre 0,25, párrafo 0,45,
+     "Fisioterapia" 0,65, navbar y botón 0,8, fin 2,3). Además la espera a
+     la tipografía tiene un tope de 1,2 s.
+   - Con "Reducir movimiento" la secuencia se salta y se marca como vista.
+
 ## Decisiones
 
 - Con "Reducir movimiento" activado **no se reproducen las animaciones**
