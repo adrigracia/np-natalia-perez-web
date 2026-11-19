@@ -43,23 +43,23 @@ Se reproduce emulando `prefers-reduced-motion: reduce` en Chrome.
    eligió 60px en ambos lados tras probar con 40px).
    Con ratón y en móvil no cambia. Lo comparten todas las páginas.
 
-4. Entrada del botón de reserva rehecha (`home.css`, `components.css`,
-   `floating-cta.html`, `hero-intro.js`; `home.css?v=18`,
-   `components.css?v=3`). La usuaria la veía dura y pidió que fuese como
-   la plantilla "Discord handle reveal" de svgator (un círculo con icono
-   que aparece y se abre). No se pudo ver la plantilla (el sitio bloquea
-   el acceso automático), así que se siguió su descripción:
-   - El botón ya no se desliza desde la derecha: aparece **en su sitio**,
-     como círculo pegado a su esquina derecha, con fundido y un leve
-     crecimiento (`cta-pop`, 650ms, sin rebote).
-   - El círculo lleva un **icono de calendario** (SVG en
-     `floating-cta.html`, oculto por defecto en `components.css`).
-   - Se abre **hacia la izquierda** (`clip-path` anclado a la derecha,
-     800ms) mientras el icono se desvanece y entra el texto.
-   - Ya no se mide `--cta-slide` en JS. Pasos: `intro-cta-open` +800ms,
-     `intro-done` +1000ms. La navbar no se ha tocado.
-   - El icono es provisional: si se quiere otro (o quitarlo), solo hay
-     que cambiar el `<svg>` de `floating-cta.html`.
+4. Entrada del botón de reserva rehecha a partir de un vídeo de
+   referencia que aportó la usuaria (plantilla "Discord handle reveal" de
+   svgator, grabación de pantalla analizada fotograma a fotograma;
+   `home.css?v=19`, `components.css?v=4`). Secuencia:
+   - Un punto nace en el **centro de la píldora final**, crece hasta ser
+     un círculo (`cta-pop`, 450ms, fundido rápido, sin rebote) y el
+     **icono de calendario** aparece dentro.
+   - Pausa breve (~200ms) y la píldora **crece hacia los dos lados a la
+     vez** (`clip-path: inset(... round 999px)`, 600ms). El icono se va
+     desde el centro a la izquierda (`--icon-shift`, medido en JS) y el
+     texto se revela de izquierda a derecha (`clip-path` en la etiqueta).
+   - **El icono se queda en el estado final**, a la izquierda del texto,
+     en todas las páginas (el botón es el mismo include). Su `<svg>` es
+     provisional y está en `floating-cta.html`.
+   - Pasos del script: `intro-cta-open` +650ms, `intro-done` +850ms.
+     Con "Reducir movimiento" aparece directamente el botón completo.
+   - La navbar no se ha tocado.
 
 ## Decisiones
 

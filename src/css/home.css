@@ -622,22 +622,27 @@ html.js body.home .site-nav__menu {
   opacity: 0;
 }
 
-/* Botón de reserva: empieza como un círculo (su propio alto, --cta-h) pegado
-   a su esquina derecha, invisible y algo más pequeño. Sin desplazamientos:
-   aparece en su sitio y luego se abre hacia la izquierda. */
+/* Botón de reserva (referencia: animación "handle reveal" de svgator).
+   Empieza como un círculo (su propio alto, --cta-h) en el CENTRO de la
+   píldora final: invisible y diminuto. El icono está dentro del círculo
+   (desplazado --icon-shift, medido en JS) y el texto, recortado. Luego la
+   píldora crece hacia los dos lados a la vez, el icono se va a su sitio a la
+   izquierda y el texto se revela de izquierda a derecha. */
 html.js body.home .floating-cta {
   opacity: 0;
-  clip-path: circle(calc(var(--cta-h, 46px) / 2) at calc(100% - var(--cta-h, 46px) / 2) 50%);
-  transform-origin: calc(100% - var(--cta-h, 46px) / 2) 50%;
+  clip-path: inset(0 calc((100% - var(--cta-h, 46px)) / 2) 0 calc((100% - var(--cta-h, 46px)) / 2) round 999px);
   /* Sin transition aquí: cada paso se arma con su clase, igual que el
      resto de la secuencia. */
 }
 
-/* El texto se oculta aparte: como empieza a 25px del borde y el círculo
-   mide ~22-25px de radio, el recorte por sí solo ya dejaría ver las
-   primeras letras mientras el botón es todavía una "bola". */
+html.js body.home .floating-cta__icon {
+  opacity: 0;
+  transform: translateX(var(--icon-shift, 0px));
+}
+
 html.js body.home .floating-cta__label {
   opacity: 0;
+  clip-path: inset(0 100% 0 0);
 }
 
 /* 1 · el brochazo se pinta solo, de derecha a izquierda */
@@ -703,26 +708,27 @@ html.js body.home.intro-chrome .site-nav__menu {
    la bola llega deslizándose desde la derecha y rebota un poco al
    detenerse en su sitio real. */
 html.js body.home.intro-cta .floating-cta {
-  animation: cta-pop 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: cta-pop 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 html.js body.home.intro-cta .floating-cta__icon {
   opacity: 1;
+  transition: opacity 250ms ease 200ms;
 }
 
-/* 8 · el círculo se ensancha hacia la derecha hasta formar la píldora
-   completa, revelando el texto. */
+/* 8 · la píldora crece desde el círculo hacia los dos lados, el icono pasa
+   a la izquierda y el texto se revela de izquierda a derecha. */
 html.js body.home.intro-cta-open .floating-cta {
-  clip-path: circle(999px at calc(100% - var(--cta-h, 46px) / 2) 50%);
-  transition: clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  clip-path: inset(0 0 0 0 round 999px);
+  transition: clip-path 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 html.js body.home.intro-cta-open .floating-cta__icon {
-  opacity: 0;
-  transition: opacity 300ms var(--ease-reveal) 150ms;
+  transform: none;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 html.js body.home.intro-cta-open .floating-cta__label {
   opacity: 1;
-  transition: opacity 400ms var(--ease-reveal) 280ms;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 500ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, opacity 150ms ease 120ms;
 }
 
 /* Estado final / red de seguridad: si algo falla a mitad de la secuencia,
@@ -767,11 +773,13 @@ html.js body.home.intro-done .floating-cta {
 }
 
 html.js body.home.intro-done .floating-cta__icon {
-  opacity: 0;
+  opacity: 1;
+  transform: none;
 }
 
 html.js body.home.intro-done .floating-cta__label {
   opacity: 1;
+  clip-path: none;
 }
 
 @keyframes hero-brush {
@@ -804,12 +812,15 @@ html.js body.home.intro-done .floating-cta__label {
   }
 }
 
-/* El círculo del botón de reserva aparece en su sitio con un fundido y un
-   leve crecimiento, frenando poco a poco y sin pasarse de tamaño. */
+/* El círculo nace de un punto en el centro y crece (con fundido rápido),
+   frenando poco a poco y sin pasarse de tamaño. */
 @keyframes cta-pop {
   0% {
     opacity: 0;
-    transform: scale(0.55);
+    transform: scale(0.05);
+  }
+  55% {
+    opacity: 1;
   }
   100% {
     opacity: 1;
@@ -837,6 +848,7 @@ html.js body.home.intro-done .floating-cta__label {
   html.js body.home .site-nav__logo,
   html.js body.home .site-nav__menu,
   html.js body.home .floating-cta,
+  html.js body.home .floating-cta__icon,
   html.js body.home .floating-cta__label {
     clip-path: none;
     opacity: 1;

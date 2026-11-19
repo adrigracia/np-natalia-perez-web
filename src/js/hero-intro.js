@@ -3,8 +3,8 @@
  * Orden: brochazo -> "Natalia Pérez" a máquina -> "Fisioterapia" a máquina
  * -> párrafo de apoyo -> "sello" del símbolo NP -> la navbar se abre y
  * revela el menú -> solo entonces aparece el botón de reserva como un
- * círculo con un icono de calendario (sin rebote) que se abre hacia la
- * izquierda revelando el texto.
+ * círculo con un icono de calendario que
+ * nace en el centro y se abre hacia los dos lados revelando el texto.
  * Las clases se añaden de forma acumulativa sobre <body class="home">;
  * el CSS correspondiente vive en css/home.css.
  */
@@ -44,6 +44,16 @@
     if (cta) {
       var ctaRect = cta.getBoundingClientRect();
       cta.style.setProperty("--cta-h", ctaRect.height + "px");
+      // El icono empieza en el centro del círculo (centro del botón) y
+      // acaba a la izquierda: se mide cuánto hay que desplazarlo.
+      var icon = cta.querySelector(".floating-cta__icon");
+      if (icon) {
+        var iconRect = icon.getBoundingClientRect();
+        cta.style.setProperty(
+          "--icon-shift",
+          ctaRect.left + ctaRect.width / 2 - (iconRect.left + iconRect.width / 2) + "px"
+        );
+      }
     }
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -60,8 +70,8 @@
       ["intro-stamp", 700],
       ["intro-chrome", 380],
       ["intro-cta", 750],
-      ["intro-cta-open", 800],
-      ["intro-done", 1000]
+      ["intro-cta-open", 650],
+      ["intro-done", 850]
     ];
 
     STEPS.reduce(function (delay, step) {

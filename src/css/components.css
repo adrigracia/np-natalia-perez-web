@@ -140,21 +140,21 @@
 
 .floating-cta .btn {
   font-size: var(--fs-button);
-  padding: 12px 25px;
+  padding: 12px 24px 12px 20px;
+  gap: 10px;
 }
 
-/* Icono de calendario: solo se ve en la entrada de la portada, mientras el
-   botón es todavía un círculo (ver home.css). En el resto, oculto. */
+/* Icono de calendario a la izquierda del texto (también en el estado final,
+   como en la animación de referencia). En la portada se anima desde el
+   centro del círculo inicial: ver home.css. */
 .floating-cta__icon {
-  position: absolute;
-  top: 50%;
-  right: calc(var(--cta-h, 46px) / 2 - 11px);
+  flex: none;
   width: 22px;
   height: 22px;
-  margin-top: -11px;
-  color: #fff;
-  opacity: 0;
-  pointer-events: none;
+}
+
+.floating-cta__label {
+  display: inline-block;
 }
 
 /* iPad y otras tablets táctiles: el botón se separa más del borde derecho
