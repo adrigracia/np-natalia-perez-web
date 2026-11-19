@@ -2,8 +2,8 @@
  * Secuencia de entrada del hero de portada (solo Home).
  * Orden: brochazo -> "Natalia Pérez" a máquina -> "Fisioterapia" a máquina
  * -> párrafo de apoyo -> "sello" del símbolo NP -> la navbar se abre y
- * revela el menú -> solo entonces entra el botón de reserva (bola con
- * rebote) y se ensancha revelando el texto.
+ * revela el menú -> solo entonces entra el botón de reserva (bola que
+ * se desliza suave, sin rebote) y se ensancha revelando el texto.
  * Las clases se añaden de forma acumulativa sobre <body class="home">;
  * el CSS correspondiente vive en css/home.css.
  */
@@ -60,8 +60,8 @@
       ["intro-stamp", 700],
       ["intro-chrome", 380],
       ["intro-cta", 750],
-      ["intro-cta-open", 580],
-      ["intro-done", 700]
+      ["intro-cta-open", 800],
+      ["intro-done", 1000]
     ];
 
     STEPS.reduce(function (delay, step) {

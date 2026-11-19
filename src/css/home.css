@@ -704,19 +704,19 @@ html.js body.home.intro-chrome .site-nav__menu {
    la bola llega deslizándose desde la derecha y rebota un poco al
    detenerse en su sitio real. */
 html.js body.home.intro-cta .floating-cta {
-  animation: cta-stamp 420ms var(--ease-reveal) forwards;
+  animation: cta-stamp 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* 8 · el círculo se ensancha hacia la derecha hasta formar la píldora
    completa, revelando el texto. */
 html.js body.home.intro-cta-open .floating-cta {
   clip-path: circle(999px at calc(var(--cta-h, 46px) / 2) 50%);
-  transition: clip-path 600ms var(--ease-reveal);
+  transition: clip-path 800ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.js body.home.intro-cta-open .floating-cta__label {
   opacity: 1;
-  transition: opacity 220ms var(--ease-reveal) 180ms;
+  transition: opacity 400ms var(--ease-reveal) 280ms;
 }
 
 /* Estado final / red de seguridad: si algo falla a mitad de la secuencia,
@@ -794,17 +794,14 @@ html.js body.home.intro-done .floating-cta__label {
   }
 }
 
-/* El círculo del botón de reserva entra deslizándose desde la derecha
-   (--cta-slide, medido en JS) y se pasa un poco de su sitio real antes
-   de volver, en vez de frenar en seco. */
+/* El círculo del botón de reserva entra con un fundido y un deslizamiento
+   corto desde la derecha (una parte de --cta-slide, medido en JS), frenando
+   poco a poco y sin pasarse de su sitio (antes recorría todo el trayecto y
+   rebotaba, y se veía brusco). */
 @keyframes cta-stamp {
   0% {
     opacity: 0;
-    transform: translateX(var(--cta-slide, 0px));
-  }
-  65% {
-    opacity: 1;
-    transform: translateX(calc(var(--cta-slide, 0px) * -0.06));
+    transform: translateX(calc(var(--cta-slide, 0px) * 0.4));
   }
   100% {
     opacity: 1;
@@ -812,13 +809,6 @@ html.js body.home.intro-done .floating-cta__label {
   }
 }
 
-/* Con "Reducir movimiento" activado (p. ej. en iPadOS) no hay secuencia: todo
-   aparece ya en su sitio. Ojo con lo que NO se debe resetear aquí:
-   - width: solo en los textos "máquina de escribir" (.type). Ponerlo en el
-     resto pisaba el ancho de la navbar (100%) y del brochazo (110%/185%) y
-     se veían encogidos.
-   - transform: no en el brochazo, que lo usa para centrarse
-     (translateX(-50%)); sin él se desplazaba a la derecha. */
 @media (prefers-reduced-motion: reduce) {
   html.js body.home .hero__name .type,
   html.js body.home .hero__discipline .type {

@@ -43,6 +43,17 @@ Se reproduce emulando `prefers-reduced-motion: reduce` en Chrome.
    eligió 60px en ambos lados tras probar con 40px).
    Con ratón y en móvil no cambia. Lo comparten todas las páginas.
 
+4. Entrada del botón de reserva más suave (`home.css`, `hero-intro.js`,
+   `?v=17`): la usuaria la veía dura. `cta-stamp` pasa de 420ms con
+   recorrido completo y rebote a 900ms con fundido, un deslizamiento corto
+   (40% de `--cta-slide`) y curva `cubic-bezier(0.22, 1, 0.36, 1)`, sin
+   pasarse de su sitio. La apertura a píldora pasa de 600 a 800ms y el
+   texto aparece más despacio. Pasos del script: `intro-cta-open` +800ms
+   (antes 580) e `intro-done` +1000ms (antes 700). La navbar no se ha
+   tocado: la usuaria señaló solo el botón como brusco. No se pudo abrir
+   svgator (bloquea el acceso automático), así que no hay referencia de
+   plantilla; se eligió el estilo "suave y sin rebote".
+
 ## Decisiones
 
 - Con "Reducir movimiento" activado **no se reproducen las animaciones**
