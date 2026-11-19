@@ -602,24 +602,26 @@ html.js body.home .hero__lead {
   transition: opacity 550ms var(--ease-reveal), transform 550ms var(--ease-reveal);
 }
 
-/* Navbar: antes de "sellarse", el símbolo NP se desplaza (vía --logo-offset,
-   medido en JS) al centro de la píldora, que está recortada a una franja
-   estrecha centrada (--stamp-half, también medida en JS) y oculta. */
+/* Navbar: misma coreografía que el botón de reserva. Empieza como un círculo
+   (su propio alto, --nav-h) en el centro de la píldora final, con el símbolo
+   NP dentro (desplazado --logo-shift, medido en JS). Luego la píldora crece
+   hacia los dos lados y el menú queda a la vista según se abre. Se anima el
+   ANCHO (no un recorte) para que la sombra y el cristal se vean desde el
+   primer momento. Mientras tanto el menú no se encoge ni se parte en líneas. */
 html.js body.home .site-nav {
   opacity: 0;
-  clip-path: inset(0 calc(50% - var(--stamp-half, 24px)) 0 calc(50% - var(--stamp-half, 24px)) round 999px);
+  width: var(--nav-h, 54px);
+  overflow: hidden;
 }
 
 html.js body.home .site-nav__logo {
-  transform: translateX(var(--logo-offset, 0px));
+  opacity: 0;
+  transform: translateX(var(--logo-shift, 0px));
 }
 
-/* El menú (enlaces + botón "Natalia") se oculta aparte, no solo por el
-   recorte: en pantallas estrechas el centro de la píldora puede caer
-   encima de su propio texto, y sin esto se colaría por la ventana
-   estrecha del "sello". */
 html.js body.home .site-nav__menu {
   opacity: 0;
+  flex: none;
 }
 
 /* Botón de reserva (referencia: animación "handle reveal" de svgator).
@@ -630,9 +632,15 @@ html.js body.home .site-nav__menu {
    izquierda y el texto se revela de izquierda a derecha. */
 html.js body.home .floating-cta {
   opacity: 0;
-  clip-path: inset(0 calc((100% - var(--cta-h, 46px)) / 2) 0 calc((100% - var(--cta-h, 46px)) / 2) round 999px);
   /* Sin transition aquí: cada paso se arma con su clase, igual que el
      resto de la secuencia. */
+}
+
+/* El recorte va en el botón interior y la sombra (drop-shadow) en el <a>
+   que lo envuelve: así la sombra sigue la forma recortada y se ve desde el
+   primer momento, en vez de aparecer de golpe al final. */
+html.js body.home .floating-cta .btn {
+  clip-path: inset(0 calc((100% - var(--cta-h, 46px)) / 2) 0 calc((100% - var(--cta-h, 46px)) / 2) round 999px);
 }
 
 html.js body.home .floating-cta__icon {
@@ -680,35 +688,35 @@ html.js body.home.intro-lead .hero__lead {
   transform: translateY(0);
 }
 
-/* 5 · "sello": el símbolo NP aparece en el centro de la navbar, sin
-   fondo, con un pequeño rebote. */
+/* 5 · la navbar nace como un punto en el centro, crece hasta ser un círculo
+   y el símbolo NP aparece dentro. */
 html.js body.home.intro-stamp .site-nav {
-  animation: nav-stamp 320ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation: hero-pop 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+html.js body.home.intro-stamp .site-nav__logo {
+  opacity: 1;
+  transition: opacity 250ms ease 200ms;
 }
 
-/* 6 · la píldora de la navbar se abre hacia los dos lados mientras el
-   símbolo se desliza a su sitio real; el menú (enlaces + botón Natalia)
-   queda a la vista según se abre. */
+/* 6 · la píldora crece hacia los dos lados a la vez, el símbolo se va a su
+   sitio a la izquierda y el menú (enlaces + botón Natalia) se va viendo. */
 html.js body.home.intro-chrome .site-nav {
-  clip-path: inset(0 0 0 0 round 999px);
-  transition: clip-path 650ms var(--ease-reveal);
+  width: var(--nav-w, 100%);
+  transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 html.js body.home.intro-chrome .site-nav__logo {
-  transform: translateX(0);
-  transition: transform 650ms var(--ease-reveal);
+  transform: none;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 html.js body.home.intro-chrome .site-nav__menu {
   opacity: 1;
-  transition: opacity 500ms var(--ease-reveal) 150ms;
+  transition: opacity 150ms ease 120ms;
 }
 
-/* 7 · solo cuando el menú ya está a la vista entra el botón de reserva:
-   la bola llega deslizándose desde la derecha y rebota un poco al
-   detenerse en su sitio real. */
+/* 7 · cuando la navbar ya está abierta entra el botón de reserva: mismo
+   gesto (punto → círculo con icono → píldora). */
 html.js body.home.intro-cta .floating-cta {
-  animation: cta-pop 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: hero-pop 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 html.js body.home.intro-cta .floating-cta__icon {
   opacity: 1;
@@ -717,7 +725,7 @@ html.js body.home.intro-cta .floating-cta__icon {
 
 /* 8 · la píldora crece desde el círculo hacia los dos lados, el icono pasa
    a la izquierda y el texto se revela de izquierda a derecha. */
-html.js body.home.intro-cta-open .floating-cta {
+html.js body.home.intro-cta-open .floating-cta .btn {
   clip-path: inset(0 0 0 0 round 999px);
   transition: clip-path 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -753,23 +761,31 @@ html.js body.home.intro-done .hero__lead {
 
 html.js body.home.intro-done .site-nav {
   opacity: 1;
-  clip-path: none;
+  width: 100%;
+  overflow: visible;
   animation: none;
+  transition: none;
 }
 
 html.js body.home.intro-done .site-nav__logo {
+  opacity: 1;
   transform: none;
 }
 
 html.js body.home.intro-done .site-nav__menu {
   opacity: 1;
+  flex: 0 1 auto;
 }
 
 html.js body.home.intro-done .floating-cta {
   opacity: 1;
-  clip-path: none;
   transform: none;
   animation: none;
+}
+
+html.js body.home.intro-done .floating-cta .btn {
+  clip-path: none;
+  transition: none;
 }
 
 html.js body.home.intro-done .floating-cta__icon {
@@ -797,24 +813,9 @@ html.js body.home.intro-done .floating-cta__label {
   50% { border-right-color: transparent; }
 }
 
-@keyframes nav-stamp {
-  0% {
-    opacity: 0;
-    transform: scale(0.7);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* El círculo nace de un punto en el centro y crece (con fundido rápido),
-   frenando poco a poco y sin pasarse de tamaño. */
-@keyframes cta-pop {
+/* El círculo (navbar y botón de reserva) nace de un punto en el centro y crece
+   con un fundido rápido, frenando poco a poco y sin pasarse de tamaño. */
+@keyframes hero-pop {
   0% {
     opacity: 0;
     transform: scale(0.05);
@@ -848,6 +849,7 @@ html.js body.home.intro-done .floating-cta__label {
   html.js body.home .site-nav__logo,
   html.js body.home .site-nav__menu,
   html.js body.home .floating-cta,
+  html.js body.home .floating-cta .btn,
   html.js body.home .floating-cta__icon,
   html.js body.home .floating-cta__label {
     clip-path: none;
@@ -856,5 +858,15 @@ html.js body.home.intro-done .floating-cta__label {
     transform: none;
     transition: none;
     animation: none;
+  }
+
+  /* Estas dos necesitan su ancho/flex normal, no el de la secuencia. */
+  html.js body.home .site-nav {
+    width: 100%;
+    overflow: visible;
+  }
+
+  html.js body.home .site-nav__menu {
+    flex: 0 1 auto;
   }
 }

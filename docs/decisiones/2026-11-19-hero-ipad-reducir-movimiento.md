@@ -59,7 +59,25 @@ Se reproduce emulando `prefers-reduced-motion: reduce` en Chrome.
      provisional y está en `floating-cta.html`.
    - Pasos del script: `intro-cta-open` +650ms, `intro-done` +850ms.
      Con "Reducir movimiento" aparece directamente el botón completo.
-   - La navbar no se ha tocado.
+   - (La navbar se rehízo después con el mismo gesto: ver punto 5.)
+
+5. La **navbar** entra con el mismo gesto que el botón (`home.css?v=20`,
+   `components.css?v=6`, `hero-intro.js`): un punto nace en el centro, crece
+   hasta ser un círculo con el símbolo NP dentro, y la píldora crece hacia
+   los dos lados mientras el símbolo pasa a la izquierda y el menú se va
+   viendo. Se anima el **ancho** de `.site-nav` (`--nav-w`/`--nav-h`,
+   medidos en JS) en vez de un `clip-path`, y el símbolo se centra con
+   `--logo-shift` (se mide la imagen, no la caja del enlace, que lleva 8px
+   de relleno). `.site-nav__logo` pasa a `flex: none` (se encogía a 0 en
+   la fase de círculo). Pasos: `intro-chrome` +650ms, `intro-cta` +800ms.
+   Sustituye al "sello" con rebote y a `--stamp-half`/`--logo-offset`.
+6. **Sombras desde el principio.** Antes aparecían al final porque el
+   `clip-path` las recortaba hasta `intro-done`. En la navbar se resuelve
+   animando el ancho (la sombra y el cristal no se recortan). En el botón,
+   el recorte pasa al `.btn` interior y el `drop-shadow` al `<a>`
+   (`.floating-cta`), que sigue la forma recortada. Un `filter` en un
+   ancestro de la navbar rompería su `backdrop-filter`, por eso ahí no se
+   usa.
 
 ## Decisiones
 
