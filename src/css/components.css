@@ -143,6 +143,16 @@
   padding: 12px 25px;
 }
 
+/* iPad y otras tablets táctiles: el botón se separa más del borde derecho
+   y del inferior (a 16/24px quedaba pegado a la esquina). Con puntero
+   fino (ratón) y en móvil no cambia. */
+@media (min-width: 768px) and (pointer: coarse) {
+  .floating-cta {
+    right: 40px;
+    bottom: 40px;
+  }
+}
+
 /* ---- Tarjetas de tarifas ---------------------------------------------------- */
 .price-card {
   border: 1px solid var(--color-border);

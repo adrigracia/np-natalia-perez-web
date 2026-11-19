@@ -37,6 +37,11 @@ Se reproduce emulando `prefers-reduced-motion: reduce` en Chrome.
    110% × 226/866 del SVG) y el párrafo se ensancha a 560px para ocupar
    menos líneas. No afecta a móvil, iPad vertical ni escritorio.
 
+3. Botón flotante "Reserva tu cita" en tablets táctiles
+   (`@media (min-width: 768px) and (pointer: coarse)` en
+   `components.css`): pasa de `right: 16px; bottom: 24px` a 40px y 40px.
+   Con ratón y en móvil no cambia. Lo comparten todas las páginas.
+
 ## Decisiones
 
 - Con "Reducir movimiento" activado **no se reproducen las animaciones**
