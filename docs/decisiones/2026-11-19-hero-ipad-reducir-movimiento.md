@@ -123,3 +123,8 @@ Se reproduce emulando `prefers-reduced-motion: reduce` en Chrome.
   lo va descubriendo de izquierda a derecha con `clip-path`. Al terminar
   vuelve a `position:static`.
 - `home.css?v=22`. Verificado a 390/834/1440, con y sin reducir movimiento.
+
+## 9. Botón flotante: misma distancia abajo y a la derecha
+
+- En móvil/ratón estaba a 16px a la derecha y 24px abajo; ahora 16px y 16px.
+  En tablet táctil sigue 60px / 60px. `components.css?v=7`.
