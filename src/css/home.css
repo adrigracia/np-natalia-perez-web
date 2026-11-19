@@ -110,6 +110,33 @@
   }
 }
 
+/* iPad en horizontal (y tablets de proporción parecida).
+   El brochazo mide 110% del ancho y su alto crece con él (relación del SVG
+   226/866), pero el hero en horizontal es poco alto: el párrafo de apoyo,
+   centrado en el hueco, acababa montado sobre el borde inferior del trazo.
+   Aquí se empuja el hueco hacia abajo hasta dejar el párrafo justo debajo
+   del brochazo, y se ensancha para que ocupe menos líneas y quepa antes de
+   "Fisioterapia". Solo afecta de 768 a 1199px de ancho en horizontal: ni
+   móvil, ni iPad en vertical, ni escritorio. */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: landscape) {
+  .hero {
+    /* Mismos valores que el padding superior y el gap de .hero/.hero__inner
+       en ≥768px; se repiten aquí para poder restarlos del cálculo. */
+    --hero-pt: clamp(32px, 10svh, 92px);
+    --hero-gap: clamp(20px, 5svh, 48px);
+  }
+
+  .hero__lead-wrap {
+    /* alto del brochazo (28vw ≈ 110% × 226/866) + 12px de aire, menos lo
+       que ya hay encima del hueco: padding del hero + nombre + gap. */
+    padding-top: max(0px, calc(28vw + 12px - var(--hero-pt) - var(--hero-gap) - 1.1 * var(--fs-h1)));
+  }
+
+  .hero__lead {
+    max-width: 560px;
+  }
+}
+
 /* ---- Secciones genéricas ----------------------------------------------------- */
 .section {
   padding: 64px 16px;
@@ -785,24 +812,38 @@ html.js body.home.intro-done .floating-cta__label {
   }
 }
 
+/* Con "Reducir movimiento" activado (p. ej. en iPadOS) no hay secuencia: todo
+   aparece ya en su sitio. Ojo con lo que NO se debe resetear aquí:
+   - width: solo en los textos "máquina de escribir" (.type). Ponerlo en el
+     resto pisaba el ancho de la navbar (100%) y del brochazo (110%/185%) y
+     se veían encogidos.
+   - transform: no en el brochazo, que lo usa para centrarse
+     (translateX(-50%)); sin él se desplazaba a la derecha. */
 @media (prefers-reduced-motion: reduce) {
-  html.js body.home .hero__brush,
   html.js body.home .hero__name .type,
-  html.js body.home .hero__discipline .type,
+  html.js body.home .hero__discipline .type {
+    width: auto;
+    border-right-color: transparent;
+    animation: none;
+  }
+
+  html.js body.home .hero__brush {
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: none;
+    transition: none;
+  }
+
   html.js body.home .hero__lead,
   html.js body.home .site-nav,
   html.js body.home .site-nav__logo,
   html.js body.home .site-nav__menu,
   html.js body.home .floating-cta,
   html.js body.home .floating-cta__label {
-    -webkit-mask-image: none;
-    mask-image: none;
     clip-path: none;
-    width: auto;
     opacity: 1;
     visibility: visible;
     transform: none;
-    border-right-color: transparent;
     transition: none;
     animation: none;
   }
