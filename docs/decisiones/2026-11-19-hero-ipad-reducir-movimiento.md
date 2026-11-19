@@ -39,7 +39,8 @@ Se reproduce emulando `prefers-reduced-motion: reduce` en Chrome.
 
 3. Botón flotante "Reserva tu cita" en tablets táctiles
    (`@media (min-width: 768px) and (pointer: coarse)` en
-   `components.css`): pasa de `right: 16px; bottom: 24px` a 40px y 40px.
+   `components.css`): pasa de `right: 16px; bottom: 24px` a 60px y 60px (la usuaria
+   eligió 60px en ambos lados tras probar con 40px).
    Con ratón y en móvil no cambia. Lo comparten todas las páginas.
 
 ## Decisiones

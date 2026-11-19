@@ -144,12 +144,12 @@
 }
 
 /* iPad y otras tablets táctiles: el botón se separa más del borde derecho
-   y del inferior (a 16/24px quedaba pegado a la esquina). Con puntero
+   y del inferior (a 16/24px quedaba pegado a la esquina; ahora 60px en ambos lados). Con puntero
    fino (ratón) y en móvil no cambia. */
 @media (min-width: 768px) and (pointer: coarse) {
   .floating-cta {
-    right: 40px;
-    bottom: 40px;
+    right: 60px;
+    bottom: 60px;
   }
 }
 
