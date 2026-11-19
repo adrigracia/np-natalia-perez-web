@@ -604,6 +604,7 @@ html.js-intro body.home .hero__discipline {
 html.js-intro body.home .site-nav {
   opacity: 0;
   width: var(--nav-h, 54px);
+  height: var(--nav-h, 54px); /* el menú sale del flujo: se fija el alto */
   overflow: hidden;
 }
 
@@ -612,9 +613,20 @@ html.js-intro body.home .site-nav__logo {
   transform: translateX(var(--logo-shift, 0px));
 }
 
+/* El menú se queda QUIETO en su sitio final (a una distancia --menu-x del
+   centro de la navbar, medida en JS) y la píldora, al crecer, lo va
+   descubriendo de izquierda a derecha. Si siguiera el flujo normal se
+   desplazaría hacia la derecha mientras el símbolo va a la izquierda, y eso
+   se veía raro, sobre todo en móvil. */
 html.js-intro body.home .site-nav__menu {
   opacity: 0;
-  flex: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--menu-w, auto);
+  flex-wrap: nowrap;
+  transform: translate(var(--menu-x, 0px), -50%);
+  clip-path: inset(0 100% 0 0);
 }
 
 /* Botón de reserva (referencia: animación "handle reveal" de svgator).
@@ -683,7 +695,8 @@ html.js-intro body.home.intro-chrome .site-nav__logo {
 }
 html.js-intro body.home.intro-chrome .site-nav__menu {
   opacity: 1;
-  transition: opacity 150ms ease 120ms;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 500ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, opacity 150ms ease 120ms;
 }
 
 /* 7 · cuando la navbar ya está abierta entra el botón de reserva: mismo
@@ -730,6 +743,7 @@ html.js-intro body.home.intro-done .hero__discipline {
 html.js-intro body.home.intro-done .site-nav {
   opacity: 1;
   width: 100%;
+  height: auto;
   overflow: visible;
   animation: none;
   transition: none;
@@ -742,7 +756,12 @@ html.js-intro body.home.intro-done .site-nav__logo {
 
 html.js-intro body.home.intro-done .site-nav__menu {
   opacity: 1;
-  flex: 0 1 auto;
+  position: static;
+  width: auto;
+  flex-wrap: wrap;
+  transform: none;
+  clip-path: none;
+  transition: none;
 }
 
 html.js-intro body.home.intro-done .floating-cta {
@@ -818,10 +837,13 @@ html.js-intro body.home.intro-done .floating-cta__label {
   /* Estas dos necesitan su ancho/flex normal, no el de la secuencia. */
   html.js-intro body.home .site-nav {
     width: 100%;
+    height: auto;
     overflow: visible;
   }
 
   html.js-intro body.home .site-nav__menu {
-    flex: 0 1 auto;
+    position: static;
+    width: auto;
+    flex-wrap: wrap;
   }
 }

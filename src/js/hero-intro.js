@@ -25,20 +25,35 @@
     // centro del círculo: se mide cuánto hay que desplazarlo.
     var logo = document.querySelector(".site-nav__logo");
     var nav = document.querySelector(".site-nav");
-    if (logo && nav) {
-      nav.style.width = "100%";
-      nav.style.overflow = "visible";
+    var menu = document.querySelector(".site-nav__menu");
+    if (logo && nav && menu) {
+      // Se mide la disposición FINAL (la normal, sin las reglas de la
+      // secuencia) forzando un instante esos estilos en línea.
+      var forced = [
+        [nav, { width: "100%", height: "auto", overflow: "visible" }],
+        [menu, { position: "static", width: "auto", flexWrap: "wrap", transform: "none" }]
+      ];
+      var saved = forced.map(function (f) {
+        var o = {};
+        Object.keys(f[1]).forEach(function (k) { o[k] = f[0].style[k]; f[0].style[k] = f[1][k]; });
+        return o;
+      });
       var navRect = nav.getBoundingClientRect();
       // Se centra la imagen del símbolo, no la caja del enlace (lleva 8px de
       // relleno a la izquierda).
       var logoImg = logo.querySelector("img") || logo;
       var logoRect = logoImg.getBoundingClientRect();
-      nav.style.width = "";
-      nav.style.overflow = "";
+      var menuRect = menu.getBoundingClientRect();
+      forced.forEach(function (f, i) {
+        Object.keys(f[1]).forEach(function (k) { f[0].style[k] = saved[i][k]; });
+      });
+      var navCenter = navRect.left + navRect.width / 2;
       var logoCenter = logoRect.left - navRect.left + logoRect.width / 2;
       nav.style.setProperty("--nav-w", navRect.width + "px");
       nav.style.setProperty("--nav-h", navRect.height + "px");
       logo.style.setProperty("--logo-shift", navRect.height / 2 - logoCenter + "px");
+      menu.style.setProperty("--menu-x", menuRect.left - navCenter + "px");
+      menu.style.setProperty("--menu-w", Math.ceil(menuRect.width) + "px");
     }
 
     // El círculo del botón de reserva necesita su alto real (para ser un

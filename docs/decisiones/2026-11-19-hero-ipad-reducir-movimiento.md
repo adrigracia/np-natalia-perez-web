@@ -112,3 +112,14 @@ Se reproduce emulando `prefers-reduced-motion: reduce` en Chrome.
   emulación de viewport. Confirmar en el iPad tras subir la rama.
 - Queda para la fase de accesibilidad el solape del botón flotante con
   "Fisioterapia" en pantallas de menos de ~400px de alto.
+
+## 8. Navbar en móvil: el menú ya no se desplaza al expandirse
+
+- Problema (390px): al crecer la píldora, los enlaces aparecían pegados al
+  símbolo y se deslizaban hacia la derecha mientras el símbolo iba a la
+  izquierda; efecto raro.
+- Solución: durante la secuencia el menú queda quieto en su posición final
+  (`position:absolute`, `--menu-x` y `--menu-w` medidos en JS) y la píldora
+  lo va descubriendo de izquierda a derecha con `clip-path`. Al terminar
+  vuelve a `position:static`.
+- `home.css?v=22`. Verificado a 390/834/1440, con y sin reducir movimiento.
