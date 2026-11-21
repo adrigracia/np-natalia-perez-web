@@ -39,6 +39,7 @@
 .site-nav__logo {
   display: flex;
   align-items: center;
+  flex: none; /* el símbolo no se encoge nunca (importante en la animación de entrada) */
   padding-left: 8px;
 }
 
@@ -134,13 +135,42 @@
 .floating-cta {
   position: fixed;
   right: 16px;
-  bottom: 24px;
+  bottom: 16px;
   z-index: 90;
+  /* La sombra va aquí y no en el botón interior para que siga su forma
+     aunque el botón esté recortado durante la animación de entrada. */
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.25));
 }
 
 .floating-cta .btn {
+  display: flex;
   font-size: var(--fs-button);
-  padding: 12px 25px;
+  padding: 12px 24px 12px 20px;
+  gap: 10px;
+  filter: none;
+}
+
+/* Icono de calendario a la izquierda del texto (también en el estado final,
+   como en la animación de referencia). En la portada se anima desde el
+   centro del círculo inicial: ver home.css. */
+.floating-cta__icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+.floating-cta__label {
+  display: inline-block;
+}
+
+/* iPad y otras tablets táctiles: el botón se separa más del borde derecho
+   y del inferior (a 16/24px quedaba pegado a la esquina; ahora 60px en ambos lados). Con puntero
+   fino (ratón) y en móvil no cambia. */
+@media (min-width: 768px) and (pointer: coarse) {
+  .floating-cta {
+    right: 60px;
+    bottom: 60px;
+  }
 }
 
 /* ---- Tarjetas de tarifas ---------------------------------------------------- */

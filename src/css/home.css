@@ -10,8 +10,18 @@
 .hero {
   position: relative;
   overflow-x: hidden;
-  overflow-y: visible;
-  padding: 56px 0 88px;
+  overflow-y: visible; /* red de seguridad: el contenido nunca se recorta */
+  /* Ocupa como mínimo toda la pantalla, en cualquier alto, para que la
+     siguiente sección nunca asome junto al hero. Se resta el alto de la
+     navbar fija porque .page-body ya reserva ese espacio arriba (si no,
+     el hero se pasaría de la pantalla justo esa misma cantidad). svh con
+     dvh como mejora progresiva (se ajusta si la barra del navegador
+     cambia de alto). */
+  min-height: calc(100svh - var(--nav-height));
+  min-height: calc(100dvh - var(--nav-height));
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 8svh, 56px) 0 clamp(20px, 12svh, 88px);
 }
 
 .hero__brush {
@@ -33,9 +43,10 @@
   max-width: var(--content-max);
   margin: 0 auto;
   padding: 0 16px;
+  flex: 1; /* llena el alto que deje el padding de .hero, sea cual sea */
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: clamp(14px, 4svh, 28px);
 }
 
 .hero__name {
@@ -43,6 +54,18 @@
   font-weight: var(--fw-semibold);
   line-height: 1.1;
   color: var(--color-ink);
+}
+
+/* El hueco entre el nombre y "Fisioterapia" se reparte aquí: el párrafo
+   queda centrado en vertical dentro de ese hueco y "Fisioterapia" se
+   queda siempre pegada abajo, cerca del botón, sea cual sea el alto de
+   la pantalla. */
+.hero__lead-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .hero__lead {
@@ -68,7 +91,7 @@
 
 @media (min-width: 768px) {
   .hero {
-    padding: 92px 0 120px;
+    padding: clamp(32px, 10svh, 92px) 0 clamp(40px, 13svh, 120px);
   }
 
   .hero__brush {
@@ -77,13 +100,40 @@
 
   .hero__inner {
     padding: 0 64px;
-    gap: 48px;
+    gap: clamp(20px, 5svh, 48px);
   }
 
   .hero__lead {
     align-self: center;
     max-width: 380px;
     margin: -22px -126px;
+  }
+}
+
+/* iPad en horizontal (y tablets de proporción parecida).
+   El brochazo mide 110% del ancho y su alto crece con él (relación del SVG
+   226/866), pero el hero en horizontal es poco alto: el párrafo de apoyo,
+   centrado en el hueco, acababa montado sobre el borde inferior del trazo.
+   Aquí se empuja el hueco hacia abajo hasta dejar el párrafo justo debajo
+   del brochazo, y se ensancha para que ocupe menos líneas y quepa antes de
+   "Fisioterapia". Solo afecta de 768 a 1199px de ancho en horizontal: ni
+   móvil, ni iPad en vertical, ni escritorio. */
+@media (min-width: 768px) and (max-width: 1199px) and (orientation: landscape) {
+  .hero {
+    /* Mismos valores que el padding superior y el gap de .hero/.hero__inner
+       en ≥768px; se repiten aquí para poder restarlos del cálculo. */
+    --hero-pt: clamp(32px, 10svh, 92px);
+    --hero-gap: clamp(20px, 5svh, 48px);
+  }
+
+  .hero__lead-wrap {
+    /* alto del brochazo (28vw ≈ 110% × 226/866) + 12px de aire, menos lo
+       que ya hay encima del hueco: padding del hero + nombre + gap. */
+    padding-top: max(0px, calc(28vw + 12px - var(--hero-pt) - var(--hero-gap) - 1.1 * var(--fs-h1)));
+  }
+
+  .hero__lead {
+    max-width: 560px;
   }
 }
 
@@ -509,5 +559,291 @@
   .oferta__text {
     padding: 0;
     margin-top: 0;
+  }
+}
+
+/* ==========================================================================
+   Hero — secuencia de entrada (solo Home, requiere JS y solo la primera vez de cada sesión)
+   La progresión la gobierna src/js/hero-intro.js, que va añadiendo estas
+   clases de forma acumulativa sobre <body class="home">. Sin JavaScript
+   (o si <html> no tiene la clase "js") nada de este bloque se aplica y la
+   sección se ve siempre completa, exactamente como si no existiera.
+   Con prefers-reduced-motion: reduce, el script salta directo a
+   "intro-done" y el bloque de abajo fuerza además el estado final.
+   ========================================================================== */
+
+html.js-intro body.home .hero__brush {
+  /* Máscara el doble de ancha que la imagen, con un filo difuminado
+     de 64px en su centro. Al desplazar mask-position ese filo barre
+     la imagen de derecha a izquierda, como un trazo real. */
+  -webkit-mask-image: linear-gradient(to right, transparent 0, transparent 50%, black calc(50% + 64px), black 100%);
+  mask-image: linear-gradient(to right, transparent 0, transparent 50%, black calc(50% + 64px), black 100%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0% 0;
+  mask-position: 0% 0;
+}
+
+/* Los tres textos entran con un fundido y una pequeña subida, uno tras otro
+   y rápido (sin máquina de escribir: hacía esperar para leer lo básico). */
+html.js-intro body.home .hero__name,
+html.js-intro body.home .hero__lead,
+html.js-intro body.home .hero__discipline {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* Navbar: misma coreografía que el botón de reserva. Empieza como un círculo
+   (su propio alto, --nav-h) en el centro de la píldora final, con el símbolo
+   NP dentro (desplazado --logo-shift, medido en JS). Luego la píldora crece
+   hacia los dos lados y el menú queda a la vista según se abre. Se anima el
+   ANCHO (no un recorte) para que la sombra y el cristal se vean desde el
+   primer momento. Mientras tanto el menú no se encoge ni se parte en líneas. */
+html.js-intro body.home .site-nav {
+  opacity: 0;
+  width: var(--nav-h, 54px);
+  height: var(--nav-h, 54px); /* el menú sale del flujo: se fija el alto */
+  overflow: hidden;
+}
+
+html.js-intro body.home .site-nav__logo {
+  opacity: 0;
+  transform: translateX(var(--logo-shift, 0px));
+}
+
+/* El menú se queda QUIETO en su sitio final (a una distancia --menu-x del
+   centro de la navbar, medida en JS) y la píldora, al crecer, lo va
+   descubriendo de izquierda a derecha. Si siguiera el flujo normal se
+   desplazaría hacia la derecha mientras el símbolo va a la izquierda, y eso
+   se veía raro, sobre todo en móvil. */
+html.js-intro body.home .site-nav__menu {
+  opacity: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--menu-w, auto);
+  flex-wrap: nowrap;
+  transform: translate(var(--menu-x, 0px), -50%);
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Botón de reserva (referencia: animación "handle reveal" de svgator).
+   Empieza como un círculo (su propio alto, --cta-h) en el CENTRO de la
+   píldora final: invisible y diminuto. El icono está dentro del círculo
+   (desplazado --icon-shift, medido en JS) y el texto, recortado. Luego la
+   píldora crece hacia los dos lados a la vez, el icono se va a su sitio a la
+   izquierda y el texto se revela de izquierda a derecha. */
+html.js-intro body.home .floating-cta {
+  opacity: 0;
+  /* Sin transition aquí: cada paso se arma con su clase, igual que el
+     resto de la secuencia. */
+}
+
+/* El recorte va en el botón interior y la sombra (drop-shadow) en el <a>
+   que lo envuelve: así la sombra sigue la forma recortada y se ve desde el
+   primer momento, en vez de aparecer de golpe al final. */
+html.js-intro body.home .floating-cta .btn {
+  clip-path: inset(0 calc((100% - var(--cta-h, 46px)) / 2) 0 calc((100% - var(--cta-h, 46px)) / 2) round 999px);
+}
+
+html.js-intro body.home .floating-cta__icon {
+  opacity: 0;
+  transform: translateX(var(--icon-shift, 0px));
+}
+
+html.js-intro body.home .floating-cta__label {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+/* 1 · el brochazo se pinta solo, de derecha a izquierda */
+html.js-intro body.home.intro-brush .hero__brush {
+  animation: hero-brush 900ms var(--ease-reveal) forwards;
+}
+
+/* 2 · "Natalia Pérez", 3 · el párrafo de apoyo, 4 · "Fisioterapia":
+   fundido + subida de 14px, escalonados. */
+html.js-intro body.home.intro-name .hero__name,
+html.js-intro body.home.intro-lead .hero__lead,
+html.js-intro body.home.intro-disc .hero__discipline {
+  opacity: 1;
+  transform: none;
+  transition: opacity 450ms ease-out, transform 450ms var(--ease-reveal);
+}
+
+/* 5 · la navbar nace como un punto en el centro, crece hasta ser un círculo
+   y el símbolo NP aparece dentro. */
+html.js-intro body.home.intro-stamp .site-nav {
+  animation: hero-pop 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+html.js-intro body.home.intro-stamp .site-nav__logo {
+  opacity: 1;
+  transition: opacity 250ms ease 200ms;
+}
+
+/* 6 · la píldora crece hacia los dos lados a la vez, el símbolo se va a su
+   sitio a la izquierda y el menú (enlaces + botón Natalia) se va viendo. */
+html.js-intro body.home.intro-chrome .site-nav {
+  width: var(--nav-w, 100%);
+  transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js-intro body.home.intro-chrome .site-nav__logo {
+  transform: none;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js-intro body.home.intro-chrome .site-nav__menu {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 500ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, opacity 150ms ease 120ms;
+}
+
+/* 7 · cuando la navbar ya está abierta entra el botón de reserva: mismo
+   gesto (punto → círculo con icono → píldora). */
+html.js-intro body.home.intro-cta .floating-cta {
+  animation: hero-pop 450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+html.js-intro body.home.intro-cta .floating-cta__icon {
+  opacity: 1;
+  transition: opacity 250ms ease 200ms;
+}
+
+/* 8 · la píldora crece desde el círculo hacia los dos lados, el icono pasa
+   a la izquierda y el texto se revela de izquierda a derecha. */
+html.js-intro body.home.intro-cta-open .floating-cta .btn {
+  clip-path: inset(0 0 0 0 round 999px);
+  transition: clip-path 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js-intro body.home.intro-cta-open .floating-cta__icon {
+  transform: none;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js-intro body.home.intro-cta-open .floating-cta__label {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 500ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, opacity 150ms ease 120ms;
+}
+
+/* Estado final / red de seguridad: si algo falla a mitad de la secuencia,
+   intro-done fuerza igualmente el resultado completo. */
+html.js-intro body.home.intro-done .hero__brush {
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation: none;
+}
+
+html.js-intro body.home.intro-done .hero__name,
+html.js-intro body.home.intro-done .hero__lead,
+html.js-intro body.home.intro-done .hero__discipline {
+  opacity: 1;
+  transform: none;
+}
+
+html.js-intro body.home.intro-done .site-nav {
+  opacity: 1;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: none;
+  transition: none;
+}
+
+html.js-intro body.home.intro-done .site-nav__logo {
+  opacity: 1;
+  transform: none;
+}
+
+html.js-intro body.home.intro-done .site-nav__menu {
+  opacity: 1;
+  position: static;
+  width: auto;
+  flex-wrap: wrap;
+  transform: none;
+  clip-path: none;
+  transition: none;
+}
+
+html.js-intro body.home.intro-done .floating-cta {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+html.js-intro body.home.intro-done .floating-cta .btn {
+  clip-path: none;
+  transition: none;
+}
+
+html.js-intro body.home.intro-done .floating-cta__icon {
+  opacity: 1;
+  transform: none;
+}
+
+html.js-intro body.home.intro-done .floating-cta__label {
+  opacity: 1;
+  clip-path: none;
+}
+
+@keyframes hero-brush {
+  to {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+}
+
+/* El círculo (navbar y botón de reserva) nace de un punto en el centro y crece
+   con un fundido rápido, frenando poco a poco y sin pasarse de tamaño. */
+@keyframes hero-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.05);
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-intro body.home .hero__brush {
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: none;
+    transition: none;
+  }
+
+  html.js-intro body.home .hero__name,
+  html.js-intro body.home .hero__discipline,
+  html.js-intro body.home .hero__lead,
+  html.js-intro body.home .site-nav,
+  html.js-intro body.home .site-nav__logo,
+  html.js-intro body.home .site-nav__menu,
+  html.js-intro body.home .floating-cta,
+  html.js-intro body.home .floating-cta .btn,
+  html.js-intro body.home .floating-cta__icon,
+  html.js-intro body.home .floating-cta__label {
+    clip-path: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+
+  /* Estas dos necesitan su ancho/flex normal, no el de la secuencia. */
+  html.js-intro body.home .site-nav {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  html.js-intro body.home .site-nav__menu {
+    position: static;
+    width: auto;
+    flex-wrap: wrap;
   }
 }
