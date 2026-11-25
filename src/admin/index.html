@@ -47,6 +47,10 @@
           this.insertarEnSeleccion("**", "**", "texto en negrita");
         },
 
+        onCursiva: function () {
+          this.insertarEnSeleccion("*", "*", "texto en cursiva");
+        },
+
         onEnlace: function () {
           // De momento solo se admiten correos y URLs externas (http/https);
           // enlazar a una página propia de esta web (ej. "natalia.html")
@@ -143,6 +147,11 @@
                   { type: "button", title: "Negrita", onClick: this.onNegrita, style: Object.assign({}, estiloBoton, { fontWeight: "bold", fontSize: "14px" }) },
                   "B"
                 ),
+                h(
+                  "button",
+                  { type: "button", title: "Cursiva", onClick: this.onCursiva, style: Object.assign({}, estiloBoton, { fontStyle: "italic", fontSize: "14px" }) },
+                  "I"
+                ),
                 h("button", { type: "button", title: "Insertar enlace", onClick: this.onEnlace, style: estiloBoton }, iconoEnlace)
               ),
               h("textarea", {
@@ -186,6 +195,7 @@
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;")
             .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+            .replace(/\*([^*]+)\*/g, "<em>$1</em>")
             .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
             .split(/\n\s*\n/)
             .map(function (parrafo) {
