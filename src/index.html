@@ -67,7 +67,7 @@ isHome: true
           <p class="informativa__text">
             Por eso hemos creado <strong>diferentes formas de acompañarte:</strong> desde consultas puntuales hasta procesos de seguimiento que requieren progresiones y supervisiones cercanas.
           </p>
-          <div class="informativa__cta" data-expires="{{ oferta.oferta.fechaCaducidad }}">
+          <div class="informativa__cta" data-expires="{{ promocion.promocion.fechaCaducidad }}">
             <p class="informativa__cta-title">¡Aprovecha la<br />promoción de apertura!</p>
             <a href="#oferta" class="btn btn-ghost-sage">Ver condiciones</a>
           </div>
@@ -230,14 +230,14 @@ isHome: true
     </section>
 
     <!-- Oferta -->
-    <section class="oferta" aria-label="Promoción especial de apertura" data-expires="{{ oferta.oferta.fechaCaducidad }}">
+    <section class="oferta" aria-label="Promoción especial de apertura" data-expires="{{ promocion.promocion.fechaCaducidad }}">
       <div id="oferta" class="oferta__bg" aria-hidden="true">
         <picture>
           <source srcset="public/elementos%20ilustrados/background-circulo-rojo-mobile.svg" media="(max-width: 767px)" />
           <img src="public/elementos ilustrados/background-circulo-rojo.png" alt="" />
         </picture>
       </div>
-      <div class="oferta__text" data-reveal>{{ oferta.oferta.texto | markdownify }}</div>
+      <div class="oferta__text" data-reveal>{{ promocion.promocion.texto | markdownify }}</div>
     </section>
 
     <!-- Footer -->
