@@ -4,7 +4,7 @@
     {
       "name": "static-site",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "4173", "--directory", "_site"],
+      "runtimeArgs": ["-m", "http.server", "4173", "--directory", "/Users/adriana/Library/Mobile Documents/com~apple~CloudDocs/Clientes/Web-natalia-perez/.claude/worktrees/cms-decap/_site"],
       "port": 4173
     }
   ]
