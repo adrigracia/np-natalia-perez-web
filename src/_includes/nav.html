@@ -16,7 +16,7 @@
       <ul class="site-nav__links">
         <li><a href="{{ anchorPrefix }}#valoracion">Valoración</a></li>
         <li><a href="{{ anchorPrefix }}#tarifas">Tarifas</a></li>
-        <li data-expires="{{ oferta.fechaCaducidad }}"><a href="{{ anchorPrefix }}#oferta">Promoción</a></li>
+        <li data-expires="{{ oferta.oferta.fechaCaducidad }}"><a href="{{ anchorPrefix }}#oferta">Promoción</a></li>
       </ul>
       <a href="natalia.html" class="btn btn-sage"{% if isNatalia %} aria-current="page"{% endif %}>Natalia</a>
     </div>

@@ -20,10 +20,10 @@ locale: "es"
 collections:
   - name: "oferta"
     label: "Promoción de apertura"
-    files:
-      - name: "oferta"
-        label: "Promoción de apertura"
-        file: "src/_data/oferta.json"
-        fields:
-          - { label: "Fecha de caducidad (la promoción se oculta sola a partir de ese día)", name: "fechaCaducidad", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
-          - { label: "Texto de la promoción", name: "texto", widget: "markdown", buttons: ["bold", "italic", "link"], editor_components: [], modes: ["rich_text"] }
+    folder: "src/_data/oferta"
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    fields:
+      - { label: "Fecha de caducidad (la promoción se oculta sola a partir de ese día)", name: "fechaCaducidad", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+      - { label: "Texto de la promoción", name: "texto", widget: "markdown", buttons: ["bold", "italic", "link"], editor_components: [], modes: ["rich_text"] }
