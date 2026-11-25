@@ -21,9 +21,13 @@ collections:
   - name: "oferta"
     label: "Promoción de apertura"
     folder: "src/_data/oferta"
+    extension: "json"
+    format: "json"
     create: false
     delete: false
     slug: "{{slug}}"
+    identifier_field: "fechaCaducidad"
+    summary: "Promoción de apertura (caduca el {{fechaCaducidad}})"
     fields:
       - { label: "Fecha de caducidad (la promoción se oculta sola a partir de ese día)", name: "fechaCaducidad", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
       - { label: "Texto de la promoción", name: "texto", widget: "markdown", buttons: ["bold", "italic", "link"], editor_components: [], modes: ["rich_text"] }
