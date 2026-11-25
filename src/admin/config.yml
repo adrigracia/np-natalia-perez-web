@@ -30,4 +30,4 @@ collections:
     summary: "Promoción (caduca el {{fechaCaducidad}})"
     fields:
       - { label: "Fecha de caducidad (la promoción se oculta sola a partir de ese día)", name: "fechaCaducidad", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
-      - { label: "Texto de la promoción", name: "texto", widget: "markdown", buttons: ["bold", "italic", "link"], editor_components: [], modes: ["rich_text"] }
+      - { label: "Texto de la promoción (entre 250 y 650 caracteres visibles)", name: "texto", widget: "textoVisible", minLength: 250, maxLength: 650 }
