@@ -45,11 +45,9 @@ isHome: true
       <div class="hero__inner">
         <h1 class="hero__name">Natalia Pérez</h1>
         <div class="hero__lead-wrap">
-          <p class="hero__lead">
-            <strong>Fisioterapia para entender tu cuerpo y potenciar tu funcionalidad</strong>, no solo tratar tus síntomas. Valoramos cómo te mueves, y analizamos qué factores pueden estar afectando a tu salud con el objetivo de encontrar la estrategia adaptada a tu situación.
-          </p>
+          <p class="hero__lead">{{ hero.hero.lead | markdownifyInline }}</p>
         </div>
-        <p class="hero__discipline">Fisioterapia</p>
+        <p class="hero__discipline">{{ hero.hero.disciplina }}</p>
       </div>
     </section>
 

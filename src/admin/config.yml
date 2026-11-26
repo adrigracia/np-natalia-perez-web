@@ -31,3 +31,17 @@ collections:
     fields:
       - { label: "Fecha de caducidad (la promoción se oculta sola a partir de ese día)", name: "fechaCaducidad", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
       - { label: "Texto de la promoción (entre 250 y 650 caracteres visibles)", name: "texto", widget: "textoVisible", minLength: 250, maxLength: 650 }
+
+  - name: "hero"
+    label: "Portada (hero)"
+    folder: "src/_data/hero"
+    extension: "json"
+    format: "json"
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    identifier_field: "disciplina"
+    summary: "Portada"
+    fields:
+      - { label: "Disciplina (palabra corta bajo el nombre)", name: "disciplina", widget: "string" }
+      - { label: "Párrafo de presentación", name: "lead", widget: "textoVisible" }

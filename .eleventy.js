@@ -9,6 +9,13 @@ module.exports = function (eleventyConfig) {
     return markdownIt.render(value || "");
   });
 
+  // Igual que "markdownify" pero sin envolver el resultado en <p>: para
+  // campos de una sola línea (como el párrafo del hero) donde esa etiqueta
+  // ya la pone la propia plantilla.
+  eleventyConfig.addFilter("markdownifyInline", function (value) {
+    return markdownIt.renderInline(value || "");
+  });
+
   eleventyConfig.addPassthroughCopy({ "src/css": "css" });
   eleventyConfig.addPassthroughCopy({ "src/public": "public" });
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
