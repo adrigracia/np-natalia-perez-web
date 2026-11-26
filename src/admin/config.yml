@@ -44,4 +44,4 @@ collections:
     summary: "Portada"
     fields:
       - { label: "Disciplina (palabra corta bajo el nombre)", name: "disciplina", widget: "string" }
-      - { label: "Párrafo de presentación", name: "lead", widget: "textoVisible" }
+      - { label: "Párrafo de presentación (máximo 500 caracteres visibles)", name: "lead", widget: "textoVisible", maxLength: 500 }
