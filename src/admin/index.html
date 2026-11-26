@@ -84,10 +84,10 @@
           var max = this.props.field.get("maxLength");
           var largo = textoVisible(this.props.value).length;
           if (min && largo < min) {
-            return { error: { message: "El texto visible tiene " + largo + " caracteres; hacen falta al menos " + min + "." } };
+            return { error: { message: "Hacen falta al menos " + min + " caracteres (ahora mismo tiene " + largo + ")." } };
           }
           if (max && largo > max) {
-            return { error: { message: "El texto visible tiene " + largo + " caracteres; el máximo son " + max + "." } };
+            return { error: { message: "Se ha pasado del máximo de " + max + " caracteres (ahora mismo tiene " + largo + ")." } };
           }
           return true;
         },
@@ -181,7 +181,7 @@
             h(
               "div",
               { style: { marginTop: "4px", fontSize: "12px", color: fuera ? "#c0392b" : "#6b7280" } },
-              largo + " caracteres visibles" + (min || max ? " (entre " + (min || 0) + " y " + (max || "∞") + ")" : "")
+              max ? largo + "/" + max + " caracteres" : min ? largo + " caracteres (mínimo " + min + ")" : largo + " caracteres"
             )
           );
         },
