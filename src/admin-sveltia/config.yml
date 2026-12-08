@@ -204,3 +204,66 @@ collections:
             fields:
               - { label: "Fecha de caducidad (la promoción se oculta sola a partir de ese día)", name: "fechaCaducidad", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
               - { label: "Texto de la promoción (entre 250 y 650 caracteres)", name: "texto", widget: "textoVisible", minLength: 250, maxLength: 650 }
+          - name: "legalIntro"
+            label: "Legal · Introducción"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Texto", name: "texto", widget: "textoVisible" }
+          - name: "avisoLegal"
+            label: "Legal · 1. Aviso legal"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - label: "Texto (admite títulos ### y listas)"
+                name: "cuerpo"
+                widget: "markdown"
+                buttons: ["bold", "italic", "link", "headings"]
+                headings: ["3"]
+                editor_components: []
+          - name: "privacidad"
+            label: "Legal · 2. Política de privacidad"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - label: "Texto (admite títulos ### y listas)"
+                name: "cuerpo"
+                widget: "markdown"
+                buttons: ["bold", "italic", "link", "bulleted-list", "headings"]
+                headings: ["3"]
+                editor_components: []
+          - name: "cookies"
+            label: "Legal · 3. Política de cookies"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - label: "Texto antes de la tabla de cookies"
+                name: "textoAntesTabla"
+                widget: "markdown"
+                buttons: ["bold", "italic", "link", "headings"]
+                headings: ["3"]
+                editor_components: []
+              - label: "Texto después de la tabla de cookies (la tabla de cookies no es editable aquí)"
+                name: "textoDespuesTabla"
+                widget: "markdown"
+                buttons: ["bold", "italic", "link", "bulleted-list", "headings"]
+                headings: ["3"]
+                editor_components: []
+              - { label: "Fecha de última actualización", name: "fechaActualizacion", widget: "string" }
+          - name: "politicaCentroIntro"
+            label: "Política del centro · Introducción"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Texto", name: "texto", widget: "textoVisible" }
+          - name: "politicaCentro"
+            label: "Política del centro · Texto"
+            widget: "object"
+            fields:
+              - label: "Texto (admite títulos ### y listas)"
+                name: "cuerpo"
+                widget: "markdown"
+                buttons: ["bold", "italic", "link", "bulleted-list", "headings"]
+                headings: ["3"]
+                editor_components: []
+              - { label: "Firma final", name: "firma", widget: "string" }

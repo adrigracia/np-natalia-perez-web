@@ -1,5 +1,20 @@
 const markdownIt = require("markdown-it")({ html: false, breaks: false, linkify: false });
 
+// Los enlaces externos (http/https) de cualquier texto en markdown se abren
+// en una pestaña nueva, igual que ya hacían los enlaces de legal.html y
+// politicas-centro.html antes de pasar por el CMS.
+const defaultLinkOpen = markdownIt.renderer.rules.link_open || function (tokens, idx, options, env, self) {
+  return self.renderToken(tokens, idx, options);
+};
+markdownIt.renderer.rules.link_open = function (tokens, idx, options, env, self) {
+  const href = tokens[idx].attrGet("href") || "";
+  if (/^https?:\/\//.test(href)) {
+    tokens[idx].attrSet("target", "_blank");
+    tokens[idx].attrSet("rel", "noopener");
+  }
+  return defaultLinkOpen(tokens, idx, options, env, self);
+};
+
 module.exports = function (eleventyConfig) {
   // Convierte un campo de texto del CMS (markdown: negrita, enlaces...) a
   // HTML. Se usa en bloques de texto libre como el de la promoción, donde
