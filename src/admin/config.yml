@@ -37,8 +37,8 @@ collections:
         allow_add: false
         allow_remove: false
         allow_reorder: false
-        min: 2
-        max: 2
+        min: 1
+        max: 1
         summary: "{{fields.type}}"
         types:
           - name: "menu"

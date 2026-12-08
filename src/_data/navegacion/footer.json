@@ -1,17 +1,6 @@
 {
-  "nombre": "Navegación",
+  "nombre": "Footer",
   "bloques": [
-    {
-      "type": "menu",
-      "enlaces": [
-        { "texto": "Valoración", "enlace": "#valoracion", "visible": true },
-        { "texto": "Tarifas", "enlace": "#tarifas", "visible": true },
-        { "texto": "Promoción", "enlace": "#oferta", "visible": true }
-      ],
-      "nataliaTexto": "Natalia",
-      "nataliaEnlace": "natalia.html",
-      "nataliaVisible": true
-    },
     {
       "type": "footer",
       "enlaces": [
