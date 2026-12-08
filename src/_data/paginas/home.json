@@ -15,6 +15,23 @@
       "botonEnlace": "#oferta"
     },
     {
+      "type": "valoracion",
+      "titulo": "Empezamos por entenderte",
+      "subtituloEtiqueta": "Valoración inicial",
+      "subtituloDuracion": "75 min",
+      "textoIntro": "No nos centramos únicamente en dónde duele. Construimos un mapa global de tu situación para entender qué puede estar influyendo en tus síntomas y qué necesitas realmente.",
+      "incluye": [
+        "Historia clínica completa.",
+        "Valoración por dominios: calidad del sueño, factores psicosociales, capacidad de carga de los tejidos, etc.",
+        "Análisis funcional adaptado a tu perfil.",
+        "Valoración del patrón respiratorio.",
+        "Análisis de control motor.",
+        "Valoración de carga de los principales eslabones relacionados con tu disciplina.",
+        "Orientación sobre ejercicio, prevención y posibles derivaciones a otros profesionales cuando sea necesario."
+      ],
+      "textoResultado": "un mapa para decidir qué hacer después."
+    },
+    {
       "type": "promocion",
       "fechaCaducidad": "2027-02-11",
       "texto": "El **11 de enero** comenzamos nueva etapa y nos encantaría que formaras parte de ella.\n\nPara celebrarlo, hemos preparado una **promoción especial de apertura**, válida hasta el **11 de febrero.**\n\nTodas las personas que reserven durante este periodo podrán disfrutar de una **sesión de fisioterapia a 50 € la sesión.**\n\n¿Te gustaría reservar cita? Escríbenos al correo [fisioterapianataliaperez@gmail.com](mailto:fisioterapianataliaperez@gmail.com) o reserva cita directamente mediante el enlace de nuestra página web.\n\nGracias por la confianza."

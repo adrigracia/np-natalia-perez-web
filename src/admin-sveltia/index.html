@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Panel de contenidos (Sveltia, prueba) · Natalia Pérez Fisioterapia</title>
+</head>
+<body>
+  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <script>
+    /* Campo de texto con negrita/enlace y un límite de caracteres sobre el
+       texto VISIBLE (como lo lee una persona), no sobre el markdown en
+       bruto. Decap valida de serie el texto tal como se guarda, así que
+       un límite "250-650" ahí contaría también los "**" y la sintaxis
+       del enlace; este widget cuenta solo lo que se ve. */
+    (function () {
+      function textoVisible(valor) {
+        var texto = valor || "";
+        texto = texto.replace(/\*\*([^*]+)\*\*/g, "$1");
+        texto = texto.replace(/\*([^*]+)\*/g, "$1");
+        texto = texto.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+        texto = texto.replace(/\n+/g, " ").trim();
+        return texto;
+      }
+
+      var Control = createClass({
+        insertarEnSeleccion: function (antes, despues, textoPorDefecto) {
+          var ta = this.textarea;
+          var valor = this.props.value || "";
+          var inicio = ta ? ta.selectionStart : valor.length;
+          var fin = ta ? ta.selectionEnd : valor.length;
+          var seleccionado = valor.slice(inicio, fin) || textoPorDefecto;
+          var nuevoValor = valor.slice(0, inicio) + antes + seleccionado + despues + valor.slice(fin);
+          this.props.onChange(nuevoValor);
+          var self = this;
+          setTimeout(function () {
+            if (self.textarea) {
+              self.textarea.focus();
+              var pos = inicio + antes.length + seleccionado.length;
+              self.textarea.setSelectionRange(pos, pos);
+            }
+          }, 0);
+        },
+
+        onNegrita: function () {
+          this.insertarEnSeleccion("**", "**", "texto en negrita");
+        },
+
+        onCursiva: function () {
+          this.insertarEnSeleccion("*", "*", "texto en cursiva");
+        },
+
+        onEnlace: function () {
+          // De momento solo se admiten correos y URLs externas (http/https);
+          // enlazar a una página propia de esta web (ej. "natalia.html")
+          // se deja fuera por ahora.
+          var url = window.prompt(
+            "¿A qué dirección debe llevar el enlace?\n\n" +
+              "Un correo: mailto:correo@dominio.com\n" +
+              "O una página externa: https://...\n\n" +
+              "(De momento no se puede enlazar a una página de esta misma web.)",
+            "mailto:"
+          );
+          if (!url) return;
+          if (!/^(mailto:|https?:\/\/)/i.test(url.trim())) {
+            window.alert(
+              "Esa dirección no parece un correo (mailto:...) ni una URL externa (https://...). " +
+                "Por ahora el enlace no admite páginas internas de la web."
+            );
+            return;
+          }
+          var ta = this.textarea;
+          var valor = this.props.value || "";
+          var inicio = ta ? ta.selectionStart : valor.length;
+          var fin = ta ? ta.selectionEnd : valor.length;
+          var seleccionado = valor.slice(inicio, fin) || "texto del enlace";
+          var nuevoValor = valor.slice(0, inicio) + "[" + seleccionado + "](" + url.trim() + ")" + valor.slice(fin);
+          this.props.onChange(nuevoValor);
+        },
+
+        isValid: function () {
+          var min = this.props.field.get("minLength");
+          var max = this.props.field.get("maxLength");
+          var largo = textoVisible(this.props.value).length;
+          if (min && largo < min) {
+            return { error: { message: "Hacen falta al menos " + min + " caracteres (ahora mismo tiene " + largo + ")." } };
+          }
+          if (max && largo > max) {
+            return { error: { message: "Se ha pasado del máximo de " + max + " caracteres (ahora mismo tiene " + largo + ")." } };
+          }
+          return true;
+        },
+
+        render: function () {
+          var self = this;
+          var valor = this.props.value || "";
+          var largo = textoVisible(valor).length;
+          var min = this.props.field.get("minLength");
+          var max = this.props.field.get("maxLength");
+          var fuera = (min && largo < min) || (max && largo > max);
+
+          var estiloBoton = {
+            background: "#fff",
+            border: "1px solid #c7c7c7",
+            borderRadius: "3px",
+            width: "30px",
+            height: "28px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: "#333",
+            cursor: "pointer",
+            padding: 0,
+          };
+
+          var iconoEnlace = h(
+            "svg",
+            { width: 15, height: 15, viewBox: "0 0 16 16", fill: "none", xmlns: "http://www.w3.org/2000/svg" },
+            h("path", {
+              d: "M6.5 9.5a2.6 2.6 0 0 1 0-3.6l1.8-1.8a2.6 2.6 0 0 1 3.6 3.6l-.9.9M9.5 6.5a2.6 2.6 0 0 1 0 3.6l-1.8 1.8a2.6 2.6 0 0 1-3.6-3.6l.9-.9",
+              stroke: "currentColor",
+              strokeWidth: "1.4",
+              strokeLinecap: "round",
+            })
+          );
+
+          return h(
+            "div",
+            {},
+            h(
+              "div",
+              { style: { border: "1px solid #c7c7c7", borderRadius: "4px", overflow: "hidden" } },
+              h(
+                "div",
+                {
+                  style: {
+                    display: "flex",
+                    gap: "6px",
+                    padding: "6px 8px",
+                    background: "#f5f5f5",
+                    borderBottom: "1px solid #c7c7c7",
+                  },
+                },
+                h(
+                  "button",
+                  { type: "button", title: "Negrita", onClick: this.onNegrita, style: Object.assign({}, estiloBoton, { fontWeight: "bold", fontSize: "14px" }) },
+                  "B"
+                ),
+                h(
+                  "button",
+                  { type: "button", title: "Cursiva", onClick: this.onCursiva, style: Object.assign({}, estiloBoton, { fontStyle: "italic", fontSize: "14px" }) },
+                  "I"
+                ),
+                h("button", { type: "button", title: "Insertar enlace", onClick: this.onEnlace, style: estiloBoton }, iconoEnlace)
+              ),
+              h("textarea", {
+                id: this.props.forID,
+                ref: function (el) {
+                  self.textarea = el;
+                },
+                className: this.props.classNameWrapper,
+                value: valor,
+                rows: 10,
+                style: {
+                  display: "block",
+                  width: "100%",
+                  fontFamily: "inherit",
+                  fontSize: "inherit",
+                  padding: "10px",
+                  boxSizing: "border-box",
+                  border: "none",
+                  outline: "none",
+                  resize: "vertical",
+                },
+                onChange: function (e) {
+                  self.props.onChange(e.target.value);
+                },
+              })
+            ),
+            h(
+              "div",
+              { style: { marginTop: "4px", fontSize: "12px", color: fuera ? "#c0392b" : "#6b7280" } },
+              max ? largo + "/" + max + " caracteres" : min ? largo + " caracteres (mínimo " + min + ")" : largo + " caracteres"
+            )
+          );
+        },
+      });
+
+      var Preview = createClass({
+        render: function () {
+          var valor = this.props.value || "";
+          var html = valor
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+            .replace(/\*([^*]+)\*/g, "<em>$1</em>")
+            .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+            .split(/\n\s*\n/)
+            .map(function (parrafo) {
+              return "<p>" + parrafo.trim() + "</p>";
+            })
+            .join("");
+          return h("div", { dangerouslySetInnerHTML: { __html: html } });
+        },
+      });
+
+      CMS.registerWidget("textoVisible", Control, Preview);
+    })();
+  </script>
+</body>
+</html>

@@ -37,8 +37,8 @@ collections:
         allow_add: false
         allow_remove: false
         allow_reorder: false
-        min: 3
-        max: 3
+        min: 4
+        max: 4
         summary: "{{fields.type}}"
         types:
           - name: "hero"
@@ -56,6 +56,19 @@ collections:
               - { label: "Título del aviso de la promoción", name: "ctaTitulo", widget: "string" }
               - { label: "Texto del botón", name: "botonTexto", widget: "string" }
               - { label: "Enlace del botón (ej. #oferta para ir a la promoción, o una URL)", name: "botonEnlace", widget: "string" }
+          - name: "valoracion"
+            label: "Valoración"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Etiqueta subtítulo (ej. Valoración inicial)", name: "subtituloEtiqueta", widget: "string" }
+              - { label: "Duración (ej. 75 min)", name: "subtituloDuracion", widget: "string" }
+              - { label: "Párrafo introductorio", name: "textoIntro", widget: "textoVisible" }
+              - label: "Qué incluye (lista de puntos)"
+                name: "incluye"
+                widget: "list"
+                field: { label: "Punto", name: "item", widget: "string" }
+              - { label: "Texto final (después de \"El resultado:\")", name: "textoResultado", widget: "string" }
           - name: "promocion"
             label: "Promoción"
             widget: "object"

@@ -1,0 +1,77 @@
+backend:
+  name: github
+  repo: adrigracia/np-natalia-perez-web
+  branch: main
+
+local_backend: true
+
+# Los cambios se guardan como borrador (Borradores / En revisión / Listo
+# para publicar) y solo se publican de verdad cuando alguien pulsa
+# "Publicar" desde ese panel. En producción (backend github), cada
+# borrador es una rama + pull request; aquí en local se queda en el
+# propio ordenador hasta publicarlo.
+publish_mode: editorial_workflow
+
+media_folder: "src/public/uploads"
+public_folder: "/public/uploads"
+
+locale: "es"
+
+collections:
+  - name: "paginas"
+    label: "Páginas"
+    label_singular: "Página"
+    folder: "src/_data/paginas"
+    extension: "json"
+    format: "json"
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    identifier_field: "nombre"
+    summary: "{{nombre}}"
+    fields:
+      - { label: "Nombre de la página", name: "nombre", widget: "string" }
+      - label: "Secciones"
+        name: "secciones"
+        widget: "list"
+        allow_add: false
+        allow_remove: false
+        allow_reorder: false
+        min: 4
+        max: 4
+        summary: "{{fields.type}}"
+        types:
+          - name: "hero"
+            label: "Portada (hero)"
+            widget: "object"
+            fields:
+              - { label: "Disciplina (palabra corta bajo el nombre)", name: "disciplina", widget: "string" }
+              - { label: "Párrafo de presentación (máximo 500 caracteres)", name: "lead", widget: "textoVisible", maxLength: 500 }
+          - name: "acompanamiento"
+            label: "Acompañamiento"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Texto (dos párrafos)", name: "texto", widget: "textoVisible" }
+              - { label: "Título del aviso de la promoción", name: "ctaTitulo", widget: "string" }
+              - { label: "Texto del botón", name: "botonTexto", widget: "string" }
+              - { label: "Enlace del botón (ej. #oferta para ir a la promoción, o una URL)", name: "botonEnlace", widget: "string" }
+          - name: "valoracion"
+            label: "Valoración"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Etiqueta subtítulo (ej. Valoración inicial)", name: "subtituloEtiqueta", widget: "string" }
+              - { label: "Duración (ej. 75 min)", name: "subtituloDuracion", widget: "string" }
+              - { label: "Párrafo introductorio", name: "textoIntro", widget: "textoVisible" }
+              - label: "Qué incluye (lista de puntos)"
+                name: "incluye"
+                widget: "list"
+                field: { label: "Punto", name: "item", widget: "string" }
+              - { label: "Texto final (después de \"El resultado:\")", name: "textoResultado", widget: "string" }
+          - name: "promocion"
+            label: "Promoción"
+            widget: "object"
+            fields:
+              - { label: "Fecha de caducidad (la promoción se oculta sola a partir de ese día)", name: "fechaCaducidad", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+              - { label: "Texto de la promoción (entre 250 y 650 caracteres)", name: "texto", widget: "textoVisible", minLength: 250, maxLength: 650 }

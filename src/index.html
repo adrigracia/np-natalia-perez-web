@@ -37,6 +37,7 @@ isHome: true
 
   {% assign hero = paginas.home.secciones | seccion: "hero" %}
   {% assign acompanamiento = paginas.home.secciones | seccion: "acompanamiento" %}
+  {% assign valoracion = paginas.home.secciones | seccion: "valoracion" %}
   {% assign promocion = paginas.home.secciones | seccion: "promocion" %}
 
   {% include "nav.html" %}
@@ -75,21 +76,17 @@ isHome: true
     <!-- Validación -->
     <section id="valoracion" class="section" aria-label="Empezamos por entenderte">
       <div class="valoracion" data-reveal>
-        <h2 class="valoracion__title">Empezamos por entenderte</h2>
-        <p class="valoracion__subtitle"><span class="underline">Valoración inicial</span> · <strong>75 min</strong></p>
+        <h2 class="valoracion__title">{{ valoracion.titulo }}</h2>
+        <p class="valoracion__subtitle"><span class="underline">{{ valoracion.subtituloEtiqueta }}</span> · <strong>{{ valoracion.subtituloDuracion }}</strong></p>
         <div class="valoracion__body">
-          <p>No nos centramos únicamente en dónde duele. Construimos un mapa global de tu situación para entender qué puede estar influyendo en tus síntomas y qué necesitas realmente.</p>
+          <p>{{ valoracion.textoIntro | markdownifyInline }}</p>
           <p><strong>Incluye:</strong></p>
           <ul class="valoracion__list">
-            <li>Historia clínica completa.</li>
-            <li>Valoración por dominios: calidad del sueño, factores psicosociales, capacidad de carga de los tejidos, etc.</li>
-            <li>Análisis funcional adaptado a tu perfil.</li>
-            <li>Valoración del patrón respiratorio.</li>
-            <li>Análisis de control motor.</li>
-            <li>Valoración de carga de los principales eslabones relacionados con tu disciplina.</li>
-            <li>Orientación sobre ejercicio, prevención y posibles derivaciones a otros profesionales cuando sea necesario.</li>
+            {% for item in valoracion.incluye %}
+            <li>{{ item }}</li>
+            {% endfor %}
           </ul>
-          <p><strong>El resultado:</strong> un mapa para decidir qué hacer después.</p>
+          <p><strong>El resultado:</strong> {{ valoracion.textoResultado }}</p>
         </div>
       </div>
     </section>
