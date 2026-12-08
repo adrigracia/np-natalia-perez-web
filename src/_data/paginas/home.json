@@ -130,6 +130,11 @@
       ]
     },
     {
+      "type": "diferencial",
+      "textoInicio": "No queremos que **dependas eternamente de la camilla.** La fisioterapia no termina cuando desaparece el dolor.",
+      "textoFin": "**El objetivo** es que entiendas tu cuerpo, recuperes confianza en el movimiento y tengas herramientas para seguir avanzando."
+    },
+    {
       "type": "talleres",
       "titulo": "Talleres y comunidad",
       "subtitulo": "Aprender también forma parte del tratamiento",

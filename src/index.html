@@ -39,6 +39,7 @@ isHome: true
   {% assign acompanamiento = paginas.home.secciones | seccion: "acompanamiento" %}
   {% assign valoracion = paginas.home.secciones | seccion: "valoracion" %}
   {% assign tarifas = paginas.home.secciones | seccion: "tarifas" %}
+  {% assign diferencial = paginas.home.secciones | seccion: "diferencial" %}
   {% assign talleres = paginas.home.secciones | seccion: "talleres" %}
   {% assign promocion = paginas.home.secciones | seccion: "promocion" %}
 
@@ -195,15 +196,11 @@ isHome: true
     <!-- Diferencial -->
     <section class="section" aria-label="Nuestro objetivo">
       <div class="diferencial">
-        <p class="diferencial__text diferencial__text--start" data-reveal>
-          No queremos que <strong>dependas eternamente de la camilla.</strong> La fisioterapia no termina cuando desaparece el dolor.
-        </p>
+        <p class="diferencial__text diferencial__text--start" data-reveal>{{ diferencial.textoInicio | markdownifyInline }}</p>
         <div class="diferencial__media photo-arch" data-reveal>
           <img src="public/fotos/imagen-mujer-asana2.png" alt="Mujer en una postura de movimiento consciente, en blanco y negro." />
         </div>
-        <p class="diferencial__text diferencial__text--end" data-reveal>
-          <strong>El objetivo</strong> es que entiendas tu cuerpo, recuperes confianza en el movimiento y tengas herramientas para seguir avanzando.
-        </p>
+        <p class="diferencial__text diferencial__text--end" data-reveal>{{ diferencial.textoFin | markdownifyInline }}</p>
       </div>
     </section>
 

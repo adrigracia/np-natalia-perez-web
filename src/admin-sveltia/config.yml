@@ -137,6 +137,12 @@ collections:
               - { label: "Título", name: "titulo", widget: "string" }
               - { label: "Subtítulo", name: "subtitulo", widget: "string" }
               - { label: "Texto (varios párrafos)", name: "cuerpo", widget: "textoVisible" }
+          - name: "diferencial"
+            label: "Nuestro objetivo"
+            widget: "object"
+            fields:
+              - { label: "Texto inicial (antes de la imagen)", name: "textoInicio", widget: "textoVisible" }
+              - { label: "Texto final (después de la imagen)", name: "textoFin", widget: "textoVisible" }
           - name: "promocion"
             label: "Promoción"
             widget: "object"
