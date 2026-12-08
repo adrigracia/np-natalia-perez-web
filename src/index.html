@@ -35,6 +35,10 @@ isHome: true
   {% include "gtm-body.html" %}
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+  {% assign hero = paginas.home.secciones | seccion: "hero" %}
+  {% assign acompanamiento = paginas.home.secciones | seccion: "acompanamiento" %}
+  {% assign promocion = paginas.home.secciones | seccion: "promocion" %}
+
   {% include "nav.html" %}
 
   <main id="contenido" class="page-body">
@@ -45,9 +49,9 @@ isHome: true
       <div class="hero__inner">
         <h1 class="hero__name">Natalia Pérez</h1>
         <div class="hero__lead-wrap">
-          <p class="hero__lead">{{ hero.hero.lead | markdownifyInline }}</p>
+          <p class="hero__lead">{{ hero.lead | markdownifyInline }}</p>
         </div>
-        <p class="hero__discipline">{{ hero.hero.disciplina }}</p>
+        <p class="hero__discipline">{{ hero.disciplina }}</p>
       </div>
     </section>
 
@@ -58,11 +62,11 @@ isHome: true
           <img src="public/fotos/img-mujer-asana.png" alt="Mujer practicando una postura de yoga sobre una esterilla verde." />
         </div>
         <div class="informativa__body">
-          <h2 class="informativa__title">{{ acompanamiento.acompanamiento.titulo }}</h2>
-          {{ acompanamiento.acompanamiento.texto | markdownifyParrafos: "informativa__text" }}
-          <div class="informativa__cta" data-expires="{{ promocion.promocion.fechaCaducidad }}">
-            <p class="informativa__cta-title">{{ acompanamiento.acompanamiento.ctaTitulo }}</p>
-            <a href="{{ acompanamiento.acompanamiento.botonEnlace }}" class="btn btn-ghost-sage">{{ acompanamiento.acompanamiento.botonTexto }}</a>
+          <h2 class="informativa__title">{{ acompanamiento.titulo }}</h2>
+          {{ acompanamiento.texto | markdownifyParrafos: "informativa__text" }}
+          <div class="informativa__cta" data-expires="{{ promocion.fechaCaducidad }}">
+            <p class="informativa__cta-title">{{ acompanamiento.ctaTitulo }}</p>
+            <a href="{{ acompanamiento.botonEnlace }}" class="btn btn-ghost-sage">{{ acompanamiento.botonTexto }}</a>
           </div>
         </div>
       </div>
@@ -223,14 +227,14 @@ isHome: true
     </section>
 
     <!-- Oferta -->
-    <section class="oferta" aria-label="Promoción especial de apertura" data-expires="{{ promocion.promocion.fechaCaducidad }}">
+    <section class="oferta" aria-label="Promoción especial de apertura" data-expires="{{ promocion.fechaCaducidad }}">
       <div id="oferta" class="oferta__bg" aria-hidden="true">
         <picture>
           <source srcset="public/elementos%20ilustrados/background-circulo-rojo-mobile.svg" media="(max-width: 767px)" />
           <img src="public/elementos ilustrados/background-circulo-rojo.png" alt="" />
         </picture>
       </div>
-      <div class="oferta__text" data-reveal>{{ promocion.promocion.texto | markdownify }}</div>
+      <div class="oferta__text" data-reveal>{{ promocion.texto | markdownify }}</div>
     </section>
 
     <!-- Footer -->

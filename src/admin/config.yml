@@ -18,47 +18,47 @@ public_folder: "/public/uploads"
 locale: "es"
 
 collections:
-  - name: "promocion"
-    label: "Promoción"
-    folder: "src/_data/promocion"
+  - name: "paginas"
+    label: "Páginas"
+    label_singular: "Página"
+    folder: "src/_data/paginas"
     extension: "json"
     format: "json"
     create: false
     delete: false
     slug: "{{slug}}"
-    identifier_field: "fechaCaducidad"
-    summary: "Promoción (caduca el {{fechaCaducidad}})"
+    identifier_field: "nombre"
+    summary: "{{nombre}}"
     fields:
-      - { label: "Fecha de caducidad (la promoción se oculta sola a partir de ese día)", name: "fechaCaducidad", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
-      - { label: "Texto de la promoción (entre 250 y 650 caracteres)", name: "texto", widget: "textoVisible", minLength: 250, maxLength: 650 }
-
-  - name: "hero"
-    label: "Portada (hero)"
-    folder: "src/_data/hero"
-    extension: "json"
-    format: "json"
-    create: false
-    delete: false
-    slug: "{{slug}}"
-    identifier_field: "disciplina"
-    summary: "Portada"
-    fields:
-      - { label: "Disciplina (palabra corta bajo el nombre)", name: "disciplina", widget: "string" }
-      - { label: "Párrafo de presentación (máximo 500 caracteres)", name: "lead", widget: "textoVisible", maxLength: 500 }
-
-  - name: "acompanamiento"
-    label: "Acompañamiento"
-    folder: "src/_data/acompanamiento"
-    extension: "json"
-    format: "json"
-    create: false
-    delete: false
-    slug: "{{slug}}"
-    identifier_field: "titulo"
-    summary: "Acompañamiento"
-    fields:
-      - { label: "Título", name: "titulo", widget: "string" }
-      - { label: "Texto (dos párrafos)", name: "texto", widget: "textoVisible" }
-      - { label: "Título del aviso de la promoción", name: "ctaTitulo", widget: "string" }
-      - { label: "Texto del botón", name: "botonTexto", widget: "string" }
-      - { label: "Enlace del botón (ej. #oferta para ir a la promoción, o una URL)", name: "botonEnlace", widget: "string" }
+      - { label: "Nombre de la página", name: "nombre", widget: "string" }
+      - label: "Secciones"
+        name: "secciones"
+        widget: "list"
+        allow_add: false
+        allow_remove: false
+        allow_reorder: false
+        min: 3
+        max: 3
+        summary: "{{fields.type}}"
+        types:
+          - name: "hero"
+            label: "Portada (hero)"
+            widget: "object"
+            fields:
+              - { label: "Disciplina (palabra corta bajo el nombre)", name: "disciplina", widget: "string" }
+              - { label: "Párrafo de presentación (máximo 500 caracteres)", name: "lead", widget: "textoVisible", maxLength: 500 }
+          - name: "acompanamiento"
+            label: "Acompañamiento"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Texto (dos párrafos)", name: "texto", widget: "textoVisible" }
+              - { label: "Título del aviso de la promoción", name: "ctaTitulo", widget: "string" }
+              - { label: "Texto del botón", name: "botonTexto", widget: "string" }
+              - { label: "Enlace del botón (ej. #oferta para ir a la promoción, o una URL)", name: "botonEnlace", widget: "string" }
+          - name: "promocion"
+            label: "Promoción"
+            widget: "object"
+            fields:
+              - { label: "Fecha de caducidad (la promoción se oculta sola a partir de ese día)", name: "fechaCaducidad", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+              - { label: "Texto de la promoción (entre 250 y 650 caracteres)", name: "texto", widget: "textoVisible", minLength: 250, maxLength: 650 }

@@ -31,6 +31,12 @@ module.exports = function (eleventyConfig) {
       .join("\n");
   });
 
+  // Busca dentro de "secciones" (la lista de bloques de una página) el
+  // bloque de un tipo concreto, por ejemplo {{ paginas.home.secciones | seccion: "hero" }}.
+  eleventyConfig.addFilter("seccion", function (secciones, tipo) {
+    return (secciones || []).find(function (s) { return s.type === tipo; }) || {};
+  });
+
   eleventyConfig.addPassthroughCopy({ "src/css": "css" });
   eleventyConfig.addPassthroughCopy({ "src/public": "public" });
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });

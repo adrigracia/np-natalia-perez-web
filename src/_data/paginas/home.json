@@ -1,0 +1,23 @@
+{
+  "nombre": "Home",
+  "secciones": [
+    {
+      "type": "hero",
+      "disciplina": "Fisioterapia",
+      "lead": "**Fisioterapia para entender tu cuerpo y potenciar tu funcionalidad**, no solo tratar tus síntomas. Valoramos cómo te mueves, y analizamos qué factores pueden estar afectando a tu salud con el objetivo de encontrar la estrategia adaptada a tu situación."
+    },
+    {
+      "type": "acompanamiento",
+      "titulo": "No todos necesitamos lo mismo",
+      "texto": "Tienes una molestia. No sabes si deberías entrenar, descansar o pedir cita. O quizá necesitas un seguimiento, pero **no quieres convertir la fisioterapia en algo costoso** y difícil de encajar en tu rutina.\n\nPor eso hemos creado **diferentes formas de acompañarte:** desde consultas puntuales hasta procesos de seguimiento que requieren progresiones y supervisiones cercanas.",
+      "ctaTitulo": "¡Aprovecha la promoción de apertura!",
+      "botonTexto": "Ver condiciones",
+      "botonEnlace": "#oferta"
+    },
+    {
+      "type": "promocion",
+      "fechaCaducidad": "2027-02-11",
+      "texto": "El **11 de enero** comenzamos nueva etapa y nos encantaría que formaras parte de ella.\n\nPara celebrarlo, hemos preparado una **promoción especial de apertura**, válida hasta el **11 de febrero.**\n\nTodas las personas que reserven durante este periodo podrán disfrutar de una **sesión de fisioterapia a 50 € la sesión.**\n\n¿Te gustaría reservar cita? Escríbenos al correo [fisioterapianataliaperez@gmail.com](mailto:fisioterapianataliaperez@gmail.com) o reserva cita directamente mediante el enlace de nuestra página web.\n\nGracias por la confianza."
+    }
+  ]
+}
