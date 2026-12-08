@@ -1,6 +1,7 @@
 {% assign anchorPrefix = "index.html" %}
 {% if isHome %}{% assign anchorPrefix = "" %}{% endif %}
 {% assign promocion = paginas.home.secciones | seccion: "promocion" %}
+{% assign menu = navegacion.navegacion.bloques | seccion: "menu" %}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="nav-glass-distortion" x="-20%" y="-20%" width="140%" height="140%">
     <feTurbulence type="fractalNoise" baseFrequency="0.008 0.06" numOctaves="2" seed="7" result="noise" />
@@ -15,13 +16,13 @@
     </a>
     <div class="site-nav__menu">
       <ul class="site-nav__links">
-        {% for item in menu.menu.enlaces %}
+        {% for item in menu.enlaces %}
         {% if item.visible %}
         <li{% if item.enlace == "#oferta" %} data-expires="{{ promocion.fechaCaducidad }}"{% endif %}><a href="{{ anchorPrefix }}{{ item.enlace }}">{{ item.texto }}</a></li>
         {% endif %}
         {% endfor %}
       </ul>
-      {% if menu.menu.nataliaVisible %}<a href="{{ menu.menu.nataliaEnlace }}" class="btn btn-sage"{% if isNatalia %} aria-current="page"{% endif %}>{{ menu.menu.nataliaTexto }}</a>{% endif %}
+      {% if menu.nataliaVisible %}<a href="{{ menu.nataliaEnlace }}" class="btn btn-sage"{% if isNatalia %} aria-current="page"{% endif %}>{{ menu.nataliaTexto }}</a>{% endif %}
     </div>
   </nav>
 </div>
