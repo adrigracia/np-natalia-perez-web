@@ -204,22 +204,6 @@ collections:
             fields:
               - { label: "Fecha de caducidad (la promoción se oculta sola a partir de ese día)", name: "fechaCaducidad", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
               - { label: "Texto de la promoción (entre 250 y 650 caracteres)", name: "texto", widget: "textoVisible", minLength: 250, maxLength: 650 }
-          - name: "politicaCentroIntro"
-            label: "Política del centro · Introducción"
-            widget: "object"
-            fields:
-              - { label: "Título", name: "titulo", widget: "string" }
-              - { label: "Texto", name: "texto", widget: "textoVisible" }
-          - name: "politicaCentro"
-            label: "Política del centro · Texto"
-            widget: "object"
-            fields:
-              - label: "Texto (admite títulos ### y listas)"
-                name: "cuerpo"
-                widget: "markdown"
-                buttons: ["bold", "italic", "link", "bulleted-list", "heading-three"]
-                editor_components: []
-              - { label: "Firma final", name: "firma", widget: "string" }
 
   - name: "legal"
     label: "Legal"
@@ -282,3 +266,15 @@ collections:
                 buttons: ["bold", "italic", "link", "bulleted-list", "heading-three"]
                 editor_components: []
               - { label: "Fecha de última actualización", name: "fechaActualizacion", widget: "string" }
+          - name: "politicaCentro"
+            label: "Buenas prácticas"
+            widget: "object"
+            fields:
+              - { label: "Título de la página (cabecera, arriba del todo)", name: "cabeceraTitulo", widget: "string" }
+              - { label: "Texto de la página (cabecera, arriba del todo)", name: "cabeceraTexto", widget: "textoVisible" }
+              - label: "Texto (admite títulos ### y listas)"
+                name: "cuerpo"
+                widget: "markdown"
+                buttons: ["bold", "italic", "link", "bulleted-list", "heading-three"]
+                editor_components: []
+              - { label: "Firma final", name: "firma", widget: "string" }

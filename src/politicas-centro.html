@@ -27,13 +27,12 @@ permalink: politicas-centro.html
 
   {% include "nav.html" %}
 
-  {% assign intro = paginas.politicasCentro.secciones | seccion: "politicaCentroIntro" %}
-  {% assign politica = paginas.politicasCentro.secciones | seccion: "politicaCentro" %}
+  {% assign politica = legal.politicaCentro.secciones | seccion: "politicaCentro" %}
   <main id="contenido" class="page-body">
     <div class="legal">
       <div class="legal__intro">
-        <h1>{{ intro.titulo }}</h1>
-        <p>{{ intro.texto | markdownifyInline }}</p>
+        <h1>{{ politica.cabeceraTitulo }}</h1>
+        <p>{{ politica.cabeceraTexto | markdownifyInline }}</p>
       </div>
 
       <article class="legal__doc">
