@@ -30,6 +30,10 @@ collections:
     identifier_field: "copyrightAnio"
     summary: "Copyright {{copyrightAnio}}"
     fields:
+      - { label: "Menú: Valoración", name: "menuValoracion", widget: "string" }
+      - { label: "Menú: Tarifas", name: "menuTarifas", widget: "string" }
+      - { label: "Menú: Promoción", name: "menuPromocion", widget: "string" }
+      - { label: "Menú: botón Natalia", name: "menuNatalia", widget: "string" }
       - { label: "Año del copyright (pie de página)", name: "copyrightAnio", widget: "string" }
       - { label: "Nombre del copyright (pie de página)", name: "copyrightNombre", widget: "string" }
 
