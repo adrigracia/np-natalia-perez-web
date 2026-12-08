@@ -39,6 +39,7 @@ isHome: true
   {% assign acompanamiento = paginas.home.secciones | seccion: "acompanamiento" %}
   {% assign valoracion = paginas.home.secciones | seccion: "valoracion" %}
   {% assign tarifas = paginas.home.secciones | seccion: "tarifas" %}
+  {% assign talleres = paginas.home.secciones | seccion: "talleres" %}
   {% assign promocion = paginas.home.secciones | seccion: "promocion" %}
 
   {% include "nav.html" %}
@@ -209,14 +210,9 @@ isHome: true
     <!-- Talleres -->
     <section class="section" aria-label="Talleres y comunidad">
       <div class="talleres" data-reveal>
-        <h2 class="talleres__title">Talleres y comunidad</h2>
-        <p class="talleres__subtitle">Aprender también forma parte del tratamiento</p>
-        <div class="talleres__body">
-          <p>Durante el año iremos creando pequeños talleres y encuentros para nuestros atletas y pacientes.</p>
-          <p>Hablaremos de temas que nos ayudan a entender mejor nuestro cuerpo:</p>
-          <p><strong>Respiración funcional · regulación del sistema nervioso · dolor · recuperación · movimiento · carga · conciencia corporal</strong></p>
-          <p>Pequeños talleres, mucha curiosidad y alguna que otra frikada fisioterapéutica.</p>
-        </div>
+        <h2 class="talleres__title">{{ talleres.titulo }}</h2>
+        <p class="talleres__subtitle">{{ talleres.subtitulo }}</p>
+        <div class="talleres__body">{{ talleres.cuerpo | markdownify }}</div>
       </div>
     </section>
 

@@ -130,6 +130,13 @@ collections:
                 widget: "list"
                 field: { label: "Punto (admite **negrita**)", name: "item", widget: "string" }
               - { label: "Párrafo de cierre (varios párrafos)", name: "cierre", widget: "textoVisible" }
+          - name: "talleres"
+            label: "Talleres y comunidad"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Subtítulo", name: "subtitulo", widget: "string" }
+              - { label: "Texto (varios párrafos)", name: "cuerpo", widget: "textoVisible" }
           - name: "promocion"
             label: "Promoción"
             widget: "object"
