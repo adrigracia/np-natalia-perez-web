@@ -15,11 +15,13 @@
     </a>
     <div class="site-nav__menu">
       <ul class="site-nav__links">
-        <li><a href="{{ anchorPrefix }}#valoracion">{{ sitio.ajustes.menuValoracion }}</a></li>
-        <li><a href="{{ anchorPrefix }}#tarifas">{{ sitio.ajustes.menuTarifas }}</a></li>
-        <li data-expires="{{ promocion.fechaCaducidad }}"><a href="{{ anchorPrefix }}#oferta">{{ sitio.ajustes.menuPromocion }}</a></li>
+        {% for item in menu.menu.enlaces %}
+        {% if item.visible %}
+        <li{% if item.enlace == "#oferta" %} data-expires="{{ promocion.fechaCaducidad }}"{% endif %}><a href="{{ anchorPrefix }}{{ item.enlace }}">{{ item.texto }}</a></li>
+        {% endif %}
+        {% endfor %}
       </ul>
-      <a href="natalia.html" class="btn btn-sage"{% if isNatalia %} aria-current="page"{% endif %}>{{ sitio.ajustes.menuNatalia }}</a>
+      {% if menu.menu.nataliaVisible %}<a href="{{ menu.menu.nataliaEnlace }}" class="btn btn-sage"{% if isNatalia %} aria-current="page"{% endif %}>{{ menu.menu.nataliaTexto }}</a>{% endif %}
     </div>
   </nav>
 </div>

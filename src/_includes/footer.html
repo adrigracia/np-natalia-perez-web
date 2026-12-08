@@ -1,7 +1,8 @@
 <footer class="site-footer">
-  <p class="site-footer__policy"><a href="politicas-centro.html">Buenas prácticas</a></p>
-  <p><a href="legal.html#aviso-legal">Términos y condiciones</a></p>
-  <p><a href="legal.html#privacidad">Aviso de privacidad</a></p>
-  <p><a href="legal.html#cookies">Cookies</a></p>
-  <p class="site-footer__copyright">©Copyright {{ sitio.ajustes.copyrightAnio }} <strong>{{ sitio.ajustes.copyrightNombre }}</strong></p>
+  {% for item in footer.footer.enlaces %}
+  {% if item.visible %}
+  <p{% if item.destacado %} class="site-footer__policy"{% endif %}><a href="{{ item.enlace }}">{{ item.texto }}</a></p>
+  {% endif %}
+  {% endfor %}
+  <p class="site-footer__copyright">©Copyright {{ footer.footer.copyrightAnio }} <strong>{{ footer.footer.copyrightNombre }}</strong></p>
 </footer>

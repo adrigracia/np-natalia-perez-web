@@ -18,25 +18,53 @@ public_folder: "/public/uploads"
 locale: "es"
 
 collections:
-  - name: "sitio"
-    label: "Ajustes del sitio"
-    label_singular: "Ajustes"
-    folder: "src/_data/sitio"
+  - name: "menu"
+    label: "Menú"
+    label_singular: "Menú"
+    folder: "src/_data/menu"
     extension: "json"
     format: "json"
     create: false
     delete: false
     slug: "{{slug}}"
-    identifier_field: "nombre"
-    summary: "{{nombre}}"
+    identifier_field: "nataliaTexto"
+    summary: "Menú de navegación"
     fields:
-      - { label: "Nombre (identifica esta entrada en la lista)", name: "nombre", widget: "string" }
-      - { label: "Menú: Valoración", name: "menuValoracion", widget: "string" }
-      - { label: "Menú: Tarifas", name: "menuTarifas", widget: "string" }
-      - { label: "Menú: Promoción", name: "menuPromocion", widget: "string" }
-      - { label: "Menú: botón Natalia", name: "menuNatalia", widget: "string" }
-      - { label: "Año del copyright (pie de página)", name: "copyrightAnio", widget: "string" }
-      - { label: "Nombre del copyright (pie de página)", name: "copyrightNombre", widget: "string" }
+      - label: "Enlaces del menú"
+        name: "enlaces"
+        widget: "list"
+        summary: "{{fields.texto}} → {{fields.enlace}}"
+        fields:
+          - { label: "Texto visible", name: "texto", widget: "string" }
+          - { label: "Destino (ej. #valoracion, o una URL)", name: "enlace", widget: "string" }
+          - { label: "Visible en el menú", name: "visible", widget: "boolean", default: true }
+      - { label: "Texto del botón Natalia", name: "nataliaTexto", widget: "string" }
+      - { label: "Destino del botón Natalia", name: "nataliaEnlace", widget: "string" }
+      - { label: "Botón Natalia visible", name: "nataliaVisible", widget: "boolean", default: true }
+
+  - name: "footer"
+    label: "Footer"
+    label_singular: "Footer"
+    folder: "src/_data/footer"
+    extension: "json"
+    format: "json"
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    identifier_field: "copyrightNombre"
+    summary: "Pie de página"
+    fields:
+      - label: "Enlaces del footer"
+        name: "enlaces"
+        widget: "list"
+        summary: "{{fields.texto}} → {{fields.enlace}}"
+        fields:
+          - { label: "Texto visible", name: "texto", widget: "string" }
+          - { label: "Destino (ej. legal.html#cookies)", name: "enlace", widget: "string" }
+          - { label: "Destacado (en negrita)", name: "destacado", widget: "boolean", default: false }
+          - { label: "Visible en el footer", name: "visible", widget: "boolean", default: true }
+      - { label: "Año del copyright", name: "copyrightAnio", widget: "string" }
+      - { label: "Nombre del copyright", name: "copyrightNombre", widget: "string" }
 
   - name: "paginas"
     label: "Páginas"
