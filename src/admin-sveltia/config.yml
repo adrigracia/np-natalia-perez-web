@@ -244,16 +244,12 @@ collections:
         max: 1
         summary: "{{fields.type}}"
         types:
-          - name: "legalIntro"
-            label: "Introducción"
-            widget: "object"
-            fields:
-              - { label: "Título", name: "titulo", widget: "string" }
-              - { label: "Texto", name: "texto", widget: "textoVisible" }
           - name: "avisoLegal"
             label: "Aviso legal"
             widget: "object"
             fields:
+              - { label: "Título de la página (cabecera, arriba del todo)", name: "cabeceraTitulo", widget: "string" }
+              - { label: "Texto de la página (cabecera, arriba del todo)", name: "cabeceraTexto", widget: "textoVisible" }
               - { label: "Título", name: "titulo", widget: "string" }
               - label: "Texto (admite títulos ### y listas)"
                 name: "cuerpo"

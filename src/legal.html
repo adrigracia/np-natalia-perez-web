@@ -27,15 +27,14 @@ permalink: legal.html
 
   {% include "nav.html" %}
 
-  {% assign intro = legal.introduccion.secciones | seccion: "legalIntro" %}
   {% assign avisoLegal = legal.avisoLegal.secciones | seccion: "avisoLegal" %}
   {% assign privacidad = legal.privacidad.secciones | seccion: "privacidad" %}
   {% assign cookies = legal.cookies.secciones | seccion: "cookies" %}
   <main id="contenido" class="page-body">
     <div class="legal">
       <div class="legal__intro">
-        <h1>{{ intro.titulo }}</h1>
-        <p>{{ intro.texto | markdownifyInline }}</p>
+        <h1>{{ avisoLegal.cabeceraTitulo }}</h1>
+        <p>{{ avisoLegal.cabeceraTexto | markdownifyInline }}</p>
       </div>
 
       <article class="legal__doc" id="aviso-legal">
