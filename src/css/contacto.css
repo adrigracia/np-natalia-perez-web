@@ -2,6 +2,10 @@
    Contacto
    ========================================================================== */
 
+.page-body {
+  padding-top: var(--nav-height);
+}
+
 .contacto {
   width: 100%;
   max-width: 640px;
