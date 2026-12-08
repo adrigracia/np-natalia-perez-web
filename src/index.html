@@ -52,21 +52,16 @@ isHome: true
     </section>
 
     <!-- Informativa -->
-    <section class="section section--tight" aria-label="El problema que resolvemos">
+    <section class="section section--tight" aria-label="Acompañamiento">
       <div class="informativa" data-reveal>
         <div class="informativa__media">
           <img src="public/fotos/img-mujer-asana.png" alt="Mujer practicando una postura de yoga sobre una esterilla verde." />
         </div>
         <div class="informativa__body">
-          <h2 class="informativa__title">No todos<br />necesitamos lo mismo</h2>
-          <p class="informativa__text">
-            Tienes una molestia. No sabes si deberías entrenar, descansar o pedir cita. O quizá necesitas un seguimiento, pero <strong>no quieres convertir la fisioterapia en algo costoso</strong> y difícil de encajar en tu rutina.
-          </p>
-          <p class="informativa__text">
-            Por eso hemos creado <strong>diferentes formas de acompañarte:</strong> desde consultas puntuales hasta procesos de seguimiento que requieren progresiones y supervisiones cercanas.
-          </p>
+          <h2 class="informativa__title">{{ acompanamiento.acompanamiento.titulo }}</h2>
+          {{ acompanamiento.acompanamiento.texto | markdownifyParrafos: "informativa__text" }}
           <div class="informativa__cta" data-expires="{{ promocion.promocion.fechaCaducidad }}">
-            <p class="informativa__cta-title">¡Aprovecha la<br />promoción de apertura!</p>
+            <p class="informativa__cta-title">{{ acompanamiento.acompanamiento.ctaTitulo }}</p>
             <a href="#oferta" class="btn btn-ghost-sage">Ver condiciones</a>
           </div>
         </div>

@@ -45,3 +45,18 @@ collections:
     fields:
       - { label: "Disciplina (palabra corta bajo el nombre)", name: "disciplina", widget: "string" }
       - { label: "Párrafo de presentación (máximo 500 caracteres)", name: "lead", widget: "textoVisible", maxLength: 500 }
+
+  - name: "acompanamiento"
+    label: "Acompañamiento"
+    folder: "src/_data/acompanamiento"
+    extension: "json"
+    format: "json"
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    identifier_field: "titulo"
+    summary: "Acompañamiento"
+    fields:
+      - { label: "Título", name: "titulo", widget: "string" }
+      - { label: "Texto (dos párrafos)", name: "texto", widget: "textoVisible" }
+      - { label: "Título del aviso de la promoción", name: "ctaTitulo", widget: "string" }

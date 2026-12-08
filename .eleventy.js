@@ -16,6 +16,21 @@ module.exports = function (eleventyConfig) {
     return markdownIt.renderInline(value || "");
   });
 
+  // Igual que "markdownify", pero cada párrafo generado lleva la clase que
+  // se le pase como segundo argumento. Hace falta cuando el CSS necesita
+  // que cada párrafo sea su propio elemento con esa clase (como en
+  // "informativa__text", donde display:contents en el contenedor hace que
+  // cada párrafo se trate como un hijo directo del flex de la sección).
+  eleventyConfig.addFilter("markdownifyParrafos", function (value, className) {
+    var atributo = className ? ' class="' + className + '"' : "";
+    return (value || "")
+      .split(/\n\s*\n/)
+      .map(function (parrafo) {
+        return "<p" + atributo + ">" + markdownIt.renderInline(parrafo.trim()) + "</p>";
+      })
+      .join("\n");
+  });
+
   eleventyConfig.addPassthroughCopy({ "src/css": "css" });
   eleventyConfig.addPassthroughCopy({ "src/public": "public" });
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
