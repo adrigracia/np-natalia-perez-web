@@ -27,9 +27,10 @@ collections:
     create: false
     delete: false
     slug: "{{slug}}"
-    identifier_field: "copyrightAnio"
-    summary: "Copyright {{copyrightAnio}}"
+    identifier_field: "nombre"
+    summary: "{{nombre}}"
     fields:
+      - { label: "Nombre (identifica esta entrada en la lista)", name: "nombre", widget: "string" }
       - { label: "Menú: Valoración", name: "menuValoracion", widget: "string" }
       - { label: "Menú: Tarifas", name: "menuTarifas", widget: "string" }
       - { label: "Menú: Promoción", name: "menuPromocion", widget: "string" }
