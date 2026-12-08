@@ -18,6 +18,21 @@ public_folder: "/public/uploads"
 locale: "es"
 
 collections:
+  - name: "sitio"
+    label: "Ajustes del sitio"
+    label_singular: "Ajustes"
+    folder: "src/_data/sitio"
+    extension: "json"
+    format: "json"
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    identifier_field: "copyrightAnio"
+    summary: "Copyright {{copyrightAnio}}"
+    fields:
+      - { label: "Año del copyright (pie de página)", name: "copyrightAnio", widget: "string" }
+      - { label: "Nombre del copyright (pie de página)", name: "copyrightNombre", widget: "string" }
+
   - name: "paginas"
     label: "Páginas"
     label_singular: "Página"
