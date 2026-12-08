@@ -1,0 +1,141 @@
+---
+permalink: contacto.html
+isContacto: true
+---
+<!doctype html>
+<html lang="es">
+<head>
+  {% include "gtm-head.html" %}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contacto · Natalia Pérez Fisioterapia</title>
+  <meta name="description" content="Escríbenos para resolver tus dudas o pedir información. También puedes encontrarnos en C/ Gremi de Sabaters 67, Palma." />
+  {% include "favicon.html" %}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css?v=7" />
+  <link rel="stylesheet" href="css/contacto.css?v=1" />
+</head>
+<body>
+  {% include "gtm-body.html" %}
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  {% assign contacto = paginas.contacto.secciones | seccion: "contacto" %}
+
+  {% include "nav.html" %}
+
+  <main id="contenido" class="page-body">
+    <div class="contacto">
+      <div class="contacto__intro">
+        <h1>{{ contacto.titulo }}</h1>
+      </div>
+
+      <div class="contacto__direccion">
+        <p>{{ contacto.direccion }}</p>
+        <a class="btn btn-ghost-sage" href="{{ contacto.mapsUrl }}" target="_blank" rel="noopener">{{ contacto.mapsTexto }}</a>
+      </div>
+
+      <form id="form-contacto" class="contacto-form" novalidate>
+        <div class="contacto-form__row">
+          <div class="contacto-form__campo">
+            <label for="campo-nombre">Nombre</label>
+            <input id="campo-nombre" type="text" name="nombre" autocomplete="given-name" required />
+          </div>
+          <div class="contacto-form__campo">
+            <label for="campo-apellidos">Apellidos</label>
+            <input id="campo-apellidos" type="text" name="apellidos" autocomplete="family-name" required />
+          </div>
+        </div>
+
+        <div class="contacto-form__campo">
+          <label for="campo-correo">Correo electrónico</label>
+          <input id="campo-correo" type="email" name="correo" autocomplete="email" required />
+        </div>
+
+        <div class="contacto-form__campo">
+          <label for="campo-asunto">Asunto</label>
+          <input id="campo-asunto" type="text" name="asunto" required />
+        </div>
+
+        <div class="contacto-form__campo">
+          <label for="campo-mensaje">Mensaje</label>
+          <textarea id="campo-mensaje" name="mensaje" rows="5" required></textarea>
+        </div>
+
+        <label class="contacto-form__check">
+          <input type="checkbox" name="aceptacion" required />
+          <span>He leído y acepto la <a href="legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>: mis datos se guardarán únicamente para responder a esta consulta y no se usarán para enviarme publicidad.</span>
+        </label>
+
+        <button type="submit" class="btn btn-sage contacto-form__enviar">Enviar</button>
+
+        <p class="contacto-form__estado" role="status" aria-live="polite"></p>
+
+        <p class="contacto-form__recaptcha-nota">Este sitio está protegido por reCAPTCHA y se aplican la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de privacidad</a> y los <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Términos del servicio</a> de Google.</p>
+      </form>
+    </div>
+
+    {% include "footer.html" %}
+  </main>
+
+  {% include "consent.html" %}
+
+  <script src="https://www.google.com/recaptcha/api.js?render=TU_CLAVE_PUBLICA_RECAPTCHA_V3"></script>
+  <script>
+    (function () {
+      var RECAPTCHA_SITE_KEY = "TU_CLAVE_PUBLICA_RECAPTCHA_V3";
+      var form = document.getElementById("form-contacto");
+      var estado = form.querySelector(".contacto-form__estado");
+      var boton = form.querySelector(".contacto-form__enviar");
+
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+
+        if (!form.reportValidity()) {
+          return;
+        }
+
+        boton.disabled = true;
+        estado.textContent = "Enviando…";
+
+        grecaptcha.ready(function () {
+          grecaptcha.execute(RECAPTCHA_SITE_KEY, { action: "contacto" }).then(function (token) {
+            var datos = {};
+            new FormData(form).forEach(function (valor, clave) {
+              datos[clave] = valor;
+            });
+            datos.recaptchaToken = token;
+
+            fetch("/api/contact", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(datos),
+            })
+              .then(function (respuesta) {
+                return respuesta.json();
+              })
+              .then(function (datos) {
+                boton.disabled = false;
+                if (datos.ok) {
+                  estado.textContent = "Gracias, tu mensaje se ha enviado correctamente.";
+                  form.reset();
+                } else {
+                  estado.textContent = "No se ha podido enviar el mensaje. Inténtalo de nuevo o escríbenos directamente por correo.";
+                }
+              })
+              .catch(function () {
+                boton.disabled = false;
+                estado.textContent = "No se ha podido enviar el mensaje. Inténtalo de nuevo o escríbenos directamente por correo.";
+              });
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

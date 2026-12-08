@@ -92,7 +92,7 @@ collections:
         allow_add: false
         allow_remove: false
         allow_reorder: false
-        min: 2
+        min: 1
         summary: "{{fields.type}}"
         types:
           - name: "hero"
@@ -204,6 +204,14 @@ collections:
             fields:
               - { label: "Fecha de caducidad (la promoción se oculta sola a partir de ese día)", name: "fechaCaducidad", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
               - { label: "Texto de la promoción (entre 250 y 650 caracteres)", name: "texto", widget: "textoVisible", minLength: 250, maxLength: 650 }
+          - name: "contacto"
+            label: "Contacto"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Dirección", name: "direccion", widget: "string" }
+              - { label: "Texto del botón del mapa", name: "mapsTexto", widget: "string" }
+              - { label: "Enlace a Google Maps", name: "mapsUrl", widget: "string" }
 
   - name: "legal"
     label: "Legal"

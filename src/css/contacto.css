@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Contacto
+   ========================================================================== */
+
+.contacto {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 20px 96px;
+}
+
+.contacto__intro {
+  margin-bottom: 32px;
+}
+
+.contacto__intro h1 {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-light);
+}
+
+.contacto__direccion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+  padding: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+  background: #f3f5f3;
+  border-radius: var(--radius-card);
+}
+
+.contacto__direccion p {
+  font-size: var(--fs-body);
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.contacto__direccion .btn {
+  flex-shrink: 0;
+}
+
+/* ---- Formulario ----------------------------------------------------------- */
+
+.contacto-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.contacto-form__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.contacto-form__campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.contacto-form__campo label {
+  font-size: var(--fs-note);
+  font-weight: var(--fw-semibold);
+  color: var(--color-ink);
+}
+
+.contacto-form__campo input,
+.contacto-form__campo textarea {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  color: var(--color-ink);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid #d9dcd9;
+  border-radius: var(--radius-soft);
+  background: var(--color-bg);
+  transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.contacto-form__campo textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contacto-form__campo input:focus,
+.contacto-form__campo textarea:focus {
+  outline: none;
+  border-color: var(--color-sage);
+  box-shadow: 0 0 0 3px rgba(82, 98, 82, 0.15);
+}
+
+.contacto-form__check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-size: var(--fs-note);
+  color: var(--color-muted);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.contacto-form__check input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--color-sage);
+}
+
+.contacto-form__check a {
+  color: var(--color-sage);
+  text-decoration: underline;
+}
+
+.contacto-form__enviar {
+  align-self: flex-start;
+  padding: 12px 28px;
+  font-size: var(--fs-body);
+}
+
+.contacto-form__enviar:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.contacto-form__estado {
+  font-size: var(--fs-note);
+  color: var(--color-sage);
+  min-height: 1.2em;
+}
+
+.contacto-form__recaptcha-nota {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.contacto-form__recaptcha-nota a {
+  color: var(--color-muted);
+}
+
+/* Google exige mostrar el aviso de reCAPTCHA en algún lugar de la página
+   cuando se oculta la insignia flotante que añade su script. */
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
+@media (min-width: 640px) {
+  .contacto-form__row {
+    flex-direction: row;
+  }
+
+  .contacto-form__row .contacto-form__campo {
+    flex: 1;
+  }
+}

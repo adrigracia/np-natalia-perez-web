@@ -1,0 +1,12 @@
+{
+  "nombre": "Contacto",
+  "secciones": [
+    {
+      "type": "contacto",
+      "titulo": "Contacto",
+      "direccion": "C/ Gremi de Sabaters 67 - Palma",
+      "mapsTexto": "Ver en Google Maps",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=C%2F+Gremi+de+Sabaters+67%2C+Palma"
+    }
+  ]
+}
