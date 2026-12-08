@@ -60,3 +60,5 @@ collections:
       - { label: "Título", name: "titulo", widget: "string" }
       - { label: "Texto (dos párrafos)", name: "texto", widget: "textoVisible" }
       - { label: "Título del aviso de la promoción", name: "ctaTitulo", widget: "string" }
+      - { label: "Texto del botón", name: "botonTexto", widget: "string" }
+      - { label: "Enlace del botón (ej. #oferta para ir a la promoción, o una URL)", name: "botonEnlace", widget: "string" }

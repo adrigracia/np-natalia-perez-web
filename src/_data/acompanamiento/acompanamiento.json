@@ -1,5 +1,7 @@
 {
   "titulo": "No todos necesitamos lo mismo",
   "texto": "Tienes una molestia. No sabes si deberías entrenar, descansar o pedir cita. O quizá necesitas un seguimiento, pero **no quieres convertir la fisioterapia en algo costoso** y difícil de encajar en tu rutina.\n\nPor eso hemos creado **diferentes formas de acompañarte:** desde consultas puntuales hasta procesos de seguimiento que requieren progresiones y supervisiones cercanas.",
-  "ctaTitulo": "¡Aprovecha la promoción de apertura!"
+  "ctaTitulo": "¡Aprovecha la promoción de apertura!",
+  "botonTexto": "Ver condiciones",
+  "botonEnlace": "#oferta"
 }

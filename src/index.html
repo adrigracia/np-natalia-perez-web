@@ -62,7 +62,7 @@ isHome: true
           {{ acompanamiento.acompanamiento.texto | markdownifyParrafos: "informativa__text" }}
           <div class="informativa__cta" data-expires="{{ promocion.promocion.fechaCaducidad }}">
             <p class="informativa__cta-title">{{ acompanamiento.acompanamiento.ctaTitulo }}</p>
-            <a href="#oferta" class="btn btn-ghost-sage">Ver condiciones</a>
+            <a href="{{ acompanamiento.acompanamiento.botonEnlace }}" class="btn btn-ghost-sage">{{ acompanamiento.acompanamiento.botonTexto }}</a>
           </div>
         </div>
       </div>
