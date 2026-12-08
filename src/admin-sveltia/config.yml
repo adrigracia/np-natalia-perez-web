@@ -37,8 +37,7 @@ collections:
         allow_add: false
         allow_remove: false
         allow_reorder: false
-        min: 5
-        max: 5
+        min: 2
         summary: "{{fields.type}}"
         types:
           - name: "hero"
@@ -115,6 +114,22 @@ collections:
                           - { label: "Nota del grupo", name: "nota", widget: "string", required: false }
                           - { label: "Insignia junto a la nota (ej. Ahorras 20€)", name: "notaBadge", widget: "string", required: false }
                       - { label: "Nota final (ej. con asterisco)", name: "notaFinal", widget: "string", required: false }
+          - name: "presentacion"
+            label: "Presentación (Natalia)"
+            widget: "object"
+            fields:
+              - { label: "Cita destacada", name: "cita", widget: "textoVisible" }
+              - { label: "Biografía (varios párrafos)", name: "bio", widget: "textoVisible" }
+          - name: "formacion"
+            label: "Formación y experiencia"
+            widget: "object"
+            fields:
+              - { label: "Título (sin los · ·)", name: "titulo", widget: "string" }
+              - label: "Lista de formación"
+                name: "lista"
+                widget: "list"
+                field: { label: "Punto (admite **negrita**)", name: "item", widget: "string" }
+              - { label: "Párrafo de cierre (varios párrafos)", name: "cierre", widget: "textoVisible" }
           - name: "promocion"
             label: "Promoción"
             widget: "object"

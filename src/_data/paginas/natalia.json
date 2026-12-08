@@ -1,0 +1,28 @@
+{
+  "nombre": "Natalia",
+  "secciones": [
+    {
+      "type": "presentacion",
+      "cita": "Soy fisioterapeuta y desde el inicio de mi carrera me ha acompañado una pregunta: **¿cómo se conectan realmente el cuerpo y la mente?**",
+      "bio": "Soy **fisioterapeuta de base** y entiendo el cuerpo como un sistema vivo orientado a la funcionalidad y la calidad de vida, siempre con el foco puesto en el movimiento.\n\nCon los años amplié esa mirada con el Pilates, la investigación y la docencia universitaria, movido por la curiosidad y **el cruce entre distintas disciplinas.**\n\nMás tarde profundicé en el **vínculo entre cognición, emoción y cuerpo** a través del Máster en Evolución y Cognición Humana, aunque lo que terminó de transformar mi visión fue la **experiencia en primera persona:** el yoga, el mindfulness y el movimiento en distintas culturas.\n\nHoy uno todo ese camino en un acompañamiento que integra **ciencia y vivencia corporal,** orientado a que cada cuerpo pueda moverse de la manera más sana y sostenible posible."
+    },
+    {
+      "type": "formacion",
+      "titulo": "Formación y Experiencia",
+      "lista": [
+        "**Fisioterapia** (base profesional)",
+        "**Formación en Pilates** (+ 3 años) – Movimiento Pilates, Madrid",
+        "**Máster en Calidad de Vida y Salud** – UIB",
+        "**Profesora universitaria** - UIB (2015–2022)",
+        "**Máster en Evolución y Cognición Humana** – UIB",
+        "**Formación en Yoga** – Byron Bay, Australia e India",
+        "**Programa de Mindfulness** – Tailandia",
+        "**Máster en Mindfulness en Contextos Clínicos** – UCM",
+        "**Formación Yoga para Trastornos de la Conducta Alimentaria** (Eat Breath Thrive, 2025–2026)",
+        "**Estancia Hospitalaria de Fisioterapia** en Unidad Especializada en Trastornos de la Conducta Alimentaria – Burdeos",
+        "**Experto en Valoración Funcional y Ejercicio Terapéutico** (2026) – MQC"
+      ],
+      "cierre": "Con el tiempo comprendí algo importante: **entender el cuerpo no es suficiente si no lo habitamos.**\n\nLa teoría aporta comprensión, pero es la experiencia la que permite integrar, regular y transformar.\n\nDesde ahí surge una forma de acompañar que no busca corregir el cuerpo, sino **escucharlo, entenderlo y trabajar con él.**"
+    }
+  ]
+}
