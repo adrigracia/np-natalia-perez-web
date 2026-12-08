@@ -27,10 +27,10 @@ permalink: legal.html
 
   {% include "nav.html" %}
 
-  {% assign intro = paginas.legal.secciones | seccion: "legalIntro" %}
-  {% assign avisoLegal = paginas.legal.secciones | seccion: "avisoLegal" %}
-  {% assign privacidad = paginas.legal.secciones | seccion: "privacidad" %}
-  {% assign cookies = paginas.legal.secciones | seccion: "cookies" %}
+  {% assign intro = legal.introduccion.secciones | seccion: "legalIntro" %}
+  {% assign avisoLegal = legal.avisoLegal.secciones | seccion: "avisoLegal" %}
+  {% assign privacidad = legal.privacidad.secciones | seccion: "privacidad" %}
+  {% assign cookies = legal.cookies.secciones | seccion: "cookies" %}
   <main id="contenido" class="page-body">
     <div class="legal">
       <div class="legal__intro">

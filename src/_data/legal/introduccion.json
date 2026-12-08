@@ -1,0 +1,10 @@
+{
+  "nombre": "Introducción",
+  "secciones": [
+    {
+      "type": "legalIntro",
+      "titulo": "Información legal",
+      "texto": "Aviso legal, política de privacidad y política de cookies de **www.nataliaperezfisioterapia.es**"
+    }
+  ]
+}
