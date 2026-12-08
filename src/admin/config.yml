@@ -37,8 +37,8 @@ collections:
         allow_add: false
         allow_remove: false
         allow_reorder: false
-        min: 4
-        max: 4
+        min: 5
+        max: 5
         summary: "{{fields.type}}"
         types:
           - name: "hero"
@@ -69,6 +69,52 @@ collections:
                 widget: "list"
                 field: { label: "Punto", name: "item", widget: "string" }
               - { label: "Texto final (después de \"El resultado:\")", name: "textoResultado", widget: "string" }
+          - name: "tarifas"
+            label: "Tarifas"
+            widget: "object"
+            fields:
+              - { label: "Texto sobre cancelaciones", name: "textoCancelacion", widget: "text" }
+              - { label: "Texto sobre caducidad del bono", name: "textoCaducidadBono", widget: "text" }
+              - label: "Tarjetas de precio"
+                name: "tarjetas"
+                widget: "list"
+                types:
+                  - name: "simple"
+                    label: "Tarjeta simple"
+                    widget: "object"
+                    fields:
+                      - { label: "Título", name: "titulo", widget: "string" }
+                      - label: "Filas de precio"
+                        name: "filas"
+                        widget: "list"
+                        fields:
+                          - { label: "Etiqueta (ej. Fisioterapia 30min)", name: "etiqueta", widget: "string" }
+                          - { label: "Precio (ej. 30€)", name: "valor", widget: "string" }
+                      - { label: "Nota bajo el precio (ej. Duración 4–6 semanas)", name: "notaFila", widget: "string", required: false }
+                      - { label: "Texto de la tarjeta", name: "cuerpo", widget: "textoVisible" }
+                      - { label: "Ideal para (sin la etiqueta, solo el texto)", name: "idealPara", widget: "string", required: false }
+                      - { label: "Nota final (ej. con asterisco)", name: "notaFinal", widget: "string", required: false }
+                  - name: "reformer"
+                    label: "Tarjeta con grupos de precio (Reformer)"
+                    widget: "object"
+                    fields:
+                      - { label: "Título", name: "titulo", widget: "string" }
+                      - { label: "Texto introductorio", name: "cuerpo", widget: "textoVisible" }
+                      - label: "Grupos de precio"
+                        name: "grupos"
+                        widget: "list"
+                        fields:
+                          - { label: "Nombre del grupo (ej. Individual)", name: "nombre", widget: "string" }
+                          - label: "Filas de precio"
+                            name: "filas"
+                            widget: "list"
+                            fields:
+                              - { label: "Etiqueta", name: "etiqueta", widget: "string" }
+                              - { label: "Precio", name: "valor", widget: "string" }
+                              - { label: "Precio anterior (tachado, opcional)", name: "valorAnterior", widget: "string", required: false }
+                          - { label: "Nota del grupo", name: "nota", widget: "string", required: false }
+                          - { label: "Insignia junto a la nota (ej. Ahorras 20€)", name: "notaBadge", widget: "string", required: false }
+                      - { label: "Nota final (ej. con asterisco)", name: "notaFinal", widget: "string", required: false }
           - name: "promocion"
             label: "Promoción"
             widget: "object"
