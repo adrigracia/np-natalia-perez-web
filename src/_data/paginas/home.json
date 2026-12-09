@@ -1,0 +1,150 @@
+{
+  "nombre": "Home",
+  "activo": true,
+  "secciones": [
+    {
+      "type": "hero",
+      "disciplina": "Fisioterapia",
+      "lead": "**Fisioterapia para entender tu cuerpo y potenciar tu funcionalidad**, no solo tratar tus síntomas. Valoramos cómo te mueves, y analizamos qué factores pueden estar afectando a tu salud con el objetivo de encontrar la estrategia adaptada a tu situación."
+    },
+    {
+      "type": "acompanamiento",
+      "titulo": "No todos necesitamos lo mismo",
+      "texto": "Tienes una molestia. No sabes si deberías entrenar, descansar o pedir cita. O quizá necesitas un seguimiento, pero **no quieres convertir la fisioterapia en algo costoso** y difícil de encajar en tu rutina.\n\nPor eso hemos creado **diferentes formas de acompañarte:** desde consultas puntuales hasta procesos de seguimiento que requieren progresiones y supervisiones cercanas.",
+      "ctaTitulo": "¡Aprovecha la promoción de apertura!",
+      "botonTexto": "Ver condiciones",
+      "botonEnlace": "#oferta"
+    },
+    {
+      "type": "valoracion",
+      "titulo": "Empezamos por entenderte",
+      "subtituloEtiqueta": "Valoración inicial",
+      "subtituloDuracion": "75 min",
+      "textoIntro": "No nos centramos únicamente en dónde duele. Construimos un mapa global de tu situación para entender qué puede estar influyendo en tus síntomas y qué necesitas realmente.",
+      "incluye": [
+        "Historia clínica completa.",
+        "Valoración por dominios: calidad del sueño, factores psicosociales, capacidad de carga de los tejidos, etc.",
+        "Análisis funcional adaptado a tu perfil.",
+        "Valoración del patrón respiratorio.",
+        "Análisis de control motor.",
+        "Valoración de carga de los principales eslabones relacionados con tu disciplina.",
+        "Orientación sobre ejercicio, prevención y posibles derivaciones a otros profesionales cuando sea necesario."
+      ],
+      "textoResultado": "un mapa para decidir qué hacer después."
+    },
+    {
+      "type": "tarifas",
+      "textoCancelacion": "Las consultas canceladas con menos de 24h de antelación se considerarán consumidas en los bonos, o deberán abonarse en la siguiente cita si se pagan consultas individuales.",
+      "textoCaducidadBono": "El bono caduca a los 3 meses a contar desde la fecha de pago.",
+      "tarjetas": [
+        {
+          "type": "simple",
+          "titulo": "Check & Go",
+          "filas": [
+            {
+              "etiqueta": "Fisioterapia 30min",
+              "valor": "30€"
+            }
+          ],
+          "notaFila": "",
+          "cuerpo": "Para cuando necesitas resolver algo sin convertirlo en un proceso largo.\n\nUna molestia puntual, una sobrecarga, una duda antes de entrenar, una propuesta si dispones de poco tiempo y buscas eficiencia.",
+          "idealPara": "Consultas puntuales · Molestias recientes · Dudas sobre entrenamiento · Seguimiento.",
+          "notaFinal": ""
+        },
+        {
+          "type": "simple",
+          "titulo": "Fisioterapia integrativa",
+          "filas": [
+            {
+              "etiqueta": "Fisioterapia 50min",
+              "valor": "55€*"
+            }
+          ],
+          "notaFila": "",
+          "cuerpo": "Un abordaje integral que combina terapia manual, ejercicio terapéutico (enfocado en el control motor, la estabilidad, la fuerza y la movilidad) y punción seca, junto con educación terapéutica para que comprendas qué está pasando y herramientas de regulación del sistema nervioso, como el mindfulness, el yoga y la reeducación respiratoria.",
+          "idealPara": "",
+          "notaFinal": "*Bonos disponibles: sesiones a 50€."
+        },
+        {
+          "type": "simple",
+          "titulo": "Doble Check & Go",
+          "filas": [
+            {
+              "etiqueta": "2 días/sem · 30min",
+              "valor": "30€/sesión"
+            }
+          ],
+          "notaFila": "Duración 4–6 semanas",
+          "cuerpo": "Para quienes necesitan un seguimiento más cercano combinando terapia manual y ejercicio terapéutico, sin asumir el coste y el tiempo de una sesión larga cada vez.\n\nDurante estas semanas trabajamos de forma progresiva, monitorizando tu evolución y adaptando el tratamiento a lo que tu cuerpo necesita.",
+          "idealPara": "Procesos que requieren seguimiento · Ejercicio terapéutico · Evolución de una lesión · Acompañamiento cercano.",
+          "notaFinal": ""
+        },
+        {
+          "type": "reformer",
+          "titulo": "Rehabilitación con Pilates Reformer",
+          "cuerpo": "Un espacio para trabajar la recuperación a través del movimiento, adaptando los ejercicios a las necesidades y capacidades de cada persona: de forma individual o en grupos muy reducidos.",
+          "grupos": [
+            {
+              "nombre": "Individual",
+              "filas": [
+                {
+                  "etiqueta": "1 sesión",
+                  "valor": "75€",
+                  "valorAnterior": ""
+                },
+                {
+                  "etiqueta": "Bono 4 sesiones/mes",
+                  "valor": "280€",
+                  "valorAnterior": "300€"
+                }
+              ],
+              "nota": "Equivale a 70€/sesión",
+              "notaBadge": "Ahorras 20€"
+            },
+            {
+              "nombre": "Dúo · 2 personas",
+              "filas": [
+                {
+                  "etiqueta": "Bono 4 sesiones/mes",
+                  "valor": "180€",
+                  "valorAnterior": ""
+                }
+              ],
+              "nota": "Por persona · 45€/sesión",
+              "notaBadge": ""
+            },
+            {
+              "nombre": "Grupo reducido · 3–4 personas",
+              "filas": [
+                {
+                  "etiqueta": "Bono 4 sesiones/mes",
+                  "valor": "150€",
+                  "valorAnterior": ""
+                }
+              ],
+              "nota": "Por persona · 37,50€/sesión",
+              "notaBadge": ""
+            }
+          ],
+          "notaFinal": "*La clase se abre a partir de 3 personas; el precio por persona es el mismo con 3 o con 4 participantes."
+        }
+      ]
+    },
+    {
+      "type": "diferencial",
+      "textoInicio": "No queremos que **dependas eternamente de la camilla.** La fisioterapia no termina cuando desaparece el dolor.",
+      "textoFin": "**El objetivo** es que entiendas tu cuerpo, recuperes confianza en el movimiento y tengas herramientas para seguir avanzando."
+    },
+    {
+      "type": "talleres",
+      "titulo": "Talleres y comunidad",
+      "subtitulo": "Aprender también forma parte del tratamiento",
+      "cuerpo": "Durante el año iremos creando pequeños talleres y encuentros para nuestros atletas y pacientes.\n\nHablaremos de temas que nos ayudan a entender mejor nuestro cuerpo:\n\n**Respiración funcional · regulación del sistema nervioso · dolor · recuperación · movimiento · carga · conciencia corporal**\n\nPequeños talleres, mucha curiosidad y alguna que otra frikada fisioterapéutica."
+    },
+    {
+      "type": "promocion",
+      "fechaCaducidad": "2027-02-11",
+      "texto": "El **11 de enero** comenzamos nueva etapa y nos encantaría que formaras parte de ella.\n\nPara celebrarlo, hemos preparado una **promoción especial de apertura**, válida hasta el **11 de febrero.**\n\nTodas las personas que reserven durante este periodo podrán disfrutar de una **sesión de fisioterapia a 50 € la sesión.**\n\n¿Te gustaría reservar cita? Escríbenos al correo [fisioterapianataliaperez@gmail.com](mailto:fisioterapianataliaperez@gmail.com) o reserva cita directamente mediante el enlace de nuestra página web.\n\nGracias por la confianza."
+    }
+  ]
+}

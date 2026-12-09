@@ -25,6 +25,9 @@ isNatalia: true
   {% include "gtm-body.html" %}
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+  {% assign presentacion = paginas.natalia.secciones | seccion: "presentacion" %}
+  {% assign formacion = paginas.natalia.secciones | seccion: "formacion" %}
+
   {% include "nav.html" %}
 
   <main id="contenido" class="page-body">
@@ -35,27 +38,19 @@ isNatalia: true
         <div class="natalia-intro__row">
           <div class="natalia-intro__media" data-reveal>
             <div class="natalia-intro__quote">
-              <p>
-                Soy fisioterapeuta y desde el inicio de mi carrera me ha acompañado una pregunta:
-                <strong>¿cómo se conectan realmente el cuerpo y la mente?</strong>
-              </p>
+              <p>{{ presentacion.cita | markdownifyInline }}</p>
             </div>
             <div class="natalia-intro__portrait photo-arch">
               <img src="public/fotos/natalia_bn 1.png" alt="Retrato de Natalia Pérez en blanco y negro." />
             </div>
           </div>
 
-          <div class="natalia-intro__bio" data-reveal>
-            <p>Soy <strong>fisioterapeuta de base</strong> y entiendo el cuerpo como un sistema vivo orientado a la funcionalidad y la calidad de vida, siempre con el foco puesto en el movimiento.</p>
-            <p>Con los años amplié esa mirada con el Pilates, la investigación y la docencia universitaria, movido por la curiosidad y <strong>el cruce entre distintas disciplinas.</strong></p>
-            <p>Más tarde profundicé en el <strong>vínculo entre cognición, emoción y cuerpo</strong> a través del Máster en Evolución y Cognición Humana, aunque lo que terminó de transformar mi visión fue la <strong>experiencia en primera persona:</strong> el yoga, el mindfulness y el movimiento en distintas culturas.</p>
-            <p>Hoy uno todo ese camino en un acompañamiento que integra <strong>ciencia y vivencia corporal,</strong> orientado a que cada cuerpo pueda moverse de la manera más sana y sostenible posible.</p>
-          </div>
+          <div class="natalia-intro__bio" data-reveal>{{ presentacion.bio | markdownify }}</div>
         </div>
       </section>
 
       <section class="formacion" aria-label="Formación y experiencia">
-        <h2 class="formacion__title">· Formación y Experiencia ·</h2>
+        <h2 class="formacion__title">· {{ formacion.titulo }} ·</h2>
 
         <div class="formacion__layout">
           <div class="formacion__media photo-comma" data-reveal>
@@ -64,57 +59,15 @@ isNatalia: true
 
           <div class="formacion__content" data-reveal>
             <ul class="formacion__list">
+              {% for item in formacion.lista %}
               <li>
                 <img src="public/elementos ilustrados/icono-punto-lista.svg" alt="" />
-                <span><strong>Fisioterapia</strong> (base profesional)</span>
+                <span>{{ item | markdownifyInline }}</span>
               </li>
-              <li>
-                <img src="public/elementos ilustrados/icono-punto-lista.svg" alt="" />
-                <span><strong>Formación en Pilates</strong> (+ 3 años) – Movimiento Pilates, Madrid</span>
-              </li>
-              <li>
-                <img src="public/elementos ilustrados/icono-punto-lista.svg" alt="" />
-                <span><strong>Máster en Calidad de Vida y Salud</strong> – UIB</span>
-              </li>
-              <li>
-                <img src="public/elementos ilustrados/icono-punto-lista.svg" alt="" />
-                <span><strong>Profesora universitaria</strong> - UIB (2015–2022)</span>
-              </li>
-              <li>
-                <img src="public/elementos ilustrados/icono-punto-lista.svg" alt="" />
-                <span><strong>Máster en Evolución y Cognición Humana</strong> – UIB</span>
-              </li>
-              <li>
-                <img src="public/elementos ilustrados/icono-punto-lista.svg" alt="" />
-                <span><strong>Formación en Yoga</strong> – Byron Bay, Australia e India</span>
-              </li>
-              <li>
-                <img src="public/elementos ilustrados/icono-punto-lista.svg" alt="" />
-                <span><strong>Programa de Mindfulness</strong> – Tailandia</span>
-              </li>
-              <li>
-                <img src="public/elementos ilustrados/icono-punto-lista.svg" alt="" />
-                <span><strong>Máster en Mindfulness en Contextos Clínicos</strong> – UCM</span>
-              </li>
-              <li>
-                <img src="public/elementos ilustrados/icono-punto-lista.svg" alt="" />
-                <span><strong>Formación Yoga para Trastornos de la Conducta Alimentaria</strong> (Eat Breath Thrive, 2025–2026)</span>
-              </li>
-              <li>
-                <img src="public/elementos ilustrados/icono-punto-lista.svg" alt="" />
-                <span><strong>Estancia Hospitalaria de Fisioterapia</strong> en Unidad Especializada en Trastornos de la Conducta Alimentaria – Burdeos</span>
-              </li>
-              <li>
-                <img src="public/elementos ilustrados/icono-punto-lista.svg" alt="" />
-                <span><strong>Experto en Valoración Funcional y Ejercicio Terapéutico</strong> (2026) – MQC</span>
-              </li>
+              {% endfor %}
             </ul>
 
-            <div class="formacion__closing">
-              <p>Con el tiempo comprendí algo importante:<br /><strong>entender el cuerpo no es suficiente si no lo habitamos.</strong></p>
-              <p>La teoría aporta comprensión, pero es la experiencia la que permite integrar, regular y transformar.</p>
-              <p>Desde ahí surge una forma de acompañar que no busca corregir el cuerpo, sino <strong>escucharlo, entenderlo y trabajar con él.</strong></p>
-            </div>
+            <div class="formacion__closing">{{ formacion.cierre | markdownify }}</div>
           </div>
         </div>
       </section>

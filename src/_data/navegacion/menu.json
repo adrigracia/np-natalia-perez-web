@@ -1,0 +1,17 @@
+{
+  "nombre": "Menú",
+  "bloques": [
+    {
+      "type": "menu",
+      "enlaces": [
+        { "texto": "Valoración", "enlace": "#valoracion", "visible": true },
+        { "texto": "Tarifas", "enlace": "#tarifas", "visible": true },
+        { "texto": "Promoción", "enlace": "#oferta", "visible": true },
+        { "texto": "Contacto", "enlace": "contacto.html", "visible": true }
+      ],
+      "nataliaTexto": "Natalia",
+      "nataliaEnlace": "natalia.html",
+      "nataliaVisible": true
+    }
+  ]
+}

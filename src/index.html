@@ -35,6 +35,14 @@ isHome: true
   {% include "gtm-body.html" %}
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+  {% assign hero = paginas.home.secciones | seccion: "hero" %}
+  {% assign acompanamiento = paginas.home.secciones | seccion: "acompanamiento" %}
+  {% assign valoracion = paginas.home.secciones | seccion: "valoracion" %}
+  {% assign tarifas = paginas.home.secciones | seccion: "tarifas" %}
+  {% assign diferencial = paginas.home.secciones | seccion: "diferencial" %}
+  {% assign talleres = paginas.home.secciones | seccion: "talleres" %}
+  {% assign promocion = paginas.home.secciones | seccion: "promocion" %}
+
   {% include "nav.html" %}
 
   <main id="contenido" class="page-body">
@@ -45,31 +53,24 @@ isHome: true
       <div class="hero__inner">
         <h1 class="hero__name">Natalia Pérez</h1>
         <div class="hero__lead-wrap">
-          <p class="hero__lead">
-            <strong>Fisioterapia para entender tu cuerpo y potenciar tu funcionalidad</strong>, no solo tratar tus síntomas. Valoramos cómo te mueves, y analizamos qué factores pueden estar afectando a tu salud con el objetivo de encontrar la estrategia adaptada a tu situación.
-          </p>
+          <p class="hero__lead">{{ hero.lead | markdownifyInline }}</p>
         </div>
-        <p class="hero__discipline">Fisioterapia</p>
+        <p class="hero__discipline">{{ hero.disciplina }}</p>
       </div>
     </section>
 
     <!-- Informativa -->
-    <section class="section section--tight" aria-label="El problema que resolvemos">
+    <section class="section section--tight" aria-label="Acompañamiento">
       <div class="informativa" data-reveal>
         <div class="informativa__media">
           <img src="public/fotos/img-mujer-asana.png" alt="Mujer practicando una postura de yoga sobre una esterilla verde." />
         </div>
         <div class="informativa__body">
-          <h2 class="informativa__title">No todos<br />necesitamos lo mismo</h2>
-          <p class="informativa__text">
-            Tienes una molestia. No sabes si deberías entrenar, descansar o pedir cita. O quizá necesitas un seguimiento, pero <strong>no quieres convertir la fisioterapia en algo costoso</strong> y difícil de encajar en tu rutina.
-          </p>
-          <p class="informativa__text">
-            Por eso hemos creado <strong>diferentes formas de acompañarte:</strong> desde consultas puntuales hasta procesos de seguimiento que requieren progresiones y supervisiones cercanas.
-          </p>
-          <div class="informativa__cta" data-expires="2027-02-11">
-            <p class="informativa__cta-title">¡Aprovecha la<br />promoción de apertura!</p>
-            <a href="#oferta" class="btn btn-ghost-sage">Ver condiciones</a>
+          <h2 class="informativa__title">{{ acompanamiento.titulo }}</h2>
+          {{ acompanamiento.texto | markdownifyParrafos: "informativa__text" }}
+          <div class="informativa__cta" data-expires="{{ promocion.fechaCaducidad }}">
+            <p class="informativa__cta-title">{{ acompanamiento.ctaTitulo }}</p>
+            <a href="{{ acompanamiento.botonEnlace }}" class="btn btn-ghost-sage">{{ acompanamiento.botonTexto }}</a>
           </div>
         </div>
       </div>
@@ -78,21 +79,17 @@ isHome: true
     <!-- Validación -->
     <section id="valoracion" class="section" aria-label="Empezamos por entenderte">
       <div class="valoracion" data-reveal>
-        <h2 class="valoracion__title">Empezamos por entenderte</h2>
-        <p class="valoracion__subtitle"><span class="underline">Valoración inicial</span> · <strong>75 min</strong></p>
+        <h2 class="valoracion__title">{{ valoracion.titulo }}</h2>
+        <p class="valoracion__subtitle"><span class="underline">{{ valoracion.subtituloEtiqueta }}</span> · <strong>{{ valoracion.subtituloDuracion }}</strong></p>
         <div class="valoracion__body">
-          <p>No nos centramos únicamente en dónde duele. Construimos un mapa global de tu situación para entender qué puede estar influyendo en tus síntomas y qué necesitas realmente.</p>
+          <p>{{ valoracion.textoIntro | markdownifyInline }}</p>
           <p><strong>Incluye:</strong></p>
           <ul class="valoracion__list">
-            <li>Historia clínica completa.</li>
-            <li>Valoración por dominios: calidad del sueño, factores psicosociales, capacidad de carga de los tejidos, etc.</li>
-            <li>Análisis funcional adaptado a tu perfil.</li>
-            <li>Valoración del patrón respiratorio.</li>
-            <li>Análisis de control motor.</li>
-            <li>Valoración de carga de los principales eslabones relacionados con tu disciplina.</li>
-            <li>Orientación sobre ejercicio, prevención y posibles derivaciones a otros profesionales cuando sea necesario.</li>
+            {% for item in valoracion.incluye %}
+            <li>{{ item }}</li>
+            {% endfor %}
           </ul>
-          <p><strong>El resultado:</strong> un mapa para decidir qué hacer después.</p>
+          <p><strong>El resultado:</strong> {{ valoracion.textoResultado }}</p>
         </div>
       </div>
     </section>
@@ -103,99 +100,95 @@ isHome: true
 
       <div class="tarifas__grid">
         <div class="tarifas__col">
+          {% for tarjeta in tarifas.tarjetas limit:2 %}
           <article class="price-card" data-reveal>
-            <h3 class="price-card__title">Check &amp; Go</h3>
+            <h3 class="price-card__title">{{ tarjeta.titulo }}</h3>
+            {% if tarjeta.type == "simple" %}
+            {% for fila in tarjeta.filas %}
             <p class="price-row">
-              <span class="price-row__label">Fisioterapia 30min</span>
+              <span class="price-row__label">{{ fila.etiqueta }}</span>
               <span class="price-row__leader" aria-hidden="true"></span>
-              <span class="price-row__value">30€</span>
+              <span class="price-row__value">{{ fila.valor }}</span>
             </p>
+            {% endfor %}
+            {% if tarjeta.notaFila != "" %}<p class="price-list__footnote">{{ tarjeta.notaFila }}</p>{% endif %}
             <div class="price-card__body">
-              <p>Para cuando necesitas resolver algo sin convertirlo en un proceso largo.</p>
-              <p>Una molestia puntual, una sobrecarga, una duda antes de entrenar, una propuesta si dispones de poco tiempo y buscas eficiencia.</p>
-              <p><strong>Ideal para:</strong><br />Consultas puntuales · Molestias recientes · Dudas sobre entrenamiento · Seguimiento.</p>
+              {{ tarjeta.cuerpo | markdownifyParrafos: "" }}
+              {% if tarjeta.idealPara != "" %}<p><strong>Ideal para:</strong><br />{{ tarjeta.idealPara }}</p>{% endif %}
             </div>
-          </article>
-
-          <article class="price-card" data-reveal>
-            <h3 class="price-card__title">Fisioterapia integrativa</h3>
-            <p class="price-row">
-              <span class="price-row__label">Fisioterapia 50min</span>
-              <span class="price-row__leader" aria-hidden="true"></span>
-              <span class="price-row__value">55€*</span>
-            </p>
+            {% if tarjeta.notaFinal != "" %}<p class="price-card__note">{{ tarjeta.notaFinal }}</p>{% endif %}
+            {% elsif tarjeta.type == "reformer" %}
             <div class="price-card__body">
-              <p>Un abordaje integral que combina terapia manual, ejercicio terapéutico (enfocado en el control motor, la estabilidad, la fuerza y la movilidad) y punción seca, junto con educación terapéutica para que comprendas qué está pasando y herramientas de regulación del sistema nervioso, como el mindfulness, el yoga y la reeducación respiratoria.</p>
+              <p>{{ tarjeta.cuerpo | markdownifyInline }}</p>
             </div>
-            <p class="price-card__note">*Bonos disponibles: sesiones a 50€.</p>
+            <div class="price-list">
+              {% for grupo in tarjeta.grupos %}
+              <div class="price-list__group">
+                <p class="price-list__heading">{{ grupo.nombre }}</p>
+                {% for fila in grupo.filas %}
+                <p class="price-row">
+                  <span class="price-row__label">{{ fila.etiqueta }}</span>
+                  <span class="price-row__leader" aria-hidden="true"></span>
+                  <span class="price-row__value">{% if fila.valorAnterior != "" %}<span class="price-row__was">{{ fila.valorAnterior }}</span> {% endif %}{{ fila.valor }}</span>
+                </p>
+                {% endfor %}
+                {% if grupo.nota != "" %}<p class="price-list__footnote">{{ grupo.nota }}{% if grupo.notaBadge != "" %} <span class="price-badge">{{ grupo.notaBadge }}</span>{% endif %}</p>{% endif %}
+              </div>
+              {% endfor %}
+            </div>
+            {% if tarjeta.notaFinal != "" %}<p class="price-card__note">{{ tarjeta.notaFinal }}</p>{% endif %}
+            {% endif %}
           </article>
+          {% endfor %}
 
           <div class="tarifas__note" data-reveal>
-            <p><strong>¡Importante!</strong> Las consultas canceladas con menos de 24h de antelación se considerarán consumidas en los bonos, o deberán abonarse en la siguiente cita si se pagan consultas individuales.</p>
-            <p>El bono caduca a los 3 meses a contar desde la fecha de pago.</p>
+            <p><strong>¡Importante!</strong> {{ tarifas.textoCancelacion }}</p>
+            <p>{{ tarifas.textoCaducidadBono }}</p>
             <p>Ver más información en <a href="politicas-centro.html">políticas del centro</a>&gt;</p>
           </div>
         </div>
 
         <div class="tarifas__col">
+          {% for tarjeta in tarifas.tarjetas offset:2 %}
           <article class="price-card" data-reveal>
-            <h3 class="price-card__title">Doble Check &amp; Go</h3>
+            <h3 class="price-card__title">{{ tarjeta.titulo }}</h3>
+            {% if tarjeta.type == "simple" %}
+            {% for fila in tarjeta.filas %}
             <p class="price-row">
-              <span class="price-row__label">2 días/sem · 30min</span>
+              <span class="price-row__label">{{ fila.etiqueta }}</span>
               <span class="price-row__leader" aria-hidden="true"></span>
-              <span class="price-row__value">30€/sesión</span>
+              <span class="price-row__value">{{ fila.valor }}</span>
             </p>
-            <p class="price-list__footnote">Duración 4–6 semanas</p>
+            {% endfor %}
+            {% if tarjeta.notaFila != "" %}<p class="price-list__footnote">{{ tarjeta.notaFila }}</p>{% endif %}
             <div class="price-card__body">
-              <p>Para quienes necesitan un seguimiento más cercano combinando terapia manual y ejercicio terapéutico, sin asumir el coste y el tiempo de una sesión larga cada vez.</p>
-              <p>Durante estas semanas trabajamos de forma progresiva, monitorizando tu evolución y adaptando el tratamiento a lo que tu cuerpo necesita.</p>
-              <p><strong>Ideal para:</strong><br />Procesos que requieren seguimiento · Ejercicio terapéutico · Evolución de una lesión · Acompañamiento cercano.</p>
+              {{ tarjeta.cuerpo | markdownifyParrafos: "" }}
+              {% if tarjeta.idealPara != "" %}<p><strong>Ideal para:</strong><br />{{ tarjeta.idealPara }}</p>{% endif %}
             </div>
-          </article>
-
-          <article class="price-card" data-reveal>
-            <h3 class="price-card__title">Rehabilitación con Pilates Reformer</h3>
+            {% if tarjeta.notaFinal != "" %}<p class="price-card__note">{{ tarjeta.notaFinal }}</p>{% endif %}
+            {% elsif tarjeta.type == "reformer" %}
             <div class="price-card__body">
-              <p>Un espacio para trabajar la recuperación a través del movimiento, adaptando los ejercicios a las necesidades y capacidades de cada persona: de forma individual o en grupos muy reducidos.</p>
+              <p>{{ tarjeta.cuerpo | markdownifyInline }}</p>
             </div>
             <div class="price-list">
+              {% for grupo in tarjeta.grupos %}
               <div class="price-list__group">
-                <p class="price-list__heading">Individual</p>
+                <p class="price-list__heading">{{ grupo.nombre }}</p>
+                {% for fila in grupo.filas %}
                 <p class="price-row">
-                  <span class="price-row__label">1 sesión</span>
+                  <span class="price-row__label">{{ fila.etiqueta }}</span>
                   <span class="price-row__leader" aria-hidden="true"></span>
-                  <span class="price-row__value">75€</span>
+                  <span class="price-row__value">{% if fila.valorAnterior != "" %}<span class="price-row__was">{{ fila.valorAnterior }}</span> {% endif %}{{ fila.valor }}</span>
                 </p>
-                <p class="price-row">
-                  <span class="price-row__label">Bono 4 sesiones/mes</span>
-                  <span class="price-row__leader" aria-hidden="true"></span>
-                  <span class="price-row__value"><span class="price-row__was">300€</span> 280€</span>
-                </p>
-                <p class="price-list__footnote">Equivale a 70€/sesión <span class="price-badge">Ahorras 20€</span></p>
+                {% endfor %}
+                {% if grupo.nota != "" %}<p class="price-list__footnote">{{ grupo.nota }}{% if grupo.notaBadge != "" %} <span class="price-badge">{{ grupo.notaBadge }}</span>{% endif %}</p>{% endif %}
               </div>
-
-              <div class="price-list__group">
-                <p class="price-list__heading">Dúo · 2 personas</p>
-                <p class="price-row">
-                  <span class="price-row__label">Bono 4 sesiones/mes</span>
-                  <span class="price-row__leader" aria-hidden="true"></span>
-                  <span class="price-row__value">180€</span>
-                </p>
-                <p class="price-list__footnote">Por persona · 45€/sesión</p>
-              </div>
-
-              <div class="price-list__group">
-                <p class="price-list__heading">Grupo reducido · 3–4 personas</p>
-                <p class="price-row">
-                  <span class="price-row__label">Bono 4 sesiones/mes</span>
-                  <span class="price-row__leader" aria-hidden="true"></span>
-                  <span class="price-row__value">150€</span>
-                </p>
-                <p class="price-list__footnote">Por persona · 37,50€/sesión</p>
-              </div>
+              {% endfor %}
             </div>
-            <p class="price-card__note">*La clase se abre a partir de 3 personas; el precio por persona es el mismo con 3 o con 4 participantes.</p>
+            {% if tarjeta.notaFinal != "" %}<p class="price-card__note">{{ tarjeta.notaFinal }}</p>{% endif %}
+            {% endif %}
           </article>
+          {% endfor %}
         </div>
       </div>
     </section>
@@ -203,47 +196,32 @@ isHome: true
     <!-- Diferencial -->
     <section class="section" aria-label="Nuestro objetivo">
       <div class="diferencial">
-        <p class="diferencial__text diferencial__text--start" data-reveal>
-          No queremos que <strong>dependas eternamente de la camilla.</strong> La fisioterapia no termina cuando desaparece el dolor.
-        </p>
+        <p class="diferencial__text diferencial__text--start" data-reveal>{{ diferencial.textoInicio | markdownifyInline }}</p>
         <div class="diferencial__media photo-arch" data-reveal>
           <img src="public/fotos/imagen-mujer-asana2.png" alt="Mujer en una postura de movimiento consciente, en blanco y negro." />
         </div>
-        <p class="diferencial__text diferencial__text--end" data-reveal>
-          <strong>El objetivo</strong> es que entiendas tu cuerpo, recuperes confianza en el movimiento y tengas herramientas para seguir avanzando.
-        </p>
+        <p class="diferencial__text diferencial__text--end" data-reveal>{{ diferencial.textoFin | markdownifyInline }}</p>
       </div>
     </section>
 
     <!-- Talleres -->
     <section class="section" aria-label="Talleres y comunidad">
       <div class="talleres" data-reveal>
-        <h2 class="talleres__title">Talleres y comunidad</h2>
-        <p class="talleres__subtitle">Aprender también forma parte del tratamiento</p>
-        <div class="talleres__body">
-          <p>Durante el año iremos creando pequeños talleres y encuentros para nuestros atletas y pacientes.</p>
-          <p>Hablaremos de temas que nos ayudan a entender mejor nuestro cuerpo:</p>
-          <p><strong>Respiración funcional · regulación del sistema nervioso · dolor · recuperación · movimiento · carga · conciencia corporal</strong></p>
-          <p>Pequeños talleres, mucha curiosidad y alguna que otra frikada fisioterapéutica.</p>
-        </div>
+        <h2 class="talleres__title">{{ talleres.titulo }}</h2>
+        <p class="talleres__subtitle">{{ talleres.subtitulo }}</p>
+        <div class="talleres__body">{{ talleres.cuerpo | markdownify }}</div>
       </div>
     </section>
 
     <!-- Oferta -->
-    <section class="oferta" aria-label="Promoción especial de apertura" data-expires="2027-02-11">
+    <section class="oferta" aria-label="Promoción especial de apertura" data-expires="{{ promocion.fechaCaducidad }}">
       <div id="oferta" class="oferta__bg" aria-hidden="true">
         <picture>
           <source srcset="public/elementos%20ilustrados/background-circulo-rojo-mobile.svg" media="(max-width: 767px)" />
           <img src="public/elementos ilustrados/background-circulo-rojo.png" alt="" />
         </picture>
       </div>
-      <div class="oferta__text" data-reveal>
-        <p>El <strong>11 de enero</strong> comenzamos nueva etapa y nos encantaría que formaras parte de ella.</p>
-        <p>Para celebrarlo, hemos preparado una <strong>promoción especial de apertura</strong>, válida hasta el <strong>11 de febrero.</strong></p>
-        <p>Todas las personas que reserven durante este periodo podrán disfrutar de una <strong>sesión de fisioterapia a 50 € la sesión.</strong></p>
-        <p>¿Te gustaría reservar cita? Escríbenos al correo <a href="mailto:fisioterapianataliaperez@gmail.com">fisioterapianataliaperez@gmail.com</a> o reserva cita directamente mediante el enlace de nuestra página web.</p>
-        <p>Gracias por la confianza.</p>
-      </div>
+      <div class="oferta__text" data-reveal>{{ promocion.texto | markdownify }}</div>
     </section>
 
     <!-- Footer -->

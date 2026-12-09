@@ -1,0 +1,290 @@
+backend:
+  name: github
+  repo: adrigracia/np-natalia-perez-web
+  branch: main
+
+local_backend: true
+
+# Los cambios se guardan como borrador (Borradores / En revisión / Listo
+# para publicar) y solo se publican de verdad cuando alguien pulsa
+# "Publicar" desde ese panel. En producción (backend github), cada
+# borrador es una rama + pull request; aquí en local se queda en el
+# propio ordenador hasta publicarlo.
+publish_mode: editorial_workflow
+
+media_folder: "src/public/uploads"
+public_folder: "/public/uploads"
+
+locale: "es"
+
+collections:
+  - name: "navegacion"
+    label: "Navegación"
+    label_singular: "Navegación"
+    folder: "src/_data/navegacion"
+    extension: "json"
+    format: "json"
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    identifier_field: "nombre"
+    summary: "{{nombre}}"
+    fields:
+      - { label: "Nombre", name: "nombre", widget: "string" }
+      - label: "Bloques"
+        name: "bloques"
+        widget: "list"
+        allow_add: false
+        allow_remove: false
+        allow_reorder: false
+        min: 1
+        max: 1
+        summary: "{{fields.type}}"
+        types:
+          - name: "menu"
+            label: "Menú"
+            widget: "object"
+            fields:
+              - label: "Enlaces del menú"
+                name: "enlaces"
+                widget: "list"
+                summary: "{{fields.texto}} → {{fields.enlace}}"
+                fields:
+                  - { label: "Texto visible", name: "texto", widget: "string" }
+                  - { label: "Destino (ej. #valoracion, o una URL)", name: "enlace", widget: "string" }
+                  - { label: "Visible en el menú", name: "visible", widget: "boolean", default: true }
+              - { label: "Texto del botón Natalia", name: "nataliaTexto", widget: "string" }
+              - { label: "Destino del botón Natalia", name: "nataliaEnlace", widget: "string" }
+              - { label: "Botón Natalia visible", name: "nataliaVisible", widget: "boolean", default: true }
+          - name: "footer"
+            label: "Footer"
+            widget: "object"
+            fields:
+              - label: "Enlaces del footer"
+                name: "enlaces"
+                widget: "list"
+                summary: "{{fields.texto}} → {{fields.enlace}}"
+                fields:
+                  - { label: "Texto visible", name: "texto", widget: "string" }
+                  - { label: "Destino (ej. legal.html#cookies)", name: "enlace", widget: "string" }
+                  - { label: "Destacado (en negrita)", name: "destacado", widget: "boolean", default: false }
+                  - { label: "Visible en el footer", name: "visible", widget: "boolean", default: true }
+              - { label: "Año del copyright", name: "copyrightAnio", widget: "string" }
+              - { label: "Nombre del copyright", name: "copyrightNombre", widget: "string" }
+              - { label: "Enlace del nombre del copyright (ej. tu portfolio)", name: "copyrightEnlace", widget: "string" }
+
+  - name: "paginas"
+    label: "Páginas"
+    label_singular: "Página"
+    folder: "src/_data/paginas"
+    extension: "json"
+    format: "json"
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    identifier_field: "nombre"
+    summary: "{{nombre}}"
+    fields:
+      - { label: "Nombre de la página", name: "nombre", widget: "string" }
+      - { label: "Página activa (publicada)", name: "activo", widget: "boolean", default: true, hint: "Si lo desactivas, esta página deja de existir en la web (error 404) y su enlace desaparece del menú. Úsalo con cuidado en Home." }
+      - label: "Secciones"
+        name: "secciones"
+        widget: "list"
+        allow_add: false
+        allow_remove: false
+        allow_reorder: false
+        min: 1
+        summary: "{{fields.type}}"
+        types:
+          - name: "hero"
+            label: "Portada (hero)"
+            widget: "object"
+            fields:
+              - { label: "Disciplina (palabra corta bajo el nombre)", name: "disciplina", widget: "string" }
+              - { label: "Párrafo de presentación (máximo 500 caracteres)", name: "lead", widget: "textoVisible", maxLength: 500 }
+          - name: "acompanamiento"
+            label: "Acompañamiento"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Texto (dos párrafos)", name: "texto", widget: "textoVisible" }
+              - { label: "Título del aviso de la promoción", name: "ctaTitulo", widget: "string" }
+              - { label: "Texto del botón", name: "botonTexto", widget: "string" }
+              - { label: "Enlace del botón (ej. #oferta para ir a la promoción, o una URL)", name: "botonEnlace", widget: "string" }
+          - name: "valoracion"
+            label: "Valoración"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Etiqueta subtítulo (ej. Valoración inicial)", name: "subtituloEtiqueta", widget: "string" }
+              - { label: "Duración (ej. 75 min)", name: "subtituloDuracion", widget: "string" }
+              - { label: "Párrafo introductorio", name: "textoIntro", widget: "textoVisible" }
+              - label: "Qué incluye (lista de puntos)"
+                name: "incluye"
+                widget: "list"
+                field: { label: "Punto", name: "item", widget: "string" }
+              - { label: "Texto final (después de \"El resultado:\")", name: "textoResultado", widget: "string" }
+          - name: "tarifas"
+            label: "Tarifas"
+            widget: "object"
+            fields:
+              - { label: "Texto sobre cancelaciones", name: "textoCancelacion", widget: "text" }
+              - { label: "Texto sobre caducidad del bono", name: "textoCaducidadBono", widget: "text" }
+              - label: "Tarjetas de precio"
+                name: "tarjetas"
+                widget: "list"
+                types:
+                  - name: "simple"
+                    label: "Tarjeta simple"
+                    widget: "object"
+                    fields:
+                      - { label: "Título", name: "titulo", widget: "string" }
+                      - label: "Filas de precio"
+                        name: "filas"
+                        widget: "list"
+                        fields:
+                          - { label: "Etiqueta (ej. Fisioterapia 30min)", name: "etiqueta", widget: "string" }
+                          - { label: "Precio (ej. 30€)", name: "valor", widget: "string" }
+                      - { label: "Nota bajo el precio (ej. Duración 4–6 semanas)", name: "notaFila", widget: "string", required: false }
+                      - { label: "Texto de la tarjeta", name: "cuerpo", widget: "textoVisible" }
+                      - { label: "Ideal para (sin la etiqueta, solo el texto)", name: "idealPara", widget: "string", required: false }
+                      - { label: "Nota final (ej. con asterisco)", name: "notaFinal", widget: "string", required: false }
+                  - name: "reformer"
+                    label: "Tarjeta con grupos de precio (Reformer)"
+                    widget: "object"
+                    fields:
+                      - { label: "Título", name: "titulo", widget: "string" }
+                      - { label: "Texto introductorio", name: "cuerpo", widget: "textoVisible" }
+                      - label: "Grupos de precio"
+                        name: "grupos"
+                        widget: "list"
+                        fields:
+                          - { label: "Nombre del grupo (ej. Individual)", name: "nombre", widget: "string" }
+                          - label: "Filas de precio"
+                            name: "filas"
+                            widget: "list"
+                            fields:
+                              - { label: "Etiqueta", name: "etiqueta", widget: "string" }
+                              - { label: "Precio", name: "valor", widget: "string" }
+                              - { label: "Precio anterior (tachado, opcional)", name: "valorAnterior", widget: "string", required: false }
+                          - { label: "Nota del grupo", name: "nota", widget: "string", required: false }
+                          - { label: "Insignia junto a la nota (ej. Ahorras 20€)", name: "notaBadge", widget: "string", required: false }
+                      - { label: "Nota final (ej. con asterisco)", name: "notaFinal", widget: "string", required: false }
+          - name: "presentacion"
+            label: "Presentación (Natalia)"
+            widget: "object"
+            fields:
+              - { label: "Cita destacada", name: "cita", widget: "textoVisible" }
+              - { label: "Biografía (varios párrafos)", name: "bio", widget: "textoVisible" }
+          - name: "formacion"
+            label: "Formación y experiencia"
+            widget: "object"
+            fields:
+              - { label: "Título (sin los · ·)", name: "titulo", widget: "string" }
+              - label: "Lista de formación"
+                name: "lista"
+                widget: "list"
+                field: { label: "Punto (admite **negrita**)", name: "item", widget: "string" }
+              - { label: "Párrafo de cierre (varios párrafos)", name: "cierre", widget: "textoVisible" }
+          - name: "talleres"
+            label: "Talleres y comunidad"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Subtítulo", name: "subtitulo", widget: "string" }
+              - { label: "Texto (varios párrafos)", name: "cuerpo", widget: "textoVisible" }
+          - name: "diferencial"
+            label: "Nuestro objetivo"
+            widget: "object"
+            fields:
+              - { label: "Texto inicial (antes de la imagen)", name: "textoInicio", widget: "textoVisible" }
+              - { label: "Texto final (después de la imagen)", name: "textoFin", widget: "textoVisible" }
+          - name: "promocion"
+            label: "Promoción"
+            widget: "object"
+            fields:
+              - { label: "Fecha de caducidad (la promoción se oculta sola a partir de ese día)", name: "fechaCaducidad", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
+              - { label: "Texto de la promoción (entre 250 y 650 caracteres)", name: "texto", widget: "textoVisible", minLength: 250, maxLength: 650 }
+          - name: "contacto"
+            label: "Contacto"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - { label: "Dirección", name: "direccion", widget: "string" }
+              - { label: "Texto del botón del mapa", name: "mapsTexto", widget: "string" }
+              - { label: "Enlace a Google Maps", name: "mapsUrl", widget: "string" }
+
+  - name: "legal"
+    label: "Legal"
+    label_singular: "Legal"
+    folder: "src/_data/legal"
+    extension: "json"
+    format: "json"
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    identifier_field: "nombre"
+    summary: "{{nombre}}"
+    fields:
+      - { label: "Nombre", name: "nombre", widget: "string" }
+      - label: "Secciones"
+        name: "secciones"
+        widget: "list"
+        allow_add: false
+        allow_remove: false
+        allow_reorder: false
+        min: 1
+        max: 1
+        summary: "{{fields.type}}"
+        types:
+          - name: "avisoLegal"
+            label: "Aviso legal"
+            widget: "object"
+            fields:
+              - { label: "Título de la página (cabecera, arriba del todo)", name: "cabeceraTitulo", widget: "string" }
+              - { label: "Texto de la página (cabecera, arriba del todo)", name: "cabeceraTexto", widget: "textoVisible" }
+              - { label: "Título", name: "titulo", widget: "string" }
+              - label: "Texto (admite títulos ### y listas)"
+                name: "cuerpo"
+                widget: "markdown"
+                buttons: ["bold", "italic", "link", "heading-three"]
+                editor_components: []
+          - name: "privacidad"
+            label: "Política de privacidad"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - label: "Texto (admite títulos ### y listas)"
+                name: "cuerpo"
+                widget: "markdown"
+                buttons: ["bold", "italic", "link", "bulleted-list", "heading-three"]
+                editor_components: []
+          - name: "cookies"
+            label: "Política de cookies"
+            widget: "object"
+            fields:
+              - { label: "Título", name: "titulo", widget: "string" }
+              - label: "Texto antes de la tabla de cookies"
+                name: "textoAntesTabla"
+                widget: "markdown"
+                buttons: ["bold", "italic", "link", "heading-three"]
+                editor_components: []
+              - label: "Texto después de la tabla de cookies (la tabla de cookies no es editable aquí)"
+                name: "textoDespuesTabla"
+                widget: "markdown"
+                buttons: ["bold", "italic", "link", "bulleted-list", "heading-three"]
+                editor_components: []
+              - { label: "Fecha de última actualización", name: "fechaActualizacion", widget: "string" }
+          - name: "politicaCentro"
+            label: "Buenas prácticas"
+            widget: "object"
+            fields:
+              - { label: "Página activa (publicada)", name: "activo", widget: "boolean", default: true, hint: "Si lo desactivas, esta página deja de existir en la web (error 404) y su enlace desaparece del footer." }
+              - { label: "Título de la página (cabecera, arriba del todo)", name: "cabeceraTitulo", widget: "string" }
+              - { label: "Texto de la página (cabecera, arriba del todo)", name: "cabeceraTexto", widget: "textoVisible" }
+              - label: "Texto (admite títulos ### y listas)"
+                name: "cuerpo"
+                widget: "markdown"
+                buttons: ["bold", "italic", "link", "bulleted-list", "heading-three"]
+                editor_components: []
+              - { label: "Firma final", name: "firma", widget: "string" }

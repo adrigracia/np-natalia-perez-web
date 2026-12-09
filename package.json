@@ -5,9 +5,14 @@
   "description": "Sitio web de Natalia Pérez Fisioterapia — Eleventy con partials para navbar y footer.",
   "scripts": {
     "build": "eleventy",
-    "dev": "eleventy --serve"
+    "dev": "eleventy --serve",
+    "cms": "decap-server"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^2.0.1"
+    "@11ty/eleventy": "^2.0.1",
+    "decap-server": "^3.11.6"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.4"
   }
 }
