@@ -1,5 +1,6 @@
 {
   "nombre": "Home",
+  "activo": true,
   "secciones": [
     {
       "type": "hero",

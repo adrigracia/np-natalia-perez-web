@@ -1,5 +1,6 @@
 {
   "nombre": "Contacto",
+  "activo": true,
   "secciones": [
     {
       "type": "contacto",

@@ -17,13 +17,15 @@
     <div class="site-nav__menu">
       <ul class="site-nav__links">
         {% for item in menu.enlaces %}
-        {% if item.visible %}
+        {% assign paginaDesactivada = false %}
+        {% if item.enlace == "contacto.html" and paginas.contacto.activo == false %}{% assign paginaDesactivada = true %}{% endif %}
+        {% if item.visible and paginaDesactivada == false %}
         {% assign esAncla = item.enlace | slice: 0 %}
         <li{% if item.enlace == "#oferta" %} data-expires="{{ promocion.fechaCaducidad }}"{% endif %}><a href="{% if esAncla == '#' %}{{ anchorPrefix }}{% endif %}{{ item.enlace }}">{{ item.texto }}</a></li>
         {% endif %}
         {% endfor %}
       </ul>
-      {% if menu.nataliaVisible %}<a href="{{ menu.nataliaEnlace }}" class="btn btn-sage"{% if isNatalia %} aria-current="page"{% endif %}>{{ menu.nataliaTexto }}</a>{% endif %}
+      {% if menu.nataliaVisible and paginas.natalia.activo != false %}<a href="{{ menu.nataliaEnlace }}" class="btn btn-sage"{% if isNatalia %} aria-current="page"{% endif %}>{{ menu.nataliaTexto }}</a>{% endif %}
     </div>
   </nav>
 </div>
