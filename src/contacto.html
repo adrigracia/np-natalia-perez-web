@@ -19,7 +19,7 @@ isContacto: true
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components.css?v=7" />
-  <link rel="stylesheet" href="css/contacto.css?v=3" />
+  <link rel="stylesheet" href="css/contacto.css?v=4" />
 </head>
 <body>
   {% include "gtm-body.html" %}
@@ -41,8 +41,6 @@ isContacto: true
       </div>
 
       <form id="form-contacto" class="contacto-form" novalidate>
-        <p class="contacto-form__nota-obligatorio"><span class="contacto-form__asterisco">*</span> Campo obligatorio</p>
-
         <div class="contacto-form__row">
           <div class="contacto-form__campo">
             <label for="campo-nombre">Nombre <span class="contacto-form__asterisco">*</span></label>
@@ -79,6 +77,8 @@ isContacto: true
         <p class="contacto-form__estado" role="status" aria-live="polite"></p>
 
         <p class="contacto-form__recaptcha-nota">Este sitio está protegido por reCAPTCHA y se aplican la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de privacidad</a> y los <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Términos del servicio</a> de Google.</p>
+
+        <p class="contacto-form__nota-obligatorio"><span class="contacto-form__asterisco">*</span> Campo obligatorio</p>
       </form>
     </div>
 
