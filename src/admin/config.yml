@@ -2,6 +2,10 @@ backend:
   name: github
   repo: adrigracia/np-natalia-perez-web
   branch: main
+  # "Puente" de autenticación propio (api/auth.js + api/callback.js),
+  # necesario porque el sitio no está en Netlify (que lo da integrado).
+  base_url: https://www.nataliaperezfisioterapia.com
+  auth_endpoint: api/auth
 
 local_backend: true
 
