@@ -1,7 +1,7 @@
 backend:
   name: github
   repo: adrigracia/np-natalia-perez-web
-  branch: claude/cms-decap
+  branch: main
 
 local_backend: true
 
