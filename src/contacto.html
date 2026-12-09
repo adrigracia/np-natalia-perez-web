@@ -19,7 +19,7 @@ isContacto: true
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components.css?v=7" />
-  <link rel="stylesheet" href="css/contacto.css?v=2" />
+  <link rel="stylesheet" href="css/contacto.css?v=3" />
 </head>
 <body>
   {% include "gtm-body.html" %}
@@ -41,29 +41,31 @@ isContacto: true
       </div>
 
       <form id="form-contacto" class="contacto-form" novalidate>
+        <p class="contacto-form__nota-obligatorio"><span class="contacto-form__asterisco">*</span> Campo obligatorio</p>
+
         <div class="contacto-form__row">
           <div class="contacto-form__campo">
-            <label for="campo-nombre">Nombre</label>
+            <label for="campo-nombre">Nombre <span class="contacto-form__asterisco">*</span></label>
             <input id="campo-nombre" type="text" name="nombre" autocomplete="given-name" required />
           </div>
           <div class="contacto-form__campo">
-            <label for="campo-apellidos">Apellidos</label>
+            <label for="campo-apellidos">Apellidos <span class="contacto-form__asterisco">*</span></label>
             <input id="campo-apellidos" type="text" name="apellidos" autocomplete="family-name" required />
           </div>
         </div>
 
         <div class="contacto-form__campo">
-          <label for="campo-correo">Correo electrónico</label>
+          <label for="campo-correo">Correo electrónico <span class="contacto-form__asterisco">*</span></label>
           <input id="campo-correo" type="email" name="correo" autocomplete="email" required />
         </div>
 
         <div class="contacto-form__campo">
-          <label for="campo-asunto">Asunto</label>
+          <label for="campo-asunto">Asunto <span class="contacto-form__asterisco">*</span></label>
           <input id="campo-asunto" type="text" name="asunto" required />
         </div>
 
         <div class="contacto-form__campo">
-          <label for="campo-mensaje">Mensaje</label>
+          <label for="campo-mensaje">Mensaje <span class="contacto-form__asterisco">*</span></label>
           <textarea id="campo-mensaje" name="mensaje" rows="5" required></textarea>
         </div>
 

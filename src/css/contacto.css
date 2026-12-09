@@ -64,6 +64,16 @@
   gap: var(--space-2xs);
 }
 
+.contacto-form__nota-obligatorio {
+  font-size: var(--fs-note);
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.contacto-form__asterisco {
+  color: var(--color-terracotta);
+}
+
 .contacto-form__campo label {
   font-size: var(--fs-note);
   font-weight: var(--fw-semibold);
