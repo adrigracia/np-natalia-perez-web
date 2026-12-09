@@ -22,9 +22,12 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const { nombre, apellidos, correo, asunto, mensaje, aceptacion, recaptchaToken } = req.body || {};
+  const { nombre, apellidos, correo, recaptchaToken } = req.body || {};
+  const asunto = (req.body && req.body.asunto) || "";
+  const mensaje = (req.body && req.body.mensaje) || "";
+  const aceptacion = req.body && req.body.aceptacion;
 
-  if (!nombre || !apellidos || !correo || !asunto || !mensaje || !recaptchaToken) {
+  if (!nombre || !apellidos || !correo || !recaptchaToken) {
     res.status(400).json({ ok: false, error: "missing_fields" });
     return;
   }
@@ -55,12 +58,15 @@ module.exports = async function handler(req, res) {
       },
     });
 
+    const asuntoCorreo = asunto.trim() || "Sin asunto";
+    const mensajeCorreo = mensaje.trim() || "(Sin mensaje)";
+
     await transporter.sendMail({
       from: process.env.SMTP_USER,
       to: DESTINATARIO,
       replyTo: correo,
-      subject: `[Web · Contacto] ${asunto}`,
-      text: `Nombre: ${nombre} ${apellidos}\nCorreo: ${correo}\nAsunto: ${asunto}\n\n${mensaje}`,
+      subject: `[Web · Contacto] ${asuntoCorreo}`,
+      text: `Nombre: ${nombre} ${apellidos}\nCorreo: ${correo}\nAsunto: ${asuntoCorreo}\n\n${mensajeCorreo}`,
     });
 
     res.status(200).json({ ok: true });
