@@ -34,8 +34,8 @@
     },
     {
       "type": "tarifas",
-      "textoCancelacion": "Las consultas canceladas con menos de 24h de antelación se considerarán consumidas en los bonos, o deberán abonarse en la siguiente cita si se pagan consultas individuales.",
-      "textoCaducidadBono": "El bono caduca a los 3 meses a contar desde la fecha de pago.",
+      "textoCancelacion": "Las consultas canceladas con menos de 24h de antelación se considerarán consumidas, deberán abonarse en la siguiente cita si se pagan consultas individuales.",
+      "textoCaducidadBono": "",
       "tarjetas": [
         {
           "type": "simple",
@@ -57,13 +57,13 @@
           "filas": [
             {
               "etiqueta": "Fisioterapia 50min",
-              "valor": "55€*"
+              "valor": "60€*"
             }
           ],
           "notaFila": "",
           "cuerpo": "Un abordaje integral que combina terapia manual, ejercicio terapéutico (enfocado en el control motor, la estabilidad, la fuerza y la movilidad) y punción seca, junto con educación terapéutica para que comprendas qué está pasando y herramientas de regulación del sistema nervioso, como el mindfulness, el yoga y la reeducación respiratoria.",
           "idealPara": "",
-          "notaFinal": "*Bonos disponibles: sesiones a 50€."
+          "notaFinal": ""
         },
         {
           "type": "simple",
@@ -81,52 +81,41 @@
         },
         {
           "type": "reformer",
-          "titulo": "Rehabilitación con Pilates Reformer",
-          "cuerpo": "Un espacio para trabajar la recuperación a través del movimiento, adaptando los ejercicios a las necesidades y capacidades de cada persona: de forma individual o en grupos muy reducidos.",
+          "titulo": "Sesiones de Ejercicio terapéutico",
+          "cuerpo": "Un espacio terapéutico para fomentar la funcionalidad corporal  y la recuperación a través del movimiento, adaptando los ejercicios a las necesidades y capacidades de cada persona: trabajamos en grupos muy reducidos, centrados en mejorar la conciencia corporal, postura, control motor, reeducación de la respiración. Ideal si quieres aprender a moverte mejor desde la base, recuperando la confianza en tu cuerpo.",
+          "notaFinal": "*La clase se abre a partir de 4 personas.",
           "grupos": [
             {
               "nombre": "Individual",
-              "filas": [
-                {
-                  "etiqueta": "1 sesión",
-                  "valor": "75€",
-                  "valorAnterior": ""
-                },
-                {
-                  "etiqueta": "Bono 4 sesiones/mes",
-                  "valor": "280€",
-                  "valorAnterior": "300€"
-                }
-              ],
-              "nota": "Equivale a 70€/sesión",
-              "notaBadge": "Ahorras 20€"
+              "filas": [],
+              "nota": "",
+              "notaBadge": ""
             },
             {
               "nombre": "Dúo · 2 personas",
               "filas": [
                 {
                   "etiqueta": "Bono 4 sesiones/mes",
-                  "valor": "180€",
+                  "valor": "120€",
                   "valorAnterior": ""
                 }
               ],
-              "nota": "Por persona · 45€/sesión",
+              "nota": "",
               "notaBadge": ""
             },
             {
-              "nombre": "Grupo reducido · 3–4 personas",
+              "nombre": "Grupo reducido · 5/6 personas",
               "filas": [
                 {
                   "etiqueta": "Bono 4 sesiones/mes",
-                  "valor": "150€",
+                  "valor": "70",
                   "valorAnterior": ""
                 }
               ],
-              "nota": "Por persona · 37,50€/sesión",
+              "nota": "",
               "notaBadge": ""
             }
-          ],
-          "notaFinal": "*La clase se abre a partir de 3 personas; el precio por persona es el mismo con 3 o con 4 participantes."
+          ]
         }
       ]
     },
@@ -139,12 +128,12 @@
       "type": "talleres",
       "titulo": "Talleres y comunidad",
       "subtitulo": "Aprender también forma parte del tratamiento",
-      "cuerpo": "Durante el año iremos creando pequeños talleres y encuentros para nuestros atletas y pacientes.\n\nHablaremos de temas que nos ayudan a entender mejor nuestro cuerpo:\n\n**Respiración funcional · regulación del sistema nervioso · dolor · recuperación · movimiento · carga · conciencia corporal**\n\nPequeños talleres, mucha curiosidad y alguna que otra frikada fisioterapéutica."
+      "cuerpo": "Durante el año iremos creando pequeños talleres y encuentros para aquellos que tengan curiosidad y ganas de aprender sobre sus propios procesos desde una propuesta más educativa.\n\nHablaremos de temas que nos ayudan a entender mejor nuestro cuerpo:\n\n**Respiración funcional · regulación del sistema nervioso · dolor · recuperación · movimiento · carga · conciencia corporal**\n\nPequeños talleres, mucha curiosidad y alguna que otra frikada fisioterapéutica."
     },
     {
       "type": "promocion",
-      "fechaCaducidad": "2027-02-11",
-      "texto": "El **11 de enero** comenzamos nueva etapa y nos encantaría que formaras parte de ella.\n\nPara celebrarlo, hemos preparado una **promoción especial de apertura**, válida hasta el **11 de febrero.**\n\nTodas las personas que reserven durante este periodo podrán disfrutar de una **sesión de fisioterapia a 50 € la sesión.**\n\n¿Te gustaría reservar cita? Escríbenos al correo [fisioterapianataliaperez@gmail.com](mailto:fisioterapianataliaperez@gmail.com) o reserva cita directamente mediante el enlace de nuestra página web.\n\nGracias por la confianza."
+      "texto": "El **11 de enero** comenzamos nueva etapa y nos encantaría que formaras parte de ella.\n\nPara celebrarlo, hemos preparado una **promoción especial de apertura**, válida hasta el **11 de febrero.**\n\nTodas las personas que reserven durante este periodo podrán disfrutar de una **sesión de fisioterapia a 50 € la sesión.**\n\n¿Te gustaría reservar cita? Escríbenos al correo [fisioterapianataliaperez@gmail.com](mailto:fisioterapianataliaperez@gmail.com) o reserva cita directamente mediante el enlace de nuestra página web.\n\nGracias por la confianza.",
+      "fechaCaducidad": "2027-02-11"
     }
   ]
 }
