@@ -142,11 +142,13 @@ isHome: true
           </article>
           {% endfor %}
 
+          {% if tarifas.notaColumna != "derecha" %}
           <div class="tarifas__note" data-reveal>
             <p><strong>¡Importante!</strong> {{ tarifas.textoCancelacion }}</p>
             {% if tarifas.textoCaducidadBono != "" %}<p>{{ tarifas.textoCaducidadBono }}</p>{% endif %}
             <p>Ver más información en <a href="politicas-centro.html">políticas del centro</a>&gt;</p>
           </div>
+          {% endif %}
         </div>
 
         <div class="tarifas__col">
@@ -190,6 +192,14 @@ isHome: true
             {% endif %}
           </article>
           {% endfor %}
+
+          {% if tarifas.notaColumna == "derecha" %}
+          <div class="tarifas__note" data-reveal>
+            <p><strong>¡Importante!</strong> {{ tarifas.textoCancelacion }}</p>
+            {% if tarifas.textoCaducidadBono != "" %}<p>{{ tarifas.textoCaducidadBono }}</p>{% endif %}
+            <p>Ver más información en <a href="politicas-centro.html">políticas del centro</a>&gt;</p>
+          </div>
+          {% endif %}
         </div>
       </div>
     </section>

@@ -132,6 +132,12 @@ collections:
             label: "Tarifas"
             widget: "object"
             fields:
+              - label: 'Columna donde aparece el aviso ("¡Importante!...")'
+                name: "notaColumna"
+                widget: "select"
+                options: [{ label: "Izquierda", value: "izquierda" }, { label: "Derecha", value: "derecha" }]
+                default: "izquierda"
+                hint: "En el móvil siempre aparece el último, elijas lo que elijas aquí. Esto solo afecta a tablet/escritorio, donde hay dos columnas."
               - { label: "Texto sobre cancelaciones", name: "textoCancelacion", widget: "text" }
               - { label: "Texto sobre caducidad del bono (opcional, solo si hay bono vigente)", name: "textoCaducidadBono", widget: "text", required: false }
               - label: "Tarjetas de precio"

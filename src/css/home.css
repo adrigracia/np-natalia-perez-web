@@ -348,7 +348,9 @@
   order: 4;
 }
 
-.tarifas__col:first-child .tarifas__note {
+/* La nota siempre va la última en móvil, esté en la columna
+   izquierda o derecha en tablet/desktop (controlable desde el CMS). */
+.tarifas__note {
   order: 5;
 }
 
