@@ -98,9 +98,10 @@ isHome: true
     <section id="tarifas" class="section" aria-label="Servicios y tarifas">
       <h2 class="section__title section__title--center">· Servicios y Tarifas ·</h2>
 
+      {% assign tarjetasActivas = tarifas.tarjetas | where: "activa", true %}
       <div class="tarifas__grid">
         <div class="tarifas__col">
-          {% for tarjeta in tarifas.tarjetas limit:2 %}
+          {% for tarjeta in tarjetasActivas limit:2 %}
           <article class="price-card" data-reveal>
             <h3 class="price-card__title">{{ tarjeta.titulo }}</h3>
             {% if tarjeta.type == "simple" %}
@@ -122,7 +123,7 @@ isHome: true
               <p>{{ tarjeta.cuerpo | markdownifyInline }}</p>
             </div>
             <div class="price-list">
-              {% for grupo in tarjeta.grupos %}
+              {% assign gruposActivos = tarjeta.grupos | where: "activo", true %}{% for grupo in gruposActivos %}
               <div class="price-list__group">
                 <p class="price-list__heading">{{ grupo.nombre }}</p>
                 {% for fila in grupo.filas %}
@@ -149,7 +150,7 @@ isHome: true
         </div>
 
         <div class="tarifas__col">
-          {% for tarjeta in tarifas.tarjetas offset:2 %}
+          {% for tarjeta in tarjetasActivas offset:2 %}
           <article class="price-card" data-reveal>
             <h3 class="price-card__title">{{ tarjeta.titulo }}</h3>
             {% if tarjeta.type == "simple" %}
@@ -171,7 +172,7 @@ isHome: true
               <p>{{ tarjeta.cuerpo | markdownifyInline }}</p>
             </div>
             <div class="price-list">
-              {% for grupo in tarjeta.grupos %}
+              {% assign gruposActivos = tarjeta.grupos | where: "activo", true %}{% for grupo in gruposActivos %}
               <div class="price-list__group">
                 <p class="price-list__heading">{{ grupo.nombre }}</p>
                 {% for fila in grupo.filas %}

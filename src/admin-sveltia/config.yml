@@ -142,6 +142,7 @@ collections:
                     label: "Tarjeta simple"
                     widget: "object"
                     fields:
+                      - { label: "Tarjeta activa (visible en la web)", name: "activa", widget: "boolean", default: true }
                       - { label: "Título", name: "titulo", widget: "string" }
                       - label: "Filas de precio"
                         name: "filas"
@@ -157,12 +158,14 @@ collections:
                     label: "Tarjeta con grupos de precio (Reformer)"
                     widget: "object"
                     fields:
+                      - { label: "Tarjeta activa (visible en la web)", name: "activa", widget: "boolean", default: true }
                       - { label: "Título", name: "titulo", widget: "string" }
                       - { label: "Texto introductorio", name: "cuerpo", widget: "textoVisible" }
                       - label: "Grupos de precio"
                         name: "grupos"
                         widget: "list"
                         fields:
+                          - { label: "Grupo activo (visible en la web)", name: "activo", widget: "boolean", default: true }
                           - { label: "Nombre del grupo (ej. Individual)", name: "nombre", widget: "string" }
                           - label: "Filas de precio"
                             name: "filas"
