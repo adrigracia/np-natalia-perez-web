@@ -86,12 +86,6 @@
           "notaFinal": "*La clase se abre a partir de 4 personas.",
           "grupos": [
             {
-              "nombre": "Individual",
-              "filas": [],
-              "nota": "",
-              "notaBadge": ""
-            },
-            {
               "nombre": "Dúo · 2 personas",
               "filas": [
                 {
