@@ -69,7 +69,7 @@
         },
         {
           "type": "simple",
-          "activa": true,
+          "activa": false,
           "titulo": "Doble Check & Go",
           "filas": [
             {
