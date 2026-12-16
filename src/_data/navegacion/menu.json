@@ -4,10 +4,26 @@
     {
       "type": "menu",
       "enlaces": [
-        { "texto": "Valoración", "enlace": "#valoracion", "visible": true },
-        { "texto": "Tarifas", "enlace": "#tarifas", "visible": true },
-        { "texto": "Promoción", "enlace": "#oferta", "visible": true },
-        { "texto": "Contacto", "enlace": "contacto.html", "visible": true }
+        {
+          "texto": "Valoración",
+          "enlace": "#valoracion",
+          "visible": true
+        },
+        {
+          "texto": "Tarifas",
+          "enlace": "#tarifas",
+          "visible": true
+        },
+        {
+          "texto": "Promoción",
+          "enlace": "#oferta",
+          "visible": true
+        },
+        {
+          "texto": "Contacto",
+          "enlace": "contacto.html",
+          "visible": false
+        }
       ],
       "nataliaTexto": "Natalia",
       "nataliaEnlace": "natalia.html",
