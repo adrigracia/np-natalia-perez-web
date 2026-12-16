@@ -144,7 +144,7 @@ isHome: true
 
           <div class="tarifas__note" data-reveal>
             <p><strong>¡Importante!</strong> {{ tarifas.textoCancelacion }}</p>
-            <p>{{ tarifas.textoCaducidadBono }}</p>
+            {% if tarifas.textoCaducidadBono != "" %}<p>{{ tarifas.textoCaducidadBono }}</p>{% endif %}
             <p>Ver más información en <a href="politicas-centro.html">políticas del centro</a>&gt;</p>
           </div>
         </div>

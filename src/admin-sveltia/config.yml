@@ -133,7 +133,7 @@ collections:
             widget: "object"
             fields:
               - { label: "Texto sobre cancelaciones", name: "textoCancelacion", widget: "text" }
-              - { label: "Texto sobre caducidad del bono", name: "textoCaducidadBono", widget: "text" }
+              - { label: "Texto sobre caducidad del bono (opcional, solo si hay bono vigente)", name: "textoCaducidadBono", widget: "text", required: false }
               - label: "Tarjetas de precio"
                 name: "tarjetas"
                 widget: "list"
