@@ -34,6 +34,7 @@
     },
     {
       "type": "tarifas",
+      "notaColumna": "derecha",
       "textoCancelacion": "Las consultas canceladas con menos de 24h de antelación se considerarán consumidas, deberán abonarse en la siguiente cita si se pagan consultas individuales.",
       "textoCaducidadBono": "",
       "tarjetas": [
