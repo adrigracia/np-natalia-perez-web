@@ -70,7 +70,7 @@
         },
         {
           "type": "simple",
-          "activa": true,
+          "activa": false,
           "titulo": "Doble Check & Go",
           "filas": [
             {
@@ -100,7 +100,7 @@
                   "valorAnterior": ""
                 }
               ],
-              "nota": "",
+              "nota": "*Precio por persona",
               "notaBadge": ""
             },
             {
@@ -109,7 +109,7 @@
               "filas": [
                 {
                   "etiqueta": "Bono 4 sesiones/mes",
-                  "valor": "70",
+                  "valor": "70 €",
                   "valorAnterior": ""
                 }
               ],
