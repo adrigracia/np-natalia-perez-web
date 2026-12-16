@@ -39,6 +39,7 @@
       "tarjetas": [
         {
           "type": "simple",
+          "activa": true,
           "titulo": "Check & Go",
           "filas": [
             {
@@ -53,6 +54,7 @@
         },
         {
           "type": "simple",
+          "activa": true,
           "titulo": "Fisioterapia integrativa",
           "filas": [
             {
@@ -67,6 +69,7 @@
         },
         {
           "type": "simple",
+          "activa": true,
           "titulo": "Doble Check & Go",
           "filas": [
             {
@@ -81,11 +84,13 @@
         },
         {
           "type": "reformer",
+          "activa": true,
           "titulo": "Sesiones de Ejercicio terapéutico",
           "cuerpo": "Un espacio terapéutico para fomentar la funcionalidad corporal  y la recuperación a través del movimiento, adaptando los ejercicios a las necesidades y capacidades de cada persona: trabajamos en grupos muy reducidos, centrados en mejorar la conciencia corporal, postura, control motor, reeducación de la respiración. Ideal si quieres aprender a moverte mejor desde la base, recuperando la confianza en tu cuerpo.",
           "notaFinal": "*La clase se abre a partir de 4 personas.",
           "grupos": [
             {
+              "activo": true,
               "nombre": "Dúo · 2 personas",
               "filas": [
                 {
@@ -98,6 +103,7 @@
               "notaBadge": ""
             },
             {
+              "activo": true,
               "nombre": "Grupo reducido · 5/6 personas",
               "filas": [
                 {
